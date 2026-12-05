@@ -4,3 +4,5 @@ Allow: /
 
 # Internal documentation and task tracking are not part of the site.
 Disallow: /doc/
+
+Sitemap: https://kalyanchakaravarthi.vercel.app/sitemap.xml

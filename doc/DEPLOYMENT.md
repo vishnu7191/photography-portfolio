@@ -5,6 +5,53 @@ environment variables, no secrets.
 
 ---
 
+## Live
+
+|                       |                                                       |
+| --------------------- | ----------------------------------------------------- |
+| **Production URL**    | <https://kalyanchakaravarthi.vercel.app>              |
+| **Host**              | Vercel                                                |
+| **Vercel scope**      | `vishnus-projects-6ab371dc`                           |
+| **Project**           | `kalyanchakaravarthi`                                 |
+| **Repository**        | <https://github.com/vishnu7191/photography-portfolio> |
+| **Production branch** | `main` — every push deploys automatically             |
+| **Framework preset**  | Vite                                                  |
+| **Build command**     | `npm run build`                                       |
+| **Output directory**  | `dist`                                                |
+| **Root directory**    | repository root                                       |
+| **Backend**           | none                                                  |
+| **First deployed**    | 5 December 2026                                       |
+
+Routing, caching and headers come from `vercel.json` in the repository root,
+so the dashboard needs no manual configuration. Vercel reads that file on
+every deploy; changing hosting behaviour means editing that file and pushing,
+not clicking in the dashboard.
+
+HTTPS is provisioned and renewed by Vercel for the `.vercel.app` domain. There
+is nothing to configure and no certificate to renew.
+
+### Deploying a change
+
+```bash
+npm run typecheck && npm run lint && npm run build   # must all pass
+npm run test:e2e                                     # 318 tests
+git push origin main                                 # Vercel deploys from here
+```
+
+There is no manual deploy step and no `vercel` command in the normal workflow.
+A push to `main` is the deploy. Pushes to any other branch produce a preview
+deployment on its own URL and leave production alone.
+
+### If the photographs or the hero change
+
+The generated images are committed, so a deploy serves whatever is in
+`public/images/`. After `npm run images:optimize` or `npm run hero`, the new
+files have to be committed and pushed like any other change — the build does
+not regenerate them, and the masters are not in the repository for it to work
+from.
+
+---
+
 ## Local setup
 
 **Requires Node 20.19+ or 22.12+** (Vite 8). Verified on Node 20.20.2.
@@ -75,6 +122,10 @@ which the build never touches.
 ---
 
 ## Set the production domain
+
+**Already set** to `https://kalyanchakaravarthi.vercel.app` in
+`src/config/site.ts`, with `public/sitemap.xml` generated against it. The rest
+of this section is what to do if the site moves to a custom domain.
 
 Until a domain is live, canonical URLs fall back to the runtime origin and no
 sitemap is generated — publishing a sitemap full of URLs that do not resolve

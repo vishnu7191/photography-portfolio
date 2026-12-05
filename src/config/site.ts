@@ -41,7 +41,7 @@ export const site = {
      * empty keeps canonical tags and the sitemap relative-safe rather than
      * pointing at an invented address.
      */
-    siteUrl: '',
+    siteUrl: 'https://kalyanchakaravarthi.vercel.app',
     locale: 'en_GB',
     ogImage: '/og-image.jpg',
   },

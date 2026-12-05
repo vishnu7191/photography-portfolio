@@ -454,7 +454,31 @@ tests.**
 
 ---
 
-## 19. Documentation
+## 19. Deployment
+
+The site is live at **<https://kalyanchakaravarthi.vercel.app>**, hosted on
+Vercel from `main` of
+<https://github.com/vishnu7191/photography-portfolio>.
+
+- **A push to `main` is the deploy.** There is no manual step. Any other
+  branch gets a preview URL and leaves production alone.
+- Routing, cache headers and the SPA rewrite live in `vercel.json`, not in the
+  dashboard. Change hosting behaviour there and push.
+- `siteUrl` in `src/config/site.ts` is the production origin. It feeds the
+  canonical tags, the absolute `og:url` and `og:image`, and `npm run seo`,
+  which writes `public/sitemap.xml`. **If the domain ever changes, update that
+  one value and re-run `npm run seo -- --site-url=<new origin>`.**
+- Generated images are committed. The build does not regenerate them and the
+  masters are not in the repository, so after `npm run images:optimize` or
+  `npm run hero` the output has to be committed like any other change.
+- Nothing needs secrets or environment variables. If that ever changes, `.env`
+  and `.env.*` are already ignored — do not commit one.
+
+Full detail, including the pre-deployment checklist, in `DEPLOYMENT.md`.
+
+---
+
+## 20. Documentation
 
 `doc/` holds everything. Keep it synchronised with the code:
 
@@ -476,7 +500,7 @@ finishing one. Never mark a task complete without verifying it.
 
 ---
 
-## 20. Development workflow
+## 21. Development workflow
 
 ```bash
 npm install

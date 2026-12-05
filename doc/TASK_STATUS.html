@@ -111,7 +111,7 @@
           Luxury fashion photography portfolio. React + Vite + TypeScript + MUI,
           frontend only, static deployment.
         </p>
-        <p class="updated" id="updated">Last updated 5 December 2026, 09:40 UTC</p>
+        <p class="updated" id="updated">Last updated 5 December 2026, 10:30 UTC</p>
       </header>
 
       <section class="bar-wrap">
@@ -285,12 +285,32 @@
           </p>
         </div>
 
+        <div class="card dark">
+          <h3>Live</h3>
+          <p class="muted" style="margin: 0 0 0.6rem">
+            <a href="https://kalyanchakaravarthi.vercel.app" style="color: #b69b78">https://kalyanchakaravarthi.vercel.app</a>
+          </p>
+          <ul>
+            <li><strong>Host:</strong> Vercel, scope <code>vishnus-projects-6ab371dc</code></li>
+            <li><strong>Project:</strong> <code>kalyanchakaravarthi</code></li>
+            <li><strong>Repository:</strong> <code>vishnu7191/photography-portfolio</code></li>
+            <li><strong>Production branch:</strong> <code>main</code> &mdash; a push is the deploy</li>
+            <li><strong>Build:</strong> Vite preset, <code>npm run build</code>, output <code>dist</code>, repo root</li>
+            <li><strong>Backend:</strong> none. No env vars, no secrets.</li>
+            <li>Routing, SPA rewrite and cache headers come from <code>vercel.json</code>, not the dashboard</li>
+            <li>HTTPS provisioned and renewed by Vercel</li>
+          </ul>
+          <p class="muted" style="margin: 0.75rem 0 0">
+            <code>siteUrl</code> in <code>src/config/site.ts</code> is set to the
+            production origin, which feeds the canonical tags, absolute OG URLs
+            and <code>sitemap.xml</code> (10 URLs). Change the domain and that
+            one value plus <code>npm run seo</code> is the whole update.
+          </p>
+        </div>
+
         <div class="card">
           <h3>Next steps</h3>
           <ul>
-            <li>Set the production domain in <code>src/config/site.ts</code></li>
-            <li>Run <code>npm run seo -- --site-url=…</code> for the sitemap</li>
-            <li>Deploy to Cloudflare Pages, Netlify or Vercel</li>
             <li>Supply higher-resolution masters for the two small crops</li>
           </ul>
         </div>
@@ -383,7 +403,8 @@
         ['Responsive testing', 'done', 'Every route at every width, screenshots reviewed'],
         ['Production build', 'done', 'tsc + vite build clean, ~206 KB gzipped first load'],
         ['Documentation', 'done', '9 documents in doc/, kept in step with the code'],
-        ['Deployment readiness', 'done', 'SPA fallback + cache headers for 3 hosts'],
+        ['Deployment readiness', 'done', 'SPA fallback + immutable cache headers in vercel.json'],
+        ['Production deployment', 'done', 'Live on Vercel from main; auto-deploys on push'],
       ];
 
       const LABEL = { done: 'Completed', progress: 'In Progress', pending: 'Pending', blocked: 'Blocked' };
