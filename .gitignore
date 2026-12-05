@@ -43,3 +43,12 @@ assets-source/originals/
 # Annotated screenshots and design references used while building. Working
 # material, not part of the site, and not for publication.
 reference_images/
+
+# Secrets. Nothing here needs them today, but an .env committed once is
+# committed forever.
+.env
+.env.*
+!.env.example
+
+# Vercel CLI link + local project settings.
+.vercel

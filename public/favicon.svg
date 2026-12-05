@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="KC — Kalyan Chakaravarthi">
   <title>KC</title>
   <rect width="128" height="128" fill="#111111"/>
-  <g transform="translate(12.664 28.219) scale(0.99391)" fill="#F8F6F1">
-  <path d="M9.6 8.5h6.6v55H9.6z"/>
-  <path d="M4 8.5h17.8v2H4zM4 61.5h17.8v2H4z"/>
-  <path d="M10.79 40.95 38.89 8.5h4.21L13.21 43.05z"/>
-  <path d="M13.996 33.895 45.2 63.5h-8.4L10.004 38.105z"/>
-  <path d="M34.6 8.5H46v2H34.6zM36 61.5h12.2v2H36z"/>
-  <g transform="translate(0.2 3.12) scale(0.912)"><path d="M89.6 5.9c7.9 0 14.5 2.3 19.1 6.1l-2.5 10.9h-1.7c-1.2-8.6-6.9-14.3-15.2-14.3-10.9 0-18.4 9.9-18.4 27.4s7.5 27.4 18.4 27.4c8.6 0 14.4-5.9 15.6-15.1h1.7l2.3 11.5c-4.7 4-11.4 6.3-19.6 6.3-16.4 0-27.6-11.3-27.6-30.1S73 5.9 89.6 5.9z"/></g>
+  <g transform="translate(9.198 8.426) scale(1.02915)">
+    <path d="M90.5 38.4A35 36 0 1 0 90.5 93.6L87.2 89.7A26 31 0 1 1 87.2 42.3Z" fill="#B69B78"/>
+    <g fill="#F8F6F1">
+      <path d="M10 6h9v72h-9z"/>
+      <path d="M3.5 6h21v4.5H3.5zM3.5 73.5h21v4.5H3.5z"/>
+      <path d="M19 42 49 6h5L19 49z"/>
+      <path d="M19 35 58.5 78h-12L19 47.5z"/>
+      <path d="M44.5 6h13.5v4.5H44.5zM43.5 73.5h16.5v4.5H43.5z"/>
+    </g>
   </g>
 </svg>
