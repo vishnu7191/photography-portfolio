@@ -1,0 +1,255 @@
+# Animation Guidelines
+
+Motion on this site exists to make photographs feel considered. It is never
+the point of a page, and it never delays one.
+
+Every variant lives in `src/components/animations/variants.ts`; every duration
+and easing comes from `src/theme/tokens.ts`. Nothing is defined inline.
+
+---
+
+## Principles
+
+1. **A photograph is never waiting on an animation.** The hero loads eagerly at
+   high priority and animates only its own opacity and scale. Nothing gates it.
+2. **Transform and opacity only.** No animation may change width, height,
+   margin, padding or position in a way that triggers layout.
+3. **Restraint.** Scale changes stay within 3%. Travel stays under 40px. There
+   are no bounces, ripples, flips or spins.
+4. **Motion responds; it does not perform.** Scroll-linked drift follows the
+   visitor. The one continuous animation — the sliding strip — pauses the
+   moment a pointer or focus enters it.
+5. **Reduced motion is a real mode, not a downgrade.** Under it the site is
+   static, complete and fully usable, with every photograph visible.
+
+---
+
+## Motion tokens
+
+| Interaction           | Duration  | Token                                     |
+| --------------------- | --------- | ----------------------------------------- |
+| Button press          | 150ms     | `duration.press`                          |
+| Hover transition      | 250ms     | `duration.hover`                          |
+| Navigation transition | 300ms     | `duration.nav`                            |
+| Image reveal          | 520ms     | `duration.reveal`                         |
+| Page transition       | 380ms     | `duration.page`                           |
+| Lightbox transition   | 320ms     | `duration.lightbox`                       |
+| Hover image scale     | 620–700ms | inline, intentionally slower than a hover |
+| Carousel slide settle | 520ms     | inline                                    |
+
+`durationS` exposes the same values in seconds for Motion.
+
+### Easing
+
+| Token             | Curve                               | Used for                        |
+| ----------------- | ----------------------------------- | ------------------------------- |
+| `easing.standard` | `cubic-bezier(0.22, 0.61, 0.36, 1)` | Hovers, navigation, the default |
+| `easing.entrance` | `cubic-bezier(0.16, 1, 0.3, 1)`     | Reveals and page entrances      |
+| `easing.exit`     | `cubic-bezier(0.4, 0, 1, 1)`        | Exits                           |
+
+Mirrored as `--kc-ease`, `--kc-ease-entrance` for CSS.
+
+---
+
+## Variants
+
+| Variant                            | Motion                                      |
+| ---------------------------------- | ------------------------------------------- |
+| `revealUp`                         | opacity 0→1, y 28→0                         |
+| `revealFade`                       | opacity 0→1                                 |
+| `revealImage`                      | opacity 0→1, scale 1.028→1                  |
+| `staggerContainer(stagger, delay)` | orchestration only                          |
+| `staggerItem`                      | opacity 0→1, y 18→0                         |
+| `pageTransition`                   | in: opacity + y 10→0; out: opacity + y 0→-6 |
+| `menuPanel`                        | opacity + y -2%→0                           |
+| `menuList` / `menuItem`            | staggered 55ms                              |
+
+`revealViewport` — `{ once: true, amount: 0.15, margin: '0px 0px -8% 0px' }` —
+is shared, so every reveal on the site fires at the same point.
+
+---
+
+## Scroll effects
+
+**Lenis** (`src/hooks/useSmoothScroll.ts`) is the only scroll engine.
+
+- Wheel and touch deltas map 1:1 to distance; Lenis only interpolates between
+  frames. This is not scroll hijacking.
+- `syncTouch: false` — Lenis's touch smoothing fights iOS momentum and makes a
+  photography site feel laggy. Native touch scrolling is better.
+- Disabled entirely under reduced motion and on coarse pointers.
+
+Lenis keeps its own interpolated position. Anything that moves the document by
+other means — a programmatic scroll, an overlay, a browser restore — must sync
+it, or stopping Lenis snaps the page back to a stale value.
+`setScrollLocked(locked, restoreTo?)` handles this in both directions.
+
+### Scroll-linked drift
+
+The three photographs in the editorial composition drift in opposing
+directions as the section passes through the viewport: ±40px, ∓28px, ±22px,
+driven by `useScroll` + `useTransform`.
+
+Enabled only on `lg` and above with reduced motion off. It is scroll-linked,
+never ambient — nothing moves while the page is still.
+
+### The sliding strip
+
+A single CSS `transform` animation on the compositor. The run of photographs is
+rendered twice and translated by exactly half its width, so the loop is
+seamless and there is no per-frame JavaScript.
+
+- Pauses on `:hover` and `:focus-within`
+- Under reduced motion it does not animate at all and becomes an ordinary
+  horizontally scrollable strip
+- The duplicate run is `aria-hidden` with `tabIndex={-1}`, so each photograph
+  is reachable exactly once
+
+### The peek carousel
+
+Native CSS scroll-snapping, not a transform loop — touch momentum stays the
+platform's own.
+
+- Advances every 4.2s
+- **Stops permanently** on pointer enter, pointer down, focus or wheel.
+  Autoplay never resumes after a deliberate interaction.
+- Does not autoplay at all under reduced motion
+- Neighbours sit at 42% opacity and `scale(0.94)`; under reduced motion they
+  are shown at full opacity with no transform
+
+---
+
+## The navigation's two states
+
+The header has no surface at the top of a page and becomes a floating glass
+capsule once the visitor scrolls. The transition is CSS, not Motion, because
+every property involved is one `transition` can interpolate and none of them
+affect layout — the header is `position: fixed`.
+
+| Property                       | Duration                  |
+| ------------------------------ | ------------------------- |
+| height, max-width, padding     | `--kc-duration-nav` 300ms |
+| background, border, box-shadow | `--kc-duration-nav` 300ms |
+| the mark's width and height    | `--kc-duration-nav` 300ms |
+| mark hover / press             | 250ms / 150ms             |
+
+`backdrop-filter` is switched rather than interpolated: animating a blur radius
+is expensive on every frame of a scroll, and the fill fading in carries the
+change on its own.
+
+Under `prefers-reduced-motion` the two states swap with no transition. The
+capsule still appears — it is a legibility device, not decoration.
+
+## The mobile menu overlay
+
+A full-screen deep-black panel, not an MUI Drawer.
+
+| Element           | Variant         | Behaviour                                 |
+| ----------------- | --------------- | ----------------------------------------- |
+| The panel         | `panelVariants` | opacity 0 -> 1 over 300ms, out over 220ms |
+| The list          | `listVariants`  | `staggerChildren: 0.055`, delayed 0.1s    |
+| Each link         | `itemVariants`  | opacity + `y: 20 -> 0` over 500ms         |
+| The contact block | `itemVariants`  | the same, after the list                  |
+
+Under reduced motion every variant is dropped and the panel simply appears.
+Focus is trapped while it is open, Escape closes it, body scroll is locked
+through `setScrollLocked()`, and focus returns to the toggle.
+
+## Scroll indicators on the filter row
+
+The Work page's category row scrolls horizontally on a phone, and its three
+indicators — the edge fades, the chevrons and the gold progress bar — **move
+only when the visitor moves the row.** Nothing pulses, nothing loops, nothing
+invites attention on its own.
+
+- the gold bar transitions its `transform` over `--kc-duration-nav`
+- a chevron is mounted only while the row can move that way, and fades in over
+  `--kc-duration-nav`
+- the chevron's glyph nudges 2px on hover and the control presses to 0.9
+- scrolling uses `behavior: 'smooth'`, or `'auto'` under reduced motion
+
+## Hover effects
+
+## Click and press feedback
+
+- Buttons press to `scale(0.985)` over 150ms
+- MUI ripples are disabled globally
+- Photograph tiles show `cursor: zoom-in`
+- Category filters animate only the gold underline
+
+### Focus without scroll
+
+MUI's `ButtonBase` moves focus on mouse down, and a bare `.focus()` lets the
+browser scroll the element into view — so clicking a photograph near the edge
+of the viewport slid the gallery, and with smooth scrolling on, that slide was
+animated. `suppressFocusScroll` (`src/utils/focus.ts`) takes the focus first
+with `preventScroll`, so the control is still focusable and keyboard users are
+unaffected, but the page does not move under the pointer.
+
+---
+
+## Page transitions
+
+`PageTransition` wraps each routed page: opacity and a 10px rise over 380ms.
+Short enough that it never reads as waiting.
+
+Scroll resets to the top instantly on a new route. An animated scroll on
+navigation reads as a bug, not a flourish. Back and forward are left to the
+browser's own restoration.
+
+---
+
+## Lightbox transitions
+
+PhotoSwipe opens and closes with a 320ms fade on a deep-black field.
+
+PhotoSwipe is inert for the length of that animation: `close()` returns early
+until its opener reports open, and focus only moves into the dialog when the
+animation ends. For a third of a second the viewer looked ready, ignored
+Escape and the close button, and never told assistive technology a dialog had
+opened.
+
+Two corrections, in `src/features/lightbox/useLightbox.ts`:
+
+1. Focus is claimed as soon as the root element exists.
+2. Escape, the close button and the arrow keys are **recorded** during the
+   animation and honoured the instant the viewer can act on them, capped at
+   three queued steps so a held key cannot replay as a wild jump.
+
+Nothing is silently swallowed, and the opening animation stays unhurried.
+
+---
+
+## Reduced motion
+
+`MotionConfig reducedMotion="user"` in `App.tsx` makes every Motion animation
+honour the OS preference without each component checking. CSS transitions each
+carry their own `@media (prefers-reduced-motion: reduce)` block, and
+`global.css` clamps all animation and transition durations to 0.01ms.
+
+Under reduced motion: Lenis does not initialise, the marquee does not slide,
+the carousel does not autoplay, scroll-linked drift is zero, hover transforms
+are removed, and the scroll cue holds still.
+
+Verified by `tests/e2e/accessibility.spec.ts` — including that every photograph
+is fully opaque, never stuck mid-reveal.
+
+---
+
+## Low-powered devices
+
+`useIsLowPoweredDevice()` reports four or fewer cores, or a coarse pointer on a
+small viewport. Scroll-linked drift and backdrop blur are the first things to
+drop; the marquee is pure compositor work and is cheap enough to keep.
+
+---
+
+## Adding an animation
+
+1. Can the page do its job without it? If yes, consider not adding it.
+2. Does it animate anything but `transform` and `opacity`? Then rework it.
+3. Add the variant to `variants.ts`, using existing duration and easing tokens.
+4. Add a `prefers-reduced-motion` path.
+5. If it is a hover, gate it behind `(hover: hover) and (pointer: fine)`.
+6. If it runs continuously, give it a pause on hover and focus.
+7. Check it cannot delay a photograph from appearing.

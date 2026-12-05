@@ -1,0 +1,45 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.local
+
+# Test artifacts
+playwright-report
+test-results
+tests/e2e/__screenshots__
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Master photographs: never modified, never deployed, never committed.
+# ~334 MB of full-resolution originals. The site is built from the generated
+# variants in public/images/, which ARE committed, so a clean clone still
+# builds and serves. Re-running `npm run images:optimize` or `npm run hero`
+# needs these files present locally.
+assets-source/originals/
+
+# Annotated screenshots and design references used while building. Working
+# material, not part of the site, and not for publication.
+reference_images/

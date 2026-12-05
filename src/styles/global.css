@@ -1,0 +1,237 @@
+/**
+ * Global stylesheet and CSS custom properties.
+ *
+ * The custom properties mirror src/theme/tokens.ts so plain CSS and the MUI
+ * theme never drift apart. Component styling lives with components; this file
+ * only covers the document, resets and shared primitives.
+ */
+
+@import './fonts.css';
+
+:root {
+  /* Colour */
+  --kc-black: #111111;
+  --kc-ivory: #f8f6f1;
+  --kc-white: #ffffff;
+  --kc-gold: #b69b78;
+  --kc-grey: #777777;
+  --kc-dark-grey: #666666;
+  --kc-deep-black: #0c0c0c;
+  --kc-warm-grey: #e5e0d8;
+  --kc-dark-text: #f8f6f1;
+  --kc-dark-text-secondary: rgba(248, 246, 241, 0.62);
+  --kc-dark-border: rgba(248, 246, 241, 0.14);
+
+  /* Type */
+  --kc-font-heading: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --kc-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Rhythm */
+  --kc-gutter: clamp(1rem, 0.4rem + 2.6vw, 3.5rem);
+  --kc-section: clamp(4rem, 2.5rem + 6.5vw, 9rem);
+  --kc-section-tight: clamp(2.5rem, 1.7rem + 3.5vw, 5rem);
+  --kc-gallery-gap: clamp(0.5rem, 0.2rem + 1.3vw, 1.75rem);
+  /* One content width for the whole site. The header pill and every page
+     container use it, so navigation and content always line up. */
+  --kc-content-max: 1280px;
+  --kc-max-width: var(--kc-content-max);
+
+  /* Floating header pill: its own height, and the space a page must leave
+     clear beneath it. The header is fixed, so it occupies no layout space. */
+  --kc-header-height: 56px;
+  --kc-header-clearance: calc(var(--kc-safe-top) + 5.5rem);
+  /* How far the floating header pill sits in from the viewport edge. The
+     pill subtracts it from its own max-width and padding, so its first link
+     lands on exactly the same vertical line as the page content below. */
+  --kc-header-inset: 1rem;
+
+  /* Motion */
+  --kc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --kc-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --kc-duration-press: 150ms;
+  --kc-duration-hover: 250ms;
+  --kc-duration-nav: 300ms;
+  --kc-duration-reveal: 520ms;
+
+  /* Safe areas */
+  --kc-safe-top: env(safe-area-inset-top, 0px);
+  --kc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --kc-safe-left: env(safe-area-inset-left, 0px);
+  --kc-safe-right: env(safe-area-inset-right, 0px);
+
+  color-scheme: light;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --kc-header-height: 66px;
+    --kc-header-clearance: calc(var(--kc-safe-top) + 7rem);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Lenis drives scrolling; native smooth behaviour would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--kc-ivory);
+  color: var(--kc-black);
+  font-family: var(--kc-font-body);
+  font-size: clamp(0.875rem, 0.84rem + 0.16vw, 1rem);
+  line-height: 1.75;
+  /* Nothing in this layout may scroll sideways. */
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Photographs are never rounded. */
+img {
+  border-radius: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--kc-font-heading);
+  font-weight: 300;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A single, consistent focus treatment across the whole site. */
+:focus-visible {
+  outline: 2px solid var(--kc-gold);
+  outline-offset: 3px;
+}
+
+.kc-on-dark :focus-visible {
+  outline-color: var(--kc-gold);
+}
+
+/* Visually hidden but available to assistive technology. */
+.kc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kc-skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1500;
+  padding: 0.85rem 1.5rem;
+  background: var(--kc-black);
+  color: var(--kc-ivory);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: translateY(-120%);
+  transition: transform var(--kc-duration-nav) var(--kc-ease);
+}
+
+.kc-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+::selection {
+  background: var(--kc-gold);
+  color: var(--kc-ivory);
+}
+
+/* Thin, unobtrusive scrollbar that suits the palette. */
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kc-warm-grey) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

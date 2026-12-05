@@ -1,0 +1,4 @@
+# Netlify / Cloudflare Pages SPA fallback.
+# Every unmatched path is served index.html so client-side routes resolve on a
+# direct hit or a refresh. Static assets are matched before this rule.
+/*  /index.html  200

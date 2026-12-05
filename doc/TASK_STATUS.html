@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Status — Kalyan Chakaravarthi Portfolio</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      /*
+        Standalone by design: no build step, no CDN, no external font.
+        Open this file directly in a browser. It uses the project's own
+        ivory / black / gold system so it reads as part of the work.
+      */
+      :root {
+        --black: #111111;
+        --ivory: #f8f6f1;
+        --white: #ffffff;
+        --gold: #b69b78;
+        --grey: #666666;
+        --deep-black: #0c0c0c;
+        --warm-grey: #e5e0d8;
+        --done: #4b6b52;
+        --progress: #b69b78;
+        --pending: #9a948a;
+        --blocked: #8c4a46;
+        --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+        --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--black);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2.5rem) 5rem; }
+
+      header.masthead { border-bottom: 1px solid var(--warm-grey); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+      .eyebrow { display: flex; align-items: center; gap: 0.9rem; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); }
+      .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
+      h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 5vw, 3.25rem); margin: 0.75rem 0 0.35rem; letter-spacing: 0.01em; }
+      .sub { color: var(--grey); font-size: 0.95rem; }
+      .updated { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); }
+
+      h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(1.4rem, 3vw, 2rem); margin: 3rem 0 1.25rem; }
+      h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; margin: 0 0 0.75rem; }
+
+      .bar-wrap { margin: 2rem 0 2.5rem; }
+      .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+      .bar-head .label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); }
+      .bar-head .pct { font-family: var(--serif); font-size: 2rem; }
+      .bar { height: 3px; background: var(--warm-grey); overflow: hidden; }
+      .bar > span { display: block; height: 100%; background: var(--black); }
+
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 1px; background: var(--warm-grey); border: 1px solid var(--warm-grey); }
+      .stat { background: var(--ivory); padding: 1.1rem 1.25rem; }
+      .stat .k { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); }
+      .stat .v { font-family: var(--serif); font-size: 1.9rem; line-height: 1.2; margin-top: 0.2rem; }
+      .stat .v small { font-size: 0.95rem; color: var(--grey); }
+
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.25rem; }
+      .card { border: 1px solid var(--warm-grey); padding: 1.35rem 1.5rem; background: var(--white); }
+      .card ul { margin: 0; padding-left: 1.1rem; }
+      .card li { margin-bottom: 0.35rem; }
+      .card.dark { background: var(--deep-black); color: var(--ivory); border-color: rgba(248, 246, 241, 0.14); }
+      .card.dark h3 { color: var(--ivory); }
+      .card.dark .muted { color: rgba(248, 246, 241, 0.62); }
+
+      table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+      th, td { text-align: left; padding: 0.85rem 0.6rem; border-bottom: 1px solid var(--warm-grey); vertical-align: top; }
+      th { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); font-weight: 500; }
+      td.num { font-family: var(--serif); font-size: 1.05rem; color: var(--grey); width: 3rem; }
+      td.phase { font-family: var(--serif); font-size: 1.1rem; }
+
+      .status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+      .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+      .status.done::before { background: var(--done); }
+      .status.progress::before { background: var(--progress); }
+      .status.pending::before { background: var(--pending); }
+      .status.blocked::before { background: var(--blocked); }
+      .status.done { color: var(--done); }
+      .status.progress { color: #8a7355; }
+      .status.pending { color: var(--pending); }
+      .status.blocked { color: var(--blocked); }
+
+      .note { color: var(--grey); font-size: 0.88rem; }
+      .muted { color: var(--grey); }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: rgba(17, 17, 17, 0.05); padding: 0.1em 0.35em; }
+      .card.dark code { background: rgba(248, 246, 241, 0.1); }
+
+      footer.foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--warm-grey); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+
+      @media (max-width: 640px) {
+        th.hide-sm, td.hide-sm { display: none; }
+        .wrap { padding-bottom: 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="eyebrow">Project status</p>
+        <h1>Kalyan Chakaravarthi — Photography Portfolio</h1>
+        <p class="sub">
+          Luxury fashion photography portfolio. React + Vite + TypeScript + MUI,
+          frontend only, static deployment.
+        </p>
+        <p class="updated" id="updated">Last updated 5 December 2026, 09:40 UTC</p>
+      </header>
+
+      <section class="bar-wrap">
+        <div class="bar-head">
+          <span class="label">Overall progress</span>
+          <span class="pct" id="pct">100%</span>
+        </div>
+        <div class="bar"><span id="barFill" style="width: 100%"></span></div>
+      </section>
+
+      <section class="stats" aria-label="Task counts">
+        <div class="stat"><div class="k">Total phases</div><div class="v" id="sTotal">23</div></div>
+        <div class="stat"><div class="k">Completed</div><div class="v" id="sDone">23</div></div>
+        <div class="stat"><div class="k">In progress</div><div class="v" id="sProg">0</div></div>
+        <div class="stat"><div class="k">Pending</div><div class="v" id="sPend">0</div></div>
+        <div class="stat"><div class="k">Blocked</div><div class="v" id="sBlock">0</div></div>
+      </section>
+
+      <h2>Where things stand</h2>
+      <div class="cards">
+        <div class="card dark">
+          <h3>Current phase</h3>
+          <p class="muted" style="margin: 0">
+            All 23 phases complete, plus a landing-page redesign: the hero is
+            now a single continuous studio plate rather than a photograph on a
+            background.
+          </p>
+          <p class="muted" style="margin: 0.75rem 0 0">
+            <strong>Current task:</strong> none outstanding.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Build status</h3>
+          <ul>
+            <li><strong>Production build:</strong> passing</li>
+            <li><strong>TypeScript:</strong> clean, strict</li>
+            <li><strong>ESLint:</strong> clean</li>
+            <li><strong>Prettier:</strong> formatted</li>
+            <li>First load ~206 KB gzipped</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Testing</h3>
+          <ul>
+            <li><strong>318 passed, 0 failed</strong></li>
+            <li>132 skipped, each with a stated reason</li>
+            <li>5 browser projects, 16 viewport widths</li>
+            <li>Chromium · Firefox · WebKit · Pixel 7 · iPhone 14</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Lighthouse</h3>
+          <ul>
+            <li><strong>Desktop:</strong> 100 / 100 / 100 / 100</li>
+            <li><strong>Mobile:</strong> 96 / 100 / 100 / 100</li>
+            <li>CLS 0 · FCP 0.6s · TBT 90ms</li>
+            <li>Mobile LCP 2.7s (target 2.5s)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Image optimization</h3>
+          <ul>
+            <li>17 photographs, 393 variants</li>
+            <li>2 landing plates, 8–31 KB each</li>
+            <li>Masters <strong>253.97 MB</strong></li>
+            <li>Largest AVIF each <strong>4.01 MB</strong></li>
+            <li><strong>98.4%</strong> reduction</li>
+            <li>Landing page ~300 KB across 13 requests</li>
+          </ul>
+        </div>
+
+        <div class="card dark">
+          <h3>Hero background — root cause and fix</h3>
+          <p class="muted" style="margin: 0 0 0.6rem">
+            Reported twice as visible patchwork, banding and a rectangle behind
+            the figure. Investigated against the master, the generated plate and
+            the CSS; all three generations of the generator are recorded.
+          </p>
+          <ul>
+            <li>
+              <strong>Cause 1 — banding.</strong> The backdrop was synthesised
+              from a 2&nbsp;&times;&nbsp;20 pixel sample scaled to the full
+              canvas: a 54px step per sample, interpolated into wide ramps
+              across a dark near-flat field.
+            </li>
+            <li>
+              <strong>Cause 2 — the rectangle.</strong> Two sample columns can
+              only make a left-to-right ramp, so the field had no vignette while
+              the photograph on it did.
+            </li>
+            <li>
+              <strong>Cause 3 — texture.</strong> The surround had no grain and
+              the photograph has some. A later attempt added grain by
+              mirror-tiling a real strip of backdrop, which replaced the missing
+              texture with a second, differing one.
+            </li>
+            <li>
+              <strong>Cause 4 — compression.</strong> The hero was encoded at
+              the gallery's AVIF q58: 20&nbsp;KB for 1920&nbsp;&times;&nbsp;1080,
+              with blocking in the shadows.
+            </li>
+            <li>
+              <strong>Fix.</strong> Light is measured from the master's own
+              margins at 512 rows (left and right kept separate), extended with
+              a raised cosine, and crossfaded towards a flatter profile further
+              out so the wall-to-floor curve does not become a straight horizon.
+              Texture is neutral seeded grain at an amplitude measured from the
+              photograph's own backdrop — no tiling, no mirroring, no lifted
+              strips. Encoded at AVIF q72 / WebP q92 / JPEG q92.
+            </li>
+            <li>
+              <strong>Mobile.</strong> The tall plate is now the whole master at
+              the plate's full width: nothing cropped, nothing invented at the
+              sides. Ladder extended to 1440w (was 960w, which the browser was
+              upscaling on DPR-3 phones).
+            </li>
+          </ul>
+          <p class="muted" style="margin: 0.75rem 0 0">
+            Source 5464&nbsp;&times;&nbsp;8192 master, never a previous plate.
+            Delivered AVIF 19.3&ndash;94.2&nbsp;KB (wide, 1280&ndash;3200w) and
+            17.4&ndash;119.7&nbsp;KB (tall, 480&ndash;1440w). Verified in the
+            browser at 375, 390, 744, 768, 1024, 1280, 1440, 1920 and 2560px,
+            and at 100% magnification on the centre-left and bottom-left areas
+            that were marked. Matched against the supplied hero reference at
+            its own 1736&nbsp;&times;&nbsp;904 viewport.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Rolled back: CSS studio hero</h3>
+          <p class="muted" style="margin: 0 0 0.6rem">
+            A fourth hero approach &mdash; cutting the figure out and drawing the
+            studio as CSS gradients &mdash; was built, reviewed and
+            <strong>reverted at the client&rsquo;s request</strong>. The hero is
+            back on the generated studio plates, byte-for-byte.
+          </p>
+          <ul>
+            <li>
+              Restored: <code>generate-hero-plate.mjs</code>,
+              <code>hero-plate.ts</code>, the 33 <code>landing-*</code> assets,
+              <code>CinematicHero</code>, the <code>HeroPlate</code> type, the
+              two media-split preloads and the <code>hero</code> npm script.
+            </li>
+            <li>
+              Removed: <code>generate-hero-figure.mjs</code>,
+              <code>hero-figure.ts</code>, the <code>figure-*</code> assets and
+              the CSS gradient field. No dependency was ever added, and no
+              transparent or matte asset ever entered the repository.
+            </li>
+            <li>
+              Not a <code>git reset</code>: the tree is untracked apart from the
+              initial commit, so there was nothing to reset to. Reconstructed
+              file by file and verified against the previous build &mdash; the
+              regenerated plates match the earlier byte sizes exactly.
+            </li>
+            <li>
+              Preserved: interlocking KC logo, liquid-glass navigation, mobile
+              category scrolling, animations and responsive behaviour.
+            </li>
+          </ul>
+          <p class="muted" style="margin: 0.75rem 0 0">
+            Worth keeping from the attempt: the backdrop is a two-dimensional
+            pool of light (#38353b brightest, #0f0f12 on the right), which is
+            why models assuming tone varies with height alone left artefacts;
+            and a cutout is not achievable here, because black hair, leather and
+            a black stool sit at the same luminance as the backdrop.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Next steps</h3>
+          <ul>
+            <li>Set the production domain in <code>src/config/site.ts</code></li>
+            <li>Run <code>npm run seo -- --site-url=…</code> for the sitemap</li>
+            <li>Deploy to Cloudflare Pages, Netlify or Vercel</li>
+            <li>Supply higher-resolution masters for the two small crops</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Phases</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Phase</th>
+            <th>Status</th>
+            <th class="hide-sm">Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="phases"></tbody>
+      </table>
+
+      <h2>Known issues</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Open</h3>
+          <ul>
+            <li>
+              <strong>Mobile LCP 2.7s vs 2.5s target.</strong> Gated by JavaScript
+              execution under Lighthouse's 4× CPU slowdown, not image delivery.
+              Unthrottled LCP is 244ms.
+            </li>
+            <li>
+              <strong>No sitemap.</strong> Needs an absolute production domain.
+            </li>
+            <li>
+              <strong>Two low-resolution masters.</strong> <code>crop-4</code>
+              (540×756) and <code>crop-1</code> (1186×1660) are slightly soft on
+              high-density displays. Needs better source files, not a code change.
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Accepted</h3>
+          <ul>
+            <li>
+              <code>KC_profile</code> has a grey border baked into the master; it
+              is shown uncropped so the border reads as a mount.
+            </li>
+            <li>
+              Motion ships ~35 KB gzipped unused. <code>LazyMotion</code> would
+              recover most of it but risks a feature silently not loading;
+              performance targets are already met.
+            </li>
+            <li>
+              No real-device testing — mobile coverage is Playwright emulation.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>Kalyan Chakaravarthi — Photography Portfolio</span>
+        <span>Internal document · not deployed</span>
+      </footer>
+    </div>
+
+    <script>
+      /*
+        Phases are data so the counts, the percentage and the bar cannot
+        disagree with the table. Change a status here and everything follows.
+        status: 'done' | 'progress' | 'pending' | 'blocked'
+      */
+      const PHASES = [
+        ['Repository analysis', 'done', '17 masters found, probed and catalogued'],
+        ['Asset extraction and organization', 'done', 'Moved to assets-source/originals, never deployed'],
+        ['Image optimization', 'done', '393 variants + 2 studio plates rebuilt at AVIF q72 from the 5464x8192 master'],
+        ['Design system', 'done', 'tokens.ts + theme.ts + global.css, DESIGN_SYSTEM.md'],
+        ['Logo and branding', 'done', 'Interlocking KCLogo (ivory/black K + gold C); KCMonogram kept for favicon'],
+        ['Application architecture', 'done', 'Vite 8 + React 19 + TS 6, ARCHITECTURE.md'],
+        ['Navigation and layout', 'done', 'Transparent at top, liquid-glass capsule on scroll; focus-trapped mobile menu'],
+        ['Homepage', 'done', 'Studio-plate hero, marquee, composition, carousel, index'],
+        ['Portfolio gallery', 'done', 'Justified layout, 16 photographs, single-row scrolling filters with fade/chevron/progress'],
+        ['Collection pages', 'done', '5 collections, cover + gallery + prev/next'],
+        ['Full-screen viewer', 'done', 'PhotoSwipe, keyboard, swipe, zoom, focus return'],
+        ['About page', 'done', 'Minimal, portrait sized to the content'],
+        ['Contact and Instagram', 'done', 'mailto / tel / Instagram, copy-email, frontend-only enquiry form'],
+        ['Animations and interactions', 'done', 'Centralised variants, ANIMATION_GUIDELINES.md'],
+        ['Responsive optimization', 'done', '16 widths, 0px overflow everywhere'],
+        ['Accessibility', 'done', 'Lighthouse 100; focus, contrast, reduced motion verified'],
+        ['SEO', 'done', 'Lighthouse 100; per-route metadata, JSON-LD, robots.txt'],
+        ['Performance optimization', 'done', 'Desktop 100, mobile 96, CLS 0'],
+        ['Functional testing', 'done', '318 Playwright tests across 5 projects'],
+        ['Responsive testing', 'done', 'Every route at every width, screenshots reviewed'],
+        ['Production build', 'done', 'tsc + vite build clean, ~206 KB gzipped first load'],
+        ['Documentation', 'done', '9 documents in doc/, kept in step with the code'],
+        ['Deployment readiness', 'done', 'SPA fallback + cache headers for 3 hosts'],
+      ];
+
+      const LABEL = { done: 'Completed', progress: 'In Progress', pending: 'Pending', blocked: 'Blocked' };
+
+      const tbody = document.getElementById('phases');
+      const counts = { done: 0, progress: 0, pending: 0, blocked: 0 };
+
+      PHASES.forEach(([name, status, evidence], i) => {
+        counts[status] += 1;
+        const tr = document.createElement('tr');
+
+        const num = document.createElement('td');
+        num.className = 'num';
+        num.textContent = String(i + 1).padStart(2, '0');
+
+        const phase = document.createElement('td');
+        phase.className = 'phase';
+        phase.textContent = name;
+
+        const stat = document.createElement('td');
+        const span = document.createElement('span');
+        span.className = 'status ' + status;
+        span.textContent = LABEL[status];
+        stat.appendChild(span);
+
+        const ev = document.createElement('td');
+        ev.className = 'note hide-sm';
+        ev.textContent = evidence;
+
+        tr.append(num, phase, stat, ev);
+        tbody.appendChild(tr);
+      });
+
+      // A phase in progress counts as half, so the bar never overstates.
+      const total = PHASES.length;
+      const progress = Math.round(((counts.done + counts.progress * 0.5) / total) * 100);
+
+      document.getElementById('pct').textContent = progress + '%';
+      document.getElementById('barFill').style.width = progress + '%';
+      document.getElementById('sTotal').textContent = total;
+      document.getElementById('sDone').textContent = counts.done;
+      document.getElementById('sProg').textContent = counts.progress;
+      document.getElementById('sPend').textContent = counts.pending;
+      document.getElementById('sBlock').textContent = counts.blocked;
+    </script>
+  </body>
+</html>

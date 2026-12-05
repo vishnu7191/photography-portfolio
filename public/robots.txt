@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Internal documentation and task tracking are not part of the site.
+Disallow: /doc/
