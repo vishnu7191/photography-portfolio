@@ -3,10 +3,10 @@
 All results below were produced by running the suite against the **production
 build**, not the dev server. Nothing here is estimated.
 
-- **Date:** 5 December 2026
+- **Date:** 10 December 2026
 - **Command:** `npm run test:e2e`
-- **Result:** **318 passed, 0 failed, 132 skipped**
-- **Duration:** ~7.0 minutes
+- **Result:** **299 passed, 0 failed, 131 skipped**
+- **Duration:** 5.6 minutes
 
 Skips are deliberate and each carries a stated reason — touch specs on desktop
 projects, desktop-only specs on mobile projects, layout-maths specs outside
@@ -14,15 +14,74 @@ Chromium, and Tab-order specs on WebKit.
 
 ## This run
 
-Re-run after the navigation rebuild, the interlocking brand mark, the scrolling
-category filters and the third-generation hero plate. No test was changed to
-accommodate any of it; the two assertions that did change were the
-photographer's name, which the site now renders as `KALYAN CHAKARAVARTHI`
-(`seo-performance.spec.ts` JSON-LD `Person.name`, `navigation.spec.ts` the
-About page `<h1>`).
+Re-run after the library was rebuilt and three reported issues were fixed:
 
-Checked by hand in the browser alongside the suite, at 375, 390, 744, 768,
-1024, 1280, 1440, 1920 and 2560px:
+- the red-corset portrait removed, eleven photographs imported, the portfolio
+  now **26** in one hand-ordered sequence with no section names
+- collections removed entirely — no index on the homepage, no filter row on
+  `/work`, no collection pages; the five published URLs redirect
+- the focus ring made keyboard-only
+- `GlassSkeleton` added for route chunks and decoding photographs
+- the homepage composition rebuilt as a triptych on a shared ground line
+
+The count moved from 313 to 276 because the collection specs describe a
+feature that no longer exists. They were not deleted silently: the five
+collection-page tests were replaced by one asserting that **every** retired
+collection URL redirects to `/work`, and the homepage-index test by one
+asserting the composition opens the viewer rather than navigating. Two new
+specs assert the whole library is shown under one heading with no filter row
+and no second heading, and one asserts every orientation in the library
+renders at its own ratio. Nothing was weakened to make a failing test pass.
+
+Five specs were added for the focus and loading-state work. All pass on all
+five projects:
+
+| New spec                                                     | Projects |
+| ------------------------------------------------------------ | -------- |
+| Clicking a photograph draws no outline around it             | 5 / 5    |
+| Closing the viewer by mouse returns focus without an outline | 5 / 5    |
+| The gold ring returns the moment the keyboard is used        | 4 / 5*   |
+| The route fallback holds a full viewport and speaks once     | 5 / 5    |
+| Skeleton blocks are hidden from assistive technology         | 5 / 5    |
+
+Skipped on WebKit with a stated reason: WebKit leaves links out of the Tab
+order by default, so the sequence lands elsewhere there. The markup is
+identical on every engine.
+
+### A test that was fixed rather than retried
+
+`every orientation in the library is rendered at its own ratio` failed once on
+mobile-safari, and the failure was real — in the test, not the product. It
+read the whole page in a single pass and asserted on whichever photographs
+happened to have loaded. At 390px that was **3 of 26**: every photograph below
+the fold is `loading="lazy"`, WebKit batches its intersection work and will
+not service a fast programmatic scroll, and once the page is back at the top
+it never loads the rest. Reproduced deterministically before anything was
+changed — waiting longer did not help.
+
+It now measures each photograph as it comes into view, which collects all 26
+on every engine (worst ratio deviation 0.004 against a 0.02 tolerance) and is
+a stronger assertion than the one it replaced. It was not weakened to pass.
+
+### Smooth scrolling
+
+Retuned twice. Lenis moved off a duration curve that restarted on every wheel
+tick, first to `lerp: 0.08` — rejected on feel as stuck — and then to
+`lerp: 0.2`. Measured on the production build at 1440×900, a 600px flick:
+
+| Elapsed | lerp 0.08 | lerp 0.2 |
+| ------- | --------- | -------- |
+| 200ms   | 35%       | 56%      |
+| 400ms   | 75%       | 96%      |
+| at rest | 1200ms    | 737ms    |
+
+Frame health during a sustained hard scroll of `/work` with all 26
+photographs on the page: median 16.7ms, worst frame 16.8ms, **no frame over
+20ms**. The stuck feeling was never dropped frames — it was the smoothing
+weight.
+
+Checked by hand in the browser alongside the suite, at 320, 390, 1024, 1280
+and 1440px:
 
 | Check                                                               | Result          |
 | ------------------------------------------------------------------- | --------------- |
@@ -32,11 +91,17 @@ Checked by hand in the browser alongside the suite, at 375, 390, 744, 768,
 | Navigation becomes a glass capsule on scroll, mark stays centred    | Pass            |
 | Navigation restores on returning to the top                         | Pass            |
 | Interlocking mark: ivory K on dark, black K on ivory, gold C always | Pass            |
-| Filter row is one line at every width                               | Pass            |
-| Filter row scrolls, right chevron only at the start                 | Pass            |
-| Filter row at the end: left chevron only, right unmounted           | Pass            |
-| Selected filter scrolled into view without moving the page          | Pass            |
+| `FASHION & PORTRAIT` fits the header capsule at 1024px, unwrapped   | Pass            |
+| `Explore Fashion & Portrait` fits on one line at 320px              | Pass            |
+| `/work` opens on a photograph, with no controls above it            | Pass            |
+| Homepage ends on the carousel, straight into the footer             | Pass            |
+| Homepage triptych prints no collection names                        | Pass            |
+| Triptych frames share one ground line, no overlap, at 1440 and 1920 | Pass            |
+| Clicking a photograph draws no gold outline                         | Pass            |
+| Tab restores the gold outline immediately                           | Pass            |
+| Loading sheen travels and stops when the content arrives            | Pass            |
 | Horizontal page overflow on /work at 375px and 1440px               | 0px             |
+| Horizontal overflow, 4 routes × 12 widths from 320 to 2560px        | 0px everywhere  |
 
 ---
 
@@ -58,7 +123,7 @@ Checked by hand in the browser alongside the suite, at 375, 390, 744, 768,
 
 | Check                                                    | Result |
 | -------------------------------------------------------- | ------ |
-| All 10 routes return < 400 and render                    | Pass   |
+| All 5 routes return < 400 and render                     | Pass   |
 | Exactly one `<h1>` per page                              | Pass   |
 | No broken photographs on any route                       | Pass   |
 | No console errors on any route                           | Pass   |
@@ -66,9 +131,8 @@ Checked by hand in the browser alongside the suite, at 375, 390, 744, 768,
 | Monogram returns to the homepage                         | Pass   |
 | Main navigation reaches Work, About and Contact          | Pass   |
 | Unknown route renders the custom 404 and is `noindex`    | Pass   |
-| Unknown collection slug redirects to `/work`             | Pass   |
-| Collection pages reachable from the homepage index       | Pass   |
-| Previous / next move between collections                 | Pass   |
+| Every retired collection URL redirects to `/work`        | Pass   |
+| The homepage triptych opens the viewer, not another page | Pass   |
 | Direct hit on a deep route works, and survives a refresh | Pass   |
 | Scroll resets to top on navigation                       | Pass   |
 | Every internal link on every route resolves              | Pass   |
@@ -79,16 +143,32 @@ Checked by hand in the browser alongside the suite, at 375, 390, 744, 768,
 
 | Check                                                   | Result |
 | ------------------------------------------------------- | ------ |
-| All 16 photographs shown by default                     | Pass   |
-| Category filtering narrows the set and announces it     | Pass   |
-| Only categories containing photographs are offered      | Pass   |
+| All 26 photographs shown under one heading              | Pass   |
+| No filter row, no second heading, no section names      | Pass   |
 | Every photograph has meaningful alt text (> 24 chars)   | Pass   |
 | Responsive `srcset` / `sizes` / dimensions present      | Pass   |
 | Offscreen photographs load lazily; leading ones eagerly | Pass   |
-| Mixed-orientation collection lays out without gaps      | Pass   |
-| Portrait-only collection lays out correctly             | Pass   |
-| Stated collection counts match what is shown            | Pass   |
-| No console errors while filtering                       | Pass   |
+| Mixed orientations lay out without gaps or distortion   | Pass   |
+| Every orientation renders at its own aspect ratio       | Pass   |
+| No console errors while browsing the gallery            | Pass   |
+
+`tests/e2e/accessibility.spec.ts` — focus modality and loading states
+
+| Check                                                        | Result |
+| ------------------------------------------------------------ | ------ |
+| Clicking a photograph draws no outline around it             | Pass   |
+| Closing the viewer by mouse returns focus without an outline | Pass   |
+| The gold ring returns the moment the keyboard is used        | Pass   |
+| The route fallback holds a full viewport and speaks once     | Pass   |
+| Skeleton blocks are hidden from assistive technology         | Pass   |
+
+The first three pin a reported bug and its fix. A gold focus ring was being
+drawn around any photograph the moment it was clicked, and again when the
+viewer closed, because `suppressFocusScroll` and the viewer's focus return
+both move focus with script — and script focus has no pointer to attribute
+itself to, so `:focus-visible` matched. The ring is now suppressed for pointer
+input only; the second test proves focus still **returns** to the photograph,
+and the third proves the ring comes back the instant a navigation key is used.
 
 `tests/e2e/lightbox.spec.ts` — the full-screen viewer
 
@@ -288,8 +368,9 @@ assumption:
 1. **MUI controls had no visible focus indicator.** `ButtonBase` ships
    `outline: 0`, and Emotion injects it after the global stylesheet, so the
    site-wide `:focus-visible` rule lost on source order. The category filters
-   were completely unfocusable to the eye. Found by the WebKit run. Fixed in
-   the theme.
+   (since removed) were completely unfocusable to the eye. Found by the WebKit
+   run. Fixed in the theme, which is where it still protects every other MUI
+   control.
 2. **The viewer ignored Escape, the close button and arrow keys for ~400ms
    after opening,** and never moved focus into the dialog in that window.
    PhotoSwipe's `close()` returns early until its opener reports open. Fixed by

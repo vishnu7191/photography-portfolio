@@ -211,6 +211,13 @@ export const theme: Theme = createTheme({
             outline: `2px solid ${palette.gold}`,
             outlineOffset: 3,
           },
+          // Emotion injects this after the global stylesheet, so the pointer
+          // guard there would lose on source order for MUI controls. Restate
+          // it here for the same reason the rule above exists at all.
+          'html[data-kc-input="pointer"] &:focus-visible': {
+            outline: 'none',
+            outlineOffset: 0,
+          },
         },
       },
     },

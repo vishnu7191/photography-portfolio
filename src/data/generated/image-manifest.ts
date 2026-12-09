@@ -63,6 +63,111 @@ export const generatedImages: readonly GeneratedImage[] = [
     }
   },
   {
+    "id": "0y8a0714-2",
+    "originalFile": "0Y8A0714-2 copy.jpg",
+    "width": 5464,
+    "height": 8192,
+    "aspectRatio": 0.66699,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoUAB4APt1cpEyopSOiMAgBEBuJZwDKACHhX9vg1dIkRjZrd/+2aAIn7g9S4AD+3qdbsSCwbwdbbJpPotbacfbzGHyktSgfDLrlQEikWTnYVx+R+biayVLRAo9bGR6LPspVm5txrAS4WSv8GtR/nyGUVz6XrdmB8VS8Sot1R9PvTEROWDJN+XdzbL2lMgeFRHkCv4MarOtmZIAAAAA=",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/0y8a0714-2/0y8a0714-2-320.avif 320w, /images/optimized/0y8a0714-2/0y8a0714-2-480.avif 480w, /images/optimized/0y8a0714-2/0y8a0714-2-640.avif 640w, /images/optimized/0y8a0714-2/0y8a0714-2-768.avif 768w, /images/optimized/0y8a0714-2/0y8a0714-2-960.avif 960w, /images/optimized/0y8a0714-2/0y8a0714-2-1280.avif 1280w, /images/optimized/0y8a0714-2/0y8a0714-2-1600.avif 1600w, /images/optimized/0y8a0714-2/0y8a0714-2-1920.avif 1920w",
+      "webp": "/images/optimized/0y8a0714-2/0y8a0714-2-320.webp 320w, /images/optimized/0y8a0714-2/0y8a0714-2-480.webp 480w, /images/optimized/0y8a0714-2/0y8a0714-2-640.webp 640w, /images/optimized/0y8a0714-2/0y8a0714-2-768.webp 768w, /images/optimized/0y8a0714-2/0y8a0714-2-960.webp 960w, /images/optimized/0y8a0714-2/0y8a0714-2-1280.webp 1280w, /images/optimized/0y8a0714-2/0y8a0714-2-1600.webp 1600w, /images/optimized/0y8a0714-2/0y8a0714-2-1920.webp 1920w",
+      "jpeg": "/images/optimized/0y8a0714-2/0y8a0714-2-320.jpg 320w, /images/optimized/0y8a0714-2/0y8a0714-2-480.jpg 480w, /images/optimized/0y8a0714-2/0y8a0714-2-640.jpg 640w, /images/optimized/0y8a0714-2/0y8a0714-2-768.jpg 768w, /images/optimized/0y8a0714-2/0y8a0714-2-960.jpg 960w, /images/optimized/0y8a0714-2/0y8a0714-2-1280.jpg 1280w, /images/optimized/0y8a0714-2/0y8a0714-2-1600.jpg 1600w, /images/optimized/0y8a0714-2/0y8a0714-2-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/0y8a0714-2/0y8a0714-2-1920.jpg",
+    "thumbnailSrc": "/images/optimized/0y8a0714-2/0y8a0714-2-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/0y8a0714-2/0y8a0714-2-1920.avif",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 157611
+      },
+      "webp": {
+        "src": "/images/optimized/0y8a0714-2/0y8a0714-2-1920.webp",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 231472
+      },
+      "jpeg": {
+        "src": "/images/optimized/0y8a0714-2/0y8a0714-2-1920.jpg",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 389798
+      }
+    },
+    "bytes": {
+      "original": 20237634,
+      "optimizedTotal": 2239304,
+      "largestAvif": 157611
+    }
+  },
+  {
+    "id": "0y8a0714-6",
+    "originalFile": "0Y8A0714-6 copy.jpg",
+    "width": 6213,
+    "height": 3495,
+    "aspectRatio": 1.77768,
+    "aspectRatioLabel": "16:9",
+    "orientation": "landscape",
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBdgA0ZyvjnRSQ88AAD+yneXyjgthXuXcrWL6aZZ58al0okgHGwrGg8y70esmZe8Aix52HfYdxwCdrGNcWQODZaE2E8Q4kA062+wBJLeVhg16LeU/rZE05cA4wwA",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920,
+      2560
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/0y8a0714-6/0y8a0714-6-320.avif 320w, /images/optimized/0y8a0714-6/0y8a0714-6-480.avif 480w, /images/optimized/0y8a0714-6/0y8a0714-6-640.avif 640w, /images/optimized/0y8a0714-6/0y8a0714-6-768.avif 768w, /images/optimized/0y8a0714-6/0y8a0714-6-960.avif 960w, /images/optimized/0y8a0714-6/0y8a0714-6-1280.avif 1280w, /images/optimized/0y8a0714-6/0y8a0714-6-1600.avif 1600w, /images/optimized/0y8a0714-6/0y8a0714-6-1920.avif 1920w, /images/optimized/0y8a0714-6/0y8a0714-6-2560.avif 2560w",
+      "webp": "/images/optimized/0y8a0714-6/0y8a0714-6-320.webp 320w, /images/optimized/0y8a0714-6/0y8a0714-6-480.webp 480w, /images/optimized/0y8a0714-6/0y8a0714-6-640.webp 640w, /images/optimized/0y8a0714-6/0y8a0714-6-768.webp 768w, /images/optimized/0y8a0714-6/0y8a0714-6-960.webp 960w, /images/optimized/0y8a0714-6/0y8a0714-6-1280.webp 1280w, /images/optimized/0y8a0714-6/0y8a0714-6-1600.webp 1600w, /images/optimized/0y8a0714-6/0y8a0714-6-1920.webp 1920w, /images/optimized/0y8a0714-6/0y8a0714-6-2560.webp 2560w",
+      "jpeg": "/images/optimized/0y8a0714-6/0y8a0714-6-320.jpg 320w, /images/optimized/0y8a0714-6/0y8a0714-6-480.jpg 480w, /images/optimized/0y8a0714-6/0y8a0714-6-640.jpg 640w, /images/optimized/0y8a0714-6/0y8a0714-6-768.jpg 768w, /images/optimized/0y8a0714-6/0y8a0714-6-960.jpg 960w, /images/optimized/0y8a0714-6/0y8a0714-6-1280.jpg 1280w, /images/optimized/0y8a0714-6/0y8a0714-6-1600.jpg 1600w, /images/optimized/0y8a0714-6/0y8a0714-6-1920.jpg 1920w, /images/optimized/0y8a0714-6/0y8a0714-6-2560.jpg 2560w"
+    },
+    "fallbackSrc": "/images/optimized/0y8a0714-6/0y8a0714-6-2560.jpg",
+    "thumbnailSrc": "/images/optimized/0y8a0714-6/0y8a0714-6-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/0y8a0714-6/0y8a0714-6-2560.avif",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 247042
+      },
+      "webp": {
+        "src": "/images/optimized/0y8a0714-6/0y8a0714-6-2560.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 409642
+      },
+      "jpeg": {
+        "src": "/images/optimized/0y8a0714-6/0y8a0714-6-2560.jpg",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 598603
+      }
+    },
+    "bytes": {
+      "original": 9992782,
+      "optimizedTotal": 3398846,
+      "largestAvif": 247042
+    }
+  },
+  {
     "id": "0y8a1174",
     "originalFile": "0Y8A1174 copy.jpg",
     "width": 5464,
@@ -174,7 +279,7 @@ export const generatedImages: readonly GeneratedImage[] = [
     "aspectRatio": 0.64839,
     "aspectRatioLabel": "2:3",
     "orientation": "portrait",
-    "placeholder": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASoUAB8APt1ep0yopSOiMAgBEBuJQBOlFjArThTFO7CaOm6goIa8yjEEN08MJGyAAP7tYR9PrVnzNVTYDrbm0mlqJ7fHJnAkXxukWU16JxzI2PbNnLIC/lAZcMn+Tom4cPNCuP5pScYotT11dpAX+EdzN+mN3PKk9zZye60svrT9da+bO/Rdtb5I4WXrJn63H5O6ucvpMpdpPtRSH9Low/E2W6MneNJpPaERIg+3wH4SGjSF0nZCH1knb6oei7Tl41X6is4zhs6eaCh8V0AAAA==",
+    "placeholder": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoUAB8APt1apEyopSOiMAgBEBuJZQAAQy1x+a8D/2lBz8ycjry0jzR9i2rLwWAA/u/XTuhSJHYBLBZ8xeRFDxi7yT2ofUX/XS77KHcVH3lV68ZISD1QqQZQWiWEGU4zrXCQvcBIZpvxoE3v19xVl5mVH7nHWUDVZRii1x1sn62QJlaf7TM0N1ABgcWz9Gvgf6Jffx2jlm8Ja+0CXOB8hOztfABm5dMAMr7mlHqvloIKD7di/kntN8kjNHggkAAA",
     "widths": [
       320,
       480,
@@ -197,25 +302,25 @@ export const generatedImages: readonly GeneratedImage[] = [
         "src": "/images/optimized/diya/diya-1920.avif",
         "width": 1920,
         "height": 2961,
-        "bytes": 215794
+        "bytes": 211341
       },
       "webp": {
         "src": "/images/optimized/diya/diya-1920.webp",
         "width": 1920,
         "height": 2961,
-        "bytes": 353088
+        "bytes": 346670
       },
       "jpeg": {
         "src": "/images/optimized/diya/diya-1920.jpg",
         "width": 1920,
         "height": 2961,
-        "bytes": 545760
+        "bytes": 531800
       }
     },
     "bytes": {
-      "original": 22115935,
-      "optimizedTotal": 3184693,
-      "largestAvif": 215794
+      "original": 20194296,
+      "optimizedTotal": 3095361,
+      "largestAvif": 211341
     }
   },
   {
@@ -427,6 +532,268 @@ export const generatedImages: readonly GeneratedImage[] = [
     }
   },
   {
+    "id": "untitled-6",
+    "originalFile": "Untitled-6.jpg",
+    "width": 3600,
+    "height": 5400,
+    "aspectRatio": 0.66667,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoUAB4APt1cqU6opKOiMBgIARAbiUAYH5/gjr3E6pCEKjqqUF1JP+WShfUOXo9AQAAA/vHg+h+ZhEZikA5ii1hUsd+jfnUhnnDtzm17y8FB5ROgoF0cm485HxPmY64UvtMuevz4iVsX4jY6w6sr0BtRWKUssW2Du09PcAa+iHVFwkBEhLKQr8E/53q5bmkwBo6dc4hxvjGyZnJzuwSTIFedryrLfotOpD0kxHbuqxEQJzrgnH1A7cDMySH42527XenHLfyaVYelERBv4wAr1lSBrZfqMdV3pbYP/MHNDcEAAA==",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/untitled-6/untitled-6-320.avif 320w, /images/optimized/untitled-6/untitled-6-480.avif 480w, /images/optimized/untitled-6/untitled-6-640.avif 640w, /images/optimized/untitled-6/untitled-6-768.avif 768w, /images/optimized/untitled-6/untitled-6-960.avif 960w, /images/optimized/untitled-6/untitled-6-1280.avif 1280w, /images/optimized/untitled-6/untitled-6-1600.avif 1600w, /images/optimized/untitled-6/untitled-6-1920.avif 1920w",
+      "webp": "/images/optimized/untitled-6/untitled-6-320.webp 320w, /images/optimized/untitled-6/untitled-6-480.webp 480w, /images/optimized/untitled-6/untitled-6-640.webp 640w, /images/optimized/untitled-6/untitled-6-768.webp 768w, /images/optimized/untitled-6/untitled-6-960.webp 960w, /images/optimized/untitled-6/untitled-6-1280.webp 1280w, /images/optimized/untitled-6/untitled-6-1600.webp 1600w, /images/optimized/untitled-6/untitled-6-1920.webp 1920w",
+      "jpeg": "/images/optimized/untitled-6/untitled-6-320.jpg 320w, /images/optimized/untitled-6/untitled-6-480.jpg 480w, /images/optimized/untitled-6/untitled-6-640.jpg 640w, /images/optimized/untitled-6/untitled-6-768.jpg 768w, /images/optimized/untitled-6/untitled-6-960.jpg 960w, /images/optimized/untitled-6/untitled-6-1280.jpg 1280w, /images/optimized/untitled-6/untitled-6-1600.jpg 1600w, /images/optimized/untitled-6/untitled-6-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/untitled-6/untitled-6-1920.jpg",
+    "thumbnailSrc": "/images/optimized/untitled-6/untitled-6-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/untitled-6/untitled-6-1920.avif",
+        "width": 1920,
+        "height": 2880,
+        "bytes": 396374
+      },
+      "webp": {
+        "src": "/images/optimized/untitled-6/untitled-6-1920.webp",
+        "width": 1920,
+        "height": 2880,
+        "bytes": 614982
+      },
+      "jpeg": {
+        "src": "/images/optimized/untitled-6/untitled-6-1920.jpg",
+        "width": 1920,
+        "height": 2880,
+        "bytes": 967383
+      }
+    },
+    "bytes": {
+      "original": 9125993,
+      "optimizedTotal": 6091959,
+      "largestAvif": 396374
+    }
+  },
+  {
+    "id": "ana-bb",
+    "originalFile": "ana bb copy.jpg",
+    "width": 5464,
+    "height": 8192,
+    "aspectRatio": 0.66699,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoUAB4APt1gqE4opaOiMBgIARAbiWcAA+Q5A2DBOUCF/Q71dYiPfAAA/vNys+btZPAVha+hwzmOBeDtb+fViyKfqbggSoU+1uCo9b6PqmJVUeXdfImfc6N0hBbYecuMdRTRNm9J/lHvJMSKH4T17XejbHJhjgN3CJ6ZLNqFp0UMbM+g2UkmsyFudybo68cAAAA=",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/ana-bb/ana-bb-320.avif 320w, /images/optimized/ana-bb/ana-bb-480.avif 480w, /images/optimized/ana-bb/ana-bb-640.avif 640w, /images/optimized/ana-bb/ana-bb-768.avif 768w, /images/optimized/ana-bb/ana-bb-960.avif 960w, /images/optimized/ana-bb/ana-bb-1280.avif 1280w, /images/optimized/ana-bb/ana-bb-1600.avif 1600w, /images/optimized/ana-bb/ana-bb-1920.avif 1920w",
+      "webp": "/images/optimized/ana-bb/ana-bb-320.webp 320w, /images/optimized/ana-bb/ana-bb-480.webp 480w, /images/optimized/ana-bb/ana-bb-640.webp 640w, /images/optimized/ana-bb/ana-bb-768.webp 768w, /images/optimized/ana-bb/ana-bb-960.webp 960w, /images/optimized/ana-bb/ana-bb-1280.webp 1280w, /images/optimized/ana-bb/ana-bb-1600.webp 1600w, /images/optimized/ana-bb/ana-bb-1920.webp 1920w",
+      "jpeg": "/images/optimized/ana-bb/ana-bb-320.jpg 320w, /images/optimized/ana-bb/ana-bb-480.jpg 480w, /images/optimized/ana-bb/ana-bb-640.jpg 640w, /images/optimized/ana-bb/ana-bb-768.jpg 768w, /images/optimized/ana-bb/ana-bb-960.jpg 960w, /images/optimized/ana-bb/ana-bb-1280.jpg 1280w, /images/optimized/ana-bb/ana-bb-1600.jpg 1600w, /images/optimized/ana-bb/ana-bb-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/ana-bb/ana-bb-1920.jpg",
+    "thumbnailSrc": "/images/optimized/ana-bb/ana-bb-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/ana-bb/ana-bb-1920.avif",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 55306
+      },
+      "webp": {
+        "src": "/images/optimized/ana-bb/ana-bb-1920.webp",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 82608
+      },
+      "jpeg": {
+        "src": "/images/optimized/ana-bb/ana-bb-1920.jpg",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 188486
+      }
+    },
+    "bytes": {
+      "original": 12495859,
+      "optimizedTotal": 1029372,
+      "largestAvif": 55306
+    }
+  },
+  {
+    "id": "ana-bb-2",
+    "originalFile": "ana bb-2.jpg",
+    "width": 2529,
+    "height": 1423,
+    "aspectRatio": 1.77723,
+    "aspectRatioLabel": "16:9",
+    "orientation": "landscape",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJaQAAXvf6zXHHgwAA/vHl4nNaAg80gZFPkSa2X4i5FFeUrH/90NEF9It7tM2Qik+NZ7yQETJqW2HpdXvNMTZ1kuvBhmyHnCAAAA==",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920,
+      2529
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/ana-bb-2/ana-bb-2-320.avif 320w, /images/optimized/ana-bb-2/ana-bb-2-480.avif 480w, /images/optimized/ana-bb-2/ana-bb-2-640.avif 640w, /images/optimized/ana-bb-2/ana-bb-2-768.avif 768w, /images/optimized/ana-bb-2/ana-bb-2-960.avif 960w, /images/optimized/ana-bb-2/ana-bb-2-1280.avif 1280w, /images/optimized/ana-bb-2/ana-bb-2-1600.avif 1600w, /images/optimized/ana-bb-2/ana-bb-2-1920.avif 1920w, /images/optimized/ana-bb-2/ana-bb-2-2529.avif 2529w",
+      "webp": "/images/optimized/ana-bb-2/ana-bb-2-320.webp 320w, /images/optimized/ana-bb-2/ana-bb-2-480.webp 480w, /images/optimized/ana-bb-2/ana-bb-2-640.webp 640w, /images/optimized/ana-bb-2/ana-bb-2-768.webp 768w, /images/optimized/ana-bb-2/ana-bb-2-960.webp 960w, /images/optimized/ana-bb-2/ana-bb-2-1280.webp 1280w, /images/optimized/ana-bb-2/ana-bb-2-1600.webp 1600w, /images/optimized/ana-bb-2/ana-bb-2-1920.webp 1920w, /images/optimized/ana-bb-2/ana-bb-2-2529.webp 2529w",
+      "jpeg": "/images/optimized/ana-bb-2/ana-bb-2-320.jpg 320w, /images/optimized/ana-bb-2/ana-bb-2-480.jpg 480w, /images/optimized/ana-bb-2/ana-bb-2-640.jpg 640w, /images/optimized/ana-bb-2/ana-bb-2-768.jpg 768w, /images/optimized/ana-bb-2/ana-bb-2-960.jpg 960w, /images/optimized/ana-bb-2/ana-bb-2-1280.jpg 1280w, /images/optimized/ana-bb-2/ana-bb-2-1600.jpg 1600w, /images/optimized/ana-bb-2/ana-bb-2-1920.jpg 1920w, /images/optimized/ana-bb-2/ana-bb-2-2529.jpg 2529w"
+    },
+    "fallbackSrc": "/images/optimized/ana-bb-2/ana-bb-2-2529.jpg",
+    "thumbnailSrc": "/images/optimized/ana-bb-2/ana-bb-2-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/ana-bb-2/ana-bb-2-2529.avif",
+        "width": 2529,
+        "height": 1423,
+        "bytes": 78407
+      },
+      "webp": {
+        "src": "/images/optimized/ana-bb-2/ana-bb-2-2529.webp",
+        "width": 2529,
+        "height": 1423,
+        "bytes": 114044
+      },
+      "jpeg": {
+        "src": "/images/optimized/ana-bb-2/ana-bb-2-2529.jpg",
+        "width": 2529,
+        "height": 1423,
+        "bytes": 226197
+      }
+    },
+    "bytes": {
+      "original": 1417580,
+      "optimizedTotal": 1178358,
+      "largestAvif": 78407
+    }
+  },
+  {
+    "id": "ana-blue-1",
+    "originalFile": "ana blue copy-1.jpg",
+    "width": 5464,
+    "height": 8192,
+    "aspectRatio": 0.66699,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoUAB4APt1kqU+opSOiKAqpEBuJZQC/OYvXWZKVqrE167mKyEm0A+UPxb7KiKp2bAAA/vYS84N8lk5Bc+vN8cAcJoI4Q+b8AmqUp/EMAN7dhZNTB/0Omp8mBvoCsYs5rGCWKTaUB6BSRjokDcyRyIrBOfwQ/62YyCqSU5iExTulV7BnZxpwW2Or4Yp0IeDAdtApVjSqdbNlsQ16FsCE4TXxmXr/LmlL8hUL/RqUQ1IUnf9Ztr84lEfe7zKcb+mwxiM65KVC5hPX1L4wOgiyvn8tYvnvee2AAAA=",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/ana-blue-1/ana-blue-1-320.avif 320w, /images/optimized/ana-blue-1/ana-blue-1-480.avif 480w, /images/optimized/ana-blue-1/ana-blue-1-640.avif 640w, /images/optimized/ana-blue-1/ana-blue-1-768.avif 768w, /images/optimized/ana-blue-1/ana-blue-1-960.avif 960w, /images/optimized/ana-blue-1/ana-blue-1-1280.avif 1280w, /images/optimized/ana-blue-1/ana-blue-1-1600.avif 1600w, /images/optimized/ana-blue-1/ana-blue-1-1920.avif 1920w",
+      "webp": "/images/optimized/ana-blue-1/ana-blue-1-320.webp 320w, /images/optimized/ana-blue-1/ana-blue-1-480.webp 480w, /images/optimized/ana-blue-1/ana-blue-1-640.webp 640w, /images/optimized/ana-blue-1/ana-blue-1-768.webp 768w, /images/optimized/ana-blue-1/ana-blue-1-960.webp 960w, /images/optimized/ana-blue-1/ana-blue-1-1280.webp 1280w, /images/optimized/ana-blue-1/ana-blue-1-1600.webp 1600w, /images/optimized/ana-blue-1/ana-blue-1-1920.webp 1920w",
+      "jpeg": "/images/optimized/ana-blue-1/ana-blue-1-320.jpg 320w, /images/optimized/ana-blue-1/ana-blue-1-480.jpg 480w, /images/optimized/ana-blue-1/ana-blue-1-640.jpg 640w, /images/optimized/ana-blue-1/ana-blue-1-768.jpg 768w, /images/optimized/ana-blue-1/ana-blue-1-960.jpg 960w, /images/optimized/ana-blue-1/ana-blue-1-1280.jpg 1280w, /images/optimized/ana-blue-1/ana-blue-1-1600.jpg 1600w, /images/optimized/ana-blue-1/ana-blue-1-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/ana-blue-1/ana-blue-1-1920.jpg",
+    "thumbnailSrc": "/images/optimized/ana-blue-1/ana-blue-1-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/ana-blue-1/ana-blue-1-1920.avif",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 310878
+      },
+      "webp": {
+        "src": "/images/optimized/ana-blue-1/ana-blue-1-1920.webp",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 525132
+      },
+      "jpeg": {
+        "src": "/images/optimized/ana-blue-1/ana-blue-1-1920.jpg",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 775597
+      }
+    },
+    "bytes": {
+      "original": 18973168,
+      "optimizedTotal": 4442646,
+      "largestAvif": 310878
+    }
+  },
+  {
+    "id": "ana-blue-2",
+    "originalFile": "ana blue copy-2.jpg",
+    "width": 3537,
+    "height": 1990,
+    "aspectRatio": 1.77739,
+    "aspectRatioLabel": "16:9",
+    "orientation": "landscape",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJQAALyuPGaSohTjx2tkAA/vHfIzNnrvXa8IFfXF3KuKOV1mtMx5YlXKy90sCLyAREIAzLAUC+6y+GaW2J1PA6nFm4elrUvDGmimNxFJ+8vsAA",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920,
+      2560
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/ana-blue-2/ana-blue-2-320.avif 320w, /images/optimized/ana-blue-2/ana-blue-2-480.avif 480w, /images/optimized/ana-blue-2/ana-blue-2-640.avif 640w, /images/optimized/ana-blue-2/ana-blue-2-768.avif 768w, /images/optimized/ana-blue-2/ana-blue-2-960.avif 960w, /images/optimized/ana-blue-2/ana-blue-2-1280.avif 1280w, /images/optimized/ana-blue-2/ana-blue-2-1600.avif 1600w, /images/optimized/ana-blue-2/ana-blue-2-1920.avif 1920w, /images/optimized/ana-blue-2/ana-blue-2-2560.avif 2560w",
+      "webp": "/images/optimized/ana-blue-2/ana-blue-2-320.webp 320w, /images/optimized/ana-blue-2/ana-blue-2-480.webp 480w, /images/optimized/ana-blue-2/ana-blue-2-640.webp 640w, /images/optimized/ana-blue-2/ana-blue-2-768.webp 768w, /images/optimized/ana-blue-2/ana-blue-2-960.webp 960w, /images/optimized/ana-blue-2/ana-blue-2-1280.webp 1280w, /images/optimized/ana-blue-2/ana-blue-2-1600.webp 1600w, /images/optimized/ana-blue-2/ana-blue-2-1920.webp 1920w, /images/optimized/ana-blue-2/ana-blue-2-2560.webp 2560w",
+      "jpeg": "/images/optimized/ana-blue-2/ana-blue-2-320.jpg 320w, /images/optimized/ana-blue-2/ana-blue-2-480.jpg 480w, /images/optimized/ana-blue-2/ana-blue-2-640.jpg 640w, /images/optimized/ana-blue-2/ana-blue-2-768.jpg 768w, /images/optimized/ana-blue-2/ana-blue-2-960.jpg 960w, /images/optimized/ana-blue-2/ana-blue-2-1280.jpg 1280w, /images/optimized/ana-blue-2/ana-blue-2-1600.jpg 1600w, /images/optimized/ana-blue-2/ana-blue-2-1920.jpg 1920w, /images/optimized/ana-blue-2/ana-blue-2-2560.jpg 2560w"
+    },
+    "fallbackSrc": "/images/optimized/ana-blue-2/ana-blue-2-2560.jpg",
+    "thumbnailSrc": "/images/optimized/ana-blue-2/ana-blue-2-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/ana-blue-2/ana-blue-2-2560.avif",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 259498
+      },
+      "webp": {
+        "src": "/images/optimized/ana-blue-2/ana-blue-2-2560.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 464998
+      },
+      "jpeg": {
+        "src": "/images/optimized/ana-blue-2/ana-blue-2-2560.jpg",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 641859
+      }
+    },
+    "bytes": {
+      "original": 4399260,
+      "optimizedTotal": 3644476,
+      "largestAvif": 259498
+    }
+  },
+  {
     "id": "ana-blue",
     "originalFile": "ana blue copy.jpg",
     "width": 5464,
@@ -476,58 +843,6 @@ export const generatedImages: readonly GeneratedImage[] = [
       "original": 16930798,
       "optimizedTotal": 2367813,
       "largestAvif": 168880
-    }
-  },
-  {
-    "id": "ana-red",
-    "originalFile": "ana red.jpg",
-    "width": 5464,
-    "height": 8192,
-    "aspectRatio": 0.66699,
-    "aspectRatioLabel": "2:3",
-    "orientation": "portrait",
-    "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBQCdASoUAB4APt1ip04opaOiMBgIARAbiUAYyAaQBYwTtfBIybMTS3E345J6c1kO3IvAAP7zdJmwOTwwElZR9I1CDfA15n6SRx7FmAQNL/vnGuhbGnlO3AG+BLk/dGcMuYuUpher/Tpk4iYittgI7m4Mn8j3Pe+6TCWSYGMoG8dHHMOH35qn63OaB++zpL8LWXtiUuUM0hY2+IZ5PyZCFzPUmWFGhXo9FSywY1AAAA==",
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600,
-      1920
-    ],
-    "srcSet": {
-      "avif": "/images/optimized/ana-red/ana-red-320.avif 320w, /images/optimized/ana-red/ana-red-480.avif 480w, /images/optimized/ana-red/ana-red-640.avif 640w, /images/optimized/ana-red/ana-red-768.avif 768w, /images/optimized/ana-red/ana-red-960.avif 960w, /images/optimized/ana-red/ana-red-1280.avif 1280w, /images/optimized/ana-red/ana-red-1600.avif 1600w, /images/optimized/ana-red/ana-red-1920.avif 1920w",
-      "webp": "/images/optimized/ana-red/ana-red-320.webp 320w, /images/optimized/ana-red/ana-red-480.webp 480w, /images/optimized/ana-red/ana-red-640.webp 640w, /images/optimized/ana-red/ana-red-768.webp 768w, /images/optimized/ana-red/ana-red-960.webp 960w, /images/optimized/ana-red/ana-red-1280.webp 1280w, /images/optimized/ana-red/ana-red-1600.webp 1600w, /images/optimized/ana-red/ana-red-1920.webp 1920w",
-      "jpeg": "/images/optimized/ana-red/ana-red-320.jpg 320w, /images/optimized/ana-red/ana-red-480.jpg 480w, /images/optimized/ana-red/ana-red-640.jpg 640w, /images/optimized/ana-red/ana-red-768.jpg 768w, /images/optimized/ana-red/ana-red-960.jpg 960w, /images/optimized/ana-red/ana-red-1280.jpg 1280w, /images/optimized/ana-red/ana-red-1600.jpg 1600w, /images/optimized/ana-red/ana-red-1920.jpg 1920w"
-    },
-    "fallbackSrc": "/images/optimized/ana-red/ana-red-1920.jpg",
-    "thumbnailSrc": "/images/optimized/ana-red/ana-red-320.jpg",
-    "lightbox": {
-      "avif": {
-        "src": "/images/optimized/ana-red/ana-red-1920.avif",
-        "width": 1920,
-        "height": 2879,
-        "bytes": 367032
-      },
-      "webp": {
-        "src": "/images/optimized/ana-red/ana-red-1920.webp",
-        "width": 1920,
-        "height": 2879,
-        "bytes": 490474
-      },
-      "jpeg": {
-        "src": "/images/optimized/ana-red/ana-red-1920.jpg",
-        "width": 1920,
-        "height": 2879,
-        "bytes": 778670
-      }
-    },
-    "bytes": {
-      "original": 21880634,
-      "optimizedTotal": 4542034,
-      "largestAvif": 367032
     }
   },
   {
@@ -636,103 +951,6 @@ export const generatedImages: readonly GeneratedImage[] = [
     }
   },
   {
-    "id": "crop-1",
-    "originalFile": "crop-1.jpg",
-    "width": 1186,
-    "height": 1660,
-    "aspectRatio": 0.71446,
-    "aspectRatioLabel": "3:4",
-    "orientation": "portrait",
-    "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBQCdASoUABwAPt1irE8opSSiKAqpEBuJYwC1Gy/BRqu1IUXe5ww2+nzopjsdXl4vTSlwAP6r1cGL1wnAIf0MpqkpjDC+4c55nzyESm6SFBT71lhof4SNAe+gHQJePy1mpGmArO02Xx5crb4hVn4LoW53yS2hu33lq74jQH+5zC0z/Qfxn9XhFFdBsARIRXiBMIZPmcAPaFDT63Pbmr+HZk1M5qbXgMEvggAA",
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1186
-    ],
-    "srcSet": {
-      "avif": "/images/optimized/crop-1/crop-1-320.avif 320w, /images/optimized/crop-1/crop-1-480.avif 480w, /images/optimized/crop-1/crop-1-640.avif 640w, /images/optimized/crop-1/crop-1-768.avif 768w, /images/optimized/crop-1/crop-1-960.avif 960w, /images/optimized/crop-1/crop-1-1186.avif 1186w",
-      "webp": "/images/optimized/crop-1/crop-1-320.webp 320w, /images/optimized/crop-1/crop-1-480.webp 480w, /images/optimized/crop-1/crop-1-640.webp 640w, /images/optimized/crop-1/crop-1-768.webp 768w, /images/optimized/crop-1/crop-1-960.webp 960w, /images/optimized/crop-1/crop-1-1186.webp 1186w",
-      "jpeg": "/images/optimized/crop-1/crop-1-320.jpg 320w, /images/optimized/crop-1/crop-1-480.jpg 480w, /images/optimized/crop-1/crop-1-640.jpg 640w, /images/optimized/crop-1/crop-1-768.jpg 768w, /images/optimized/crop-1/crop-1-960.jpg 960w, /images/optimized/crop-1/crop-1-1186.jpg 1186w"
-    },
-    "fallbackSrc": "/images/optimized/crop-1/crop-1-1186.jpg",
-    "thumbnailSrc": "/images/optimized/crop-1/crop-1-320.jpg",
-    "lightbox": {
-      "avif": {
-        "src": "/images/optimized/crop-1/crop-1-1186.avif",
-        "width": 1186,
-        "height": 1660,
-        "bytes": 164358
-      },
-      "webp": {
-        "src": "/images/optimized/crop-1/crop-1-1186.webp",
-        "width": 1186,
-        "height": 1660,
-        "bytes": 209576
-      },
-      "jpeg": {
-        "src": "/images/optimized/crop-1/crop-1-1186.jpg",
-        "width": 1186,
-        "height": 1660,
-        "bytes": 368027
-      }
-    },
-    "bytes": {
-      "original": 1502688,
-      "optimizedTotal": 2110630,
-      "largestAvif": 164358
-    }
-  },
-  {
-    "id": "crop-4",
-    "originalFile": "crop-4.jpg",
-    "width": 540,
-    "height": 756,
-    "aspectRatio": 0.71429,
-    "aspectRatioLabel": "3:4",
-    "orientation": "portrait",
-    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASoUABwAPt1cqE6opKOiMBgIARAbiWUAtDQQ8M3AjmyXSzJsPUY+HE84DrnAAAD+8ve4tg9FMeK7UzZW5Kig/qqEKIQasbhVrvnIkrESMlVCEyu2yVfQALB5WR4JhlkqHsTSyW2no/yADWKD861J8hchiVqcNSypgqqx9xOQchCzu+IXBXVPWAAA",
-    "widths": [
-      320,
-      480,
-      540
-    ],
-    "srcSet": {
-      "avif": "/images/optimized/crop-4/crop-4-320.avif 320w, /images/optimized/crop-4/crop-4-480.avif 480w, /images/optimized/crop-4/crop-4-540.avif 540w",
-      "webp": "/images/optimized/crop-4/crop-4-320.webp 320w, /images/optimized/crop-4/crop-4-480.webp 480w, /images/optimized/crop-4/crop-4-540.webp 540w",
-      "jpeg": "/images/optimized/crop-4/crop-4-320.jpg 320w, /images/optimized/crop-4/crop-4-480.jpg 480w, /images/optimized/crop-4/crop-4-540.jpg 540w"
-    },
-    "fallbackSrc": "/images/optimized/crop-4/crop-4-540.jpg",
-    "thumbnailSrc": "/images/optimized/crop-4/crop-4-320.jpg",
-    "lightbox": {
-      "avif": {
-        "src": "/images/optimized/crop-4/crop-4-540.avif",
-        "width": 540,
-        "height": 756,
-        "bytes": 32456
-      },
-      "webp": {
-        "src": "/images/optimized/crop-4/crop-4-540.webp",
-        "width": 540,
-        "height": 756,
-        "bytes": 42546
-      },
-      "jpeg": {
-        "src": "/images/optimized/crop-4/crop-4-540.jpg",
-        "width": 540,
-        "height": 756,
-        "bytes": 81284
-      }
-    },
-    "bytes": {
-      "original": 364508,
-      "optimizedTotal": 350970,
-      "largestAvif": 32456
-    }
-  },
-  {
     "id": "diya-1",
     "originalFile": "diya-1.jpg",
     "width": 5464,
@@ -782,6 +1000,103 @@ export const generatedImages: readonly GeneratedImage[] = [
       "original": 21464631,
       "optimizedTotal": 3719265,
       "largestAvif": 305549
+    }
+  },
+  {
+    "id": "diya-2",
+    "originalFile": "diya-2.jpg",
+    "width": 1186,
+    "height": 1660,
+    "aspectRatio": 0.71446,
+    "aspectRatioLabel": "3:4",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBQCdASoUABwAPt1irE8opSSiKAqpEBuJYwC1Gy/BRqu1IUXe5ww2+nzopjsdXl4vTSlwAP6r1cGL1wnAIf0MpqkpjDC+4c55nzyESm6SFBT71lhof4SNAe+gHQJePy1mpGmArO02Xx5crb4hVn4LoW53yS2hu33lq74jQH+5zC0z/Qfxn9XhFFdBsARIRXiBMIZPmcAPaFDT63Pbmr+HZk1M5qbXgMEvggAA",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1186
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/diya-2/diya-2-320.avif 320w, /images/optimized/diya-2/diya-2-480.avif 480w, /images/optimized/diya-2/diya-2-640.avif 640w, /images/optimized/diya-2/diya-2-768.avif 768w, /images/optimized/diya-2/diya-2-960.avif 960w, /images/optimized/diya-2/diya-2-1186.avif 1186w",
+      "webp": "/images/optimized/diya-2/diya-2-320.webp 320w, /images/optimized/diya-2/diya-2-480.webp 480w, /images/optimized/diya-2/diya-2-640.webp 640w, /images/optimized/diya-2/diya-2-768.webp 768w, /images/optimized/diya-2/diya-2-960.webp 960w, /images/optimized/diya-2/diya-2-1186.webp 1186w",
+      "jpeg": "/images/optimized/diya-2/diya-2-320.jpg 320w, /images/optimized/diya-2/diya-2-480.jpg 480w, /images/optimized/diya-2/diya-2-640.jpg 640w, /images/optimized/diya-2/diya-2-768.jpg 768w, /images/optimized/diya-2/diya-2-960.jpg 960w, /images/optimized/diya-2/diya-2-1186.jpg 1186w"
+    },
+    "fallbackSrc": "/images/optimized/diya-2/diya-2-1186.jpg",
+    "thumbnailSrc": "/images/optimized/diya-2/diya-2-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/diya-2/diya-2-1186.avif",
+        "width": 1186,
+        "height": 1660,
+        "bytes": 164358
+      },
+      "webp": {
+        "src": "/images/optimized/diya-2/diya-2-1186.webp",
+        "width": 1186,
+        "height": 1660,
+        "bytes": 209576
+      },
+      "jpeg": {
+        "src": "/images/optimized/diya-2/diya-2-1186.jpg",
+        "width": 1186,
+        "height": 1660,
+        "bytes": 368027
+      }
+    },
+    "bytes": {
+      "original": 1502688,
+      "optimizedTotal": 2110630,
+      "largestAvif": 164358
+    }
+  },
+  {
+    "id": "diya-3",
+    "originalFile": "diya-3.jpg",
+    "width": 540,
+    "height": 756,
+    "aspectRatio": 0.71429,
+    "aspectRatioLabel": "3:4",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASoUABwAPt1cqE6opKOiMBgIARAbiWUAtDQQ8M3AjmyXSzJsPUY+HE84DrnAAAD+8ve4tg9FMeK7UzZW5Kig/qqEKIQasbhVrvnIkrESMlVCEyu2yVfQALB5WR4JhlkqHsTSyW2no/yADWKD861J8hchiVqcNSypgqqx9xOQchCzu+IXBXVPWAAA",
+    "widths": [
+      320,
+      480,
+      540
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/diya-3/diya-3-320.avif 320w, /images/optimized/diya-3/diya-3-480.avif 480w, /images/optimized/diya-3/diya-3-540.avif 540w",
+      "webp": "/images/optimized/diya-3/diya-3-320.webp 320w, /images/optimized/diya-3/diya-3-480.webp 480w, /images/optimized/diya-3/diya-3-540.webp 540w",
+      "jpeg": "/images/optimized/diya-3/diya-3-320.jpg 320w, /images/optimized/diya-3/diya-3-480.jpg 480w, /images/optimized/diya-3/diya-3-540.jpg 540w"
+    },
+    "fallbackSrc": "/images/optimized/diya-3/diya-3-540.jpg",
+    "thumbnailSrc": "/images/optimized/diya-3/diya-3-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/diya-3/diya-3-540.avif",
+        "width": 540,
+        "height": 756,
+        "bytes": 32456
+      },
+      "webp": {
+        "src": "/images/optimized/diya-3/diya-3-540.webp",
+        "width": 540,
+        "height": 756,
+        "bytes": 42546
+      },
+      "jpeg": {
+        "src": "/images/optimized/diya-3/diya-3-540.jpg",
+        "width": 540,
+        "height": 756,
+        "bytes": 81284
+      }
+    },
+    "bytes": {
+      "original": 364508,
+      "optimizedTotal": 350970,
+      "largestAvif": 32456
     }
   },
   {
@@ -837,6 +1152,57 @@ export const generatedImages: readonly GeneratedImage[] = [
     }
   },
   {
+    "id": "esha-3-3",
+    "originalFile": "esha-3.3.jpg",
+    "width": 1365,
+    "height": 767,
+    "aspectRatio": 1.77966,
+    "aspectRatioLabel": "16:9",
+    "orientation": "landscape",
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAAsAPt1cpkyopSOiMAgBEBuJZQAu/8B8LzuytuPwy3uCwAD+o1qwkmDXPlk/z8sxQ5niJ+4PlWvZDE2vfZu81tbs//+Kf8Tvm3wGQLQ/dc+m9/jmr5cb2lAUWQr60ciVQx3vSKbQS1GL82ggAA==",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1365
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/esha-3-3/esha-3-3-320.avif 320w, /images/optimized/esha-3-3/esha-3-3-480.avif 480w, /images/optimized/esha-3-3/esha-3-3-640.avif 640w, /images/optimized/esha-3-3/esha-3-3-768.avif 768w, /images/optimized/esha-3-3/esha-3-3-960.avif 960w, /images/optimized/esha-3-3/esha-3-3-1280.avif 1280w, /images/optimized/esha-3-3/esha-3-3-1365.avif 1365w",
+      "webp": "/images/optimized/esha-3-3/esha-3-3-320.webp 320w, /images/optimized/esha-3-3/esha-3-3-480.webp 480w, /images/optimized/esha-3-3/esha-3-3-640.webp 640w, /images/optimized/esha-3-3/esha-3-3-768.webp 768w, /images/optimized/esha-3-3/esha-3-3-960.webp 960w, /images/optimized/esha-3-3/esha-3-3-1280.webp 1280w, /images/optimized/esha-3-3/esha-3-3-1365.webp 1365w",
+      "jpeg": "/images/optimized/esha-3-3/esha-3-3-320.jpg 320w, /images/optimized/esha-3-3/esha-3-3-480.jpg 480w, /images/optimized/esha-3-3/esha-3-3-640.jpg 640w, /images/optimized/esha-3-3/esha-3-3-768.jpg 768w, /images/optimized/esha-3-3/esha-3-3-960.jpg 960w, /images/optimized/esha-3-3/esha-3-3-1280.jpg 1280w, /images/optimized/esha-3-3/esha-3-3-1365.jpg 1365w"
+    },
+    "fallbackSrc": "/images/optimized/esha-3-3/esha-3-3-1365.jpg",
+    "thumbnailSrc": "/images/optimized/esha-3-3/esha-3-3-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/esha-3-3/esha-3-3-1365.avif",
+        "width": 1365,
+        "height": 767,
+        "bytes": 89187
+      },
+      "webp": {
+        "src": "/images/optimized/esha-3-3/esha-3-3-1365.webp",
+        "width": 1365,
+        "height": 767,
+        "bytes": 129634
+      },
+      "jpeg": {
+        "src": "/images/optimized/esha-3-3/esha-3-3-1365.jpg",
+        "width": 1365,
+        "height": 767,
+        "bytes": 179155
+      }
+    },
+    "bytes": {
+      "original": 754933,
+      "optimizedTotal": 1244530,
+      "largestAvif": 89187
+    }
+  },
+  {
     "id": "esha2",
     "originalFile": "esha2 copy.jpg",
     "width": 5464,
@@ -886,6 +1252,162 @@ export const generatedImages: readonly GeneratedImage[] = [
       "original": 21387288,
       "optimizedTotal": 3495797,
       "largestAvif": 247309
+    }
+  },
+  {
+    "id": "rio-watch-1",
+    "originalFile": "rio watch-1.jpg",
+    "width": 5464,
+    "height": 8192,
+    "aspectRatio": 0.66699,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBQCdASoUAB4APt1kqU+opaOiKAqpEBuJYwC7MxglxQdZ6HWO7vzcwLDae2WmktIGgdEcmS4AAPzc550heWuJTZpjDX5GeylBMUUZwt912gA0cpKjZ7sroTxiVlmxvwDNlSvb5LKk5lM/PsqTvKrlbOaEuUu6QA+JfyZtGqiF3iFarGhc6FSX3Abd9B16vSexKYhnDjgnHx5b2Nnfbgf9Cb+/gaqD4Hon3i/PrP1qvqXILC8q7FhzgQAAAA==",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/rio-watch-1/rio-watch-1-320.avif 320w, /images/optimized/rio-watch-1/rio-watch-1-480.avif 480w, /images/optimized/rio-watch-1/rio-watch-1-640.avif 640w, /images/optimized/rio-watch-1/rio-watch-1-768.avif 768w, /images/optimized/rio-watch-1/rio-watch-1-960.avif 960w, /images/optimized/rio-watch-1/rio-watch-1-1280.avif 1280w, /images/optimized/rio-watch-1/rio-watch-1-1600.avif 1600w, /images/optimized/rio-watch-1/rio-watch-1-1920.avif 1920w",
+      "webp": "/images/optimized/rio-watch-1/rio-watch-1-320.webp 320w, /images/optimized/rio-watch-1/rio-watch-1-480.webp 480w, /images/optimized/rio-watch-1/rio-watch-1-640.webp 640w, /images/optimized/rio-watch-1/rio-watch-1-768.webp 768w, /images/optimized/rio-watch-1/rio-watch-1-960.webp 960w, /images/optimized/rio-watch-1/rio-watch-1-1280.webp 1280w, /images/optimized/rio-watch-1/rio-watch-1-1600.webp 1600w, /images/optimized/rio-watch-1/rio-watch-1-1920.webp 1920w",
+      "jpeg": "/images/optimized/rio-watch-1/rio-watch-1-320.jpg 320w, /images/optimized/rio-watch-1/rio-watch-1-480.jpg 480w, /images/optimized/rio-watch-1/rio-watch-1-640.jpg 640w, /images/optimized/rio-watch-1/rio-watch-1-768.jpg 768w, /images/optimized/rio-watch-1/rio-watch-1-960.jpg 960w, /images/optimized/rio-watch-1/rio-watch-1-1280.jpg 1280w, /images/optimized/rio-watch-1/rio-watch-1-1600.jpg 1600w, /images/optimized/rio-watch-1/rio-watch-1-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/rio-watch-1/rio-watch-1-1920.jpg",
+    "thumbnailSrc": "/images/optimized/rio-watch-1/rio-watch-1-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/rio-watch-1/rio-watch-1-1920.avif",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 197275
+      },
+      "webp": {
+        "src": "/images/optimized/rio-watch-1/rio-watch-1-1920.webp",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 356520
+      },
+      "jpeg": {
+        "src": "/images/optimized/rio-watch-1/rio-watch-1-1920.jpg",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 625278
+      }
+    },
+    "bytes": {
+      "original": 22294807,
+      "optimizedTotal": 3415598,
+      "largestAvif": 197275
+    }
+  },
+  {
+    "id": "rio-watch-2",
+    "originalFile": "rio watch-2.jpg",
+    "width": 3392,
+    "height": 5056,
+    "aspectRatio": 0.67089,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBQCdASoUAB4APt1iqk+opSOiKAqpEBuJYgC7M1XEgR3VtWne90LuxxC8oBWmme87BikIAP7qluJU72h7tsmU03LUqqrcA+hI1TkSIIQe7sF0mDmlhynV2gtF54n6In3IvQYWyU4B0k9jqsus1XuYe220wqSgw6qETF+Q6nK4REC5d/W41zw4vu22lP9fKJOKfAQ6G+nI5cExHuBJ2no+m+yKdF3XNFrttPgPxN7tGwHGoy/4AA==",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/rio-watch-2/rio-watch-2-320.avif 320w, /images/optimized/rio-watch-2/rio-watch-2-480.avif 480w, /images/optimized/rio-watch-2/rio-watch-2-640.avif 640w, /images/optimized/rio-watch-2/rio-watch-2-768.avif 768w, /images/optimized/rio-watch-2/rio-watch-2-960.avif 960w, /images/optimized/rio-watch-2/rio-watch-2-1280.avif 1280w, /images/optimized/rio-watch-2/rio-watch-2-1600.avif 1600w, /images/optimized/rio-watch-2/rio-watch-2-1920.avif 1920w",
+      "webp": "/images/optimized/rio-watch-2/rio-watch-2-320.webp 320w, /images/optimized/rio-watch-2/rio-watch-2-480.webp 480w, /images/optimized/rio-watch-2/rio-watch-2-640.webp 640w, /images/optimized/rio-watch-2/rio-watch-2-768.webp 768w, /images/optimized/rio-watch-2/rio-watch-2-960.webp 960w, /images/optimized/rio-watch-2/rio-watch-2-1280.webp 1280w, /images/optimized/rio-watch-2/rio-watch-2-1600.webp 1600w, /images/optimized/rio-watch-2/rio-watch-2-1920.webp 1920w",
+      "jpeg": "/images/optimized/rio-watch-2/rio-watch-2-320.jpg 320w, /images/optimized/rio-watch-2/rio-watch-2-480.jpg 480w, /images/optimized/rio-watch-2/rio-watch-2-640.jpg 640w, /images/optimized/rio-watch-2/rio-watch-2-768.jpg 768w, /images/optimized/rio-watch-2/rio-watch-2-960.jpg 960w, /images/optimized/rio-watch-2/rio-watch-2-1280.jpg 1280w, /images/optimized/rio-watch-2/rio-watch-2-1600.jpg 1600w, /images/optimized/rio-watch-2/rio-watch-2-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/rio-watch-2/rio-watch-2-1920.jpg",
+    "thumbnailSrc": "/images/optimized/rio-watch-2/rio-watch-2-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/rio-watch-2/rio-watch-2-1920.avif",
+        "width": 1920,
+        "height": 2862,
+        "bytes": 237765
+      },
+      "webp": {
+        "src": "/images/optimized/rio-watch-2/rio-watch-2-1920.webp",
+        "width": 1920,
+        "height": 2862,
+        "bytes": 344554
+      },
+      "jpeg": {
+        "src": "/images/optimized/rio-watch-2/rio-watch-2-1920.jpg",
+        "width": 1920,
+        "height": 2862,
+        "bytes": 687969
+      }
+    },
+    "bytes": {
+      "original": 7464200,
+      "optimizedTotal": 3969258,
+      "largestAvif": 237765
+    }
+  },
+  {
+    "id": "rio-watch",
+    "originalFile": "rio watch.jpg",
+    "width": 5464,
+    "height": 8192,
+    "aspectRatio": 0.66699,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBQCdASoUAB4APt1cpUyopSOiMAgBEBuJZQC7ACIPoopfFWbLtyV4v+c2lchKK84SxocAAP6vCKuhTXpyvV3AOdl/WiI3y9ItnmkAuPHOVwbwY96xXPI+YTfPdqU/3UbT2TvEHBSH082Bm+ZHp5rve5zZUIrDf+JZbpMnnS81PhTRdKcQsc/NWgBpS2ToiNwngYrhuxkTgspybQybq+F2AAA=",
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600,
+      1920
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/rio-watch/rio-watch-320.avif 320w, /images/optimized/rio-watch/rio-watch-480.avif 480w, /images/optimized/rio-watch/rio-watch-640.avif 640w, /images/optimized/rio-watch/rio-watch-768.avif 768w, /images/optimized/rio-watch/rio-watch-960.avif 960w, /images/optimized/rio-watch/rio-watch-1280.avif 1280w, /images/optimized/rio-watch/rio-watch-1600.avif 1600w, /images/optimized/rio-watch/rio-watch-1920.avif 1920w",
+      "webp": "/images/optimized/rio-watch/rio-watch-320.webp 320w, /images/optimized/rio-watch/rio-watch-480.webp 480w, /images/optimized/rio-watch/rio-watch-640.webp 640w, /images/optimized/rio-watch/rio-watch-768.webp 768w, /images/optimized/rio-watch/rio-watch-960.webp 960w, /images/optimized/rio-watch/rio-watch-1280.webp 1280w, /images/optimized/rio-watch/rio-watch-1600.webp 1600w, /images/optimized/rio-watch/rio-watch-1920.webp 1920w",
+      "jpeg": "/images/optimized/rio-watch/rio-watch-320.jpg 320w, /images/optimized/rio-watch/rio-watch-480.jpg 480w, /images/optimized/rio-watch/rio-watch-640.jpg 640w, /images/optimized/rio-watch/rio-watch-768.jpg 768w, /images/optimized/rio-watch/rio-watch-960.jpg 960w, /images/optimized/rio-watch/rio-watch-1280.jpg 1280w, /images/optimized/rio-watch/rio-watch-1600.jpg 1600w, /images/optimized/rio-watch/rio-watch-1920.jpg 1920w"
+    },
+    "fallbackSrc": "/images/optimized/rio-watch/rio-watch-1920.jpg",
+    "thumbnailSrc": "/images/optimized/rio-watch/rio-watch-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/rio-watch/rio-watch-1920.avif",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 182414
+      },
+      "webp": {
+        "src": "/images/optimized/rio-watch/rio-watch-1920.webp",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 384818
+      },
+      "jpeg": {
+        "src": "/images/optimized/rio-watch/rio-watch-1920.jpg",
+        "width": 1920,
+        "height": 2879,
+        "bytes": 499788
+      }
+    },
+    "bytes": {
+      "original": 21238510,
+      "optimizedTotal": 2718323,
+      "largestAvif": 182414
     }
   }
 ];

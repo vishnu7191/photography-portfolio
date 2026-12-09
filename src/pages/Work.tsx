@@ -1,40 +1,38 @@
 /**
- * Work — the full portfolio.
+ * Fashion & Portrait — the full portfolio, on one page.
  *
- * All Work by default, with minimal category filtering. Filtering is a
- * client-side transition only: no route change, no scroll jump, and the
- * lightbox always receives the currently filtered set so previous/next match
- * what is on screen.
+ * There is no category filter and no division into sections. The whole
+ * library runs as a single justified sequence under one heading, so the page
+ * reads as a continuous body of work rather than as a set of tabs over it.
+ *
+ * The route is still `/work`: the words on the page changed, the published
+ * address did not.
  */
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback } from 'react';
 import { Box } from '@mui/material';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { EditorialGallery } from '../components/gallery/EditorialGallery';
-import { CategoryFilterRow } from '../components/gallery/CategoryFilterRow';
 import { SectionLabel } from '../components/common/SectionLabel';
 import { PageTransition } from '../components/common/PageTransition';
 import { useLightbox } from '../features/lightbox/useLightbox';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { categoryFilters, filterByCategory, photographs } from '../data/gallery';
-import type { PhotographyCategory } from '../types/photography';
-import { revealUp, revealViewport, transitions } from '../components/animations/variants';
+import { photographs } from '../data/gallery';
+import { workLabel } from '../constants/navigation';
+import { revealUp, revealViewport } from '../components/animations/variants';
 
 export function Work() {
-  const [active, setActive] = useState<PhotographyCategory | 'all'>('all');
   const { open } = useLightbox();
 
   useDocumentMeta({
-    title: 'Work',
+    title: workLabel,
     description:
-      'The complete portfolio — fashion, editorial, portrait and commercial photography by Kalyan Chakaravarthi.',
+      'The complete portfolio — fashion and portrait photography by Kalyan Chakaravarthi.',
   });
 
-  const visible = useMemo(() => filterByCategory(photographs, active), [active]);
-
   const handleSelect = useCallback(
-    (index: number, trigger: HTMLElement | null) => open(visible, index, trigger),
-    [open, visible],
+    (index: number, trigger: HTMLElement | null) => open(photographs, index, trigger),
+    [open],
   );
 
   return (
@@ -58,33 +56,11 @@ export function Work() {
         >
           <SectionLabel>Portfolio</SectionLabel>
           <Box component="h1" sx={{ typography: 'h1', mt: 2 }}>
-            Work
+            {workLabel}
           </Box>
         </Box>
 
-        <CategoryFilterRow filters={categoryFilters} active={active} onChange={setActive} />
-
-        <Box aria-live="polite" className="kc-visually-hidden">
-          Showing {visible.length} photographs
-          {active === 'all' ? '' : ` in ${active}`}.
-        </Box>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: transitions.nav }}
-            exit={{ opacity: 0, transition: transitions.hover }}
-          >
-            {visible.length > 0 ? (
-              <EditorialGallery photographs={visible} onSelect={handleSelect} priorityCount={3} />
-            ) : (
-              <Box sx={{ py: 10, textAlign: 'center', color: 'text.secondary' }}>
-                No photographs in this category yet.
-              </Box>
-            )}
-          </motion.div>
-        </AnimatePresence>
+        <EditorialGallery photographs={photographs} onSelect={handleSelect} priorityCount={3} />
       </Box>
     </PageTransition>
   );

@@ -299,17 +299,17 @@ encodes; it does not retouch.
 1. Copy the masters into `assets-source/originals/`. Any filename works.
 2. `npm run images:optimize`
 3. Add an entry to `src/data/photographs.ts` keyed by the generated slug —
-   alt text, category, collection, and optionally `featured`, `order`,
-   `caption`.
-4. If it belongs to a new collection, add the slug to `collectionOrder` and a
-   title to `collectionTitles`.
+   alt text, category, and optionally `featured`, `order`, `caption`.
+4. Give it an `order`. The portfolio is one hand-ordered sequence, so this is
+   the only thing that decides where the photograph lands; renumber its
+   neighbours if it belongs in the middle.
 5. `npm run build && npm run test:e2e`
 
 A photograph with no curated entry still appears, using safe fallbacks, so
 step 3 can never break the site — but alt text should always be written.
 
-Nothing else needs to change. Column counts, row packing, category filters,
-collection covers and counts are all derived.
+Nothing else needs to change. Column counts, row packing, the featured set
+and the `sizes` attributes are all derived.
 
 ---
 

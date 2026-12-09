@@ -1,7 +1,7 @@
 /**
  * Curated photography metadata.
  *
- * This is the only file to edit when adding, re-categorising or re-ordering
+ * This is the only file to edit when adding, re-describing or re-ordering
  * work. Technical data (dimensions, variants, placeholders) comes from the
  * generated manifest and is merged in at module load.
  *
@@ -12,165 +12,211 @@
  *
  * A photograph with no entry here still appears, using safe fallbacks, so the
  * site never breaks when a file is added and the metadata is not yet written.
+ *
+ * There are no collections and no categories-as-navigation. The portfolio is
+ * one sequence, and `order` below is that sequence — the only thing deciding
+ * what a visitor sees first, second and last.
+ *
+ * The order is built by shoot: each group opens on the figure and closes on
+ * the detail, and the groups are interleaved so that a wide frame breaks up
+ * runs of tall ones. The justified layout packs rows from this order, so
+ * changing a number here changes the shape of the page.
  */
 
 import type { PhotographMeta } from '../types/photography';
 
-/** Display order of collections on the Work page and in navigation. */
-export const collectionOrder = [
-  'studio-sessions',
-  'editorial-portraits',
-  'evening-luxe',
-  'leather-goods',
-  'modern-menswear',
-] as const;
-
-/**
- * Collections are named for the work itself, never for the people in the
- * photographs: models' names are not the photographer's to publish, and a
- * fashion portfolio is browsed by the kind of work, not by who was booked.
- */
-export const collectionTitles: Record<string, string> = {
-  'studio-sessions': 'Studio Sessions',
-  'editorial-portraits': 'Editorial Portraits',
-  'evening-luxe': 'Evening Luxe',
-  'leather-goods': 'Leather Goods',
-  'modern-menswear': 'Modern Menswear',
-};
-
 export const photographMeta: readonly PhotographMeta[] = [
+  // ---------------------------------------------------------------- leather
   {
     id: 'main-landing-image',
     alt: 'Model in a black corset top and glossy black leather trousers seated on a stool against a dark studio backdrop, holding a black monogrammed shoulder bag.',
     category: 'fashion',
-    collection: 'studio-sessions',
     featured: true,
     order: 1,
     caption: 'Leather and low light',
+  },
+
+  // ------------------------------------------------------- white studio set
+  {
+    id: 'esha2',
+    alt: 'Studio portrait of a model in a draped white top lifting both hands through dark wavy hair against a pale grey backdrop.',
+    category: 'portrait',
+    featured: true,
+    order: 2,
+  },
+  {
+    id: 'esha',
+    alt: 'Close studio portrait of a model with a blunt fringe and silver spike earrings, framed by black feathered textures against a deep burgundy backdrop.',
+    category: 'portrait',
+    featured: true,
+    order: 3,
+    caption: 'Burgundy',
+  },
+  {
+    id: 'esha-shoe',
+    alt: 'Detail study of pointed black leather stiletto boots beneath a dark textured skirt against a white backdrop.',
+    category: 'fashion',
+    order: 4,
+  },
+  {
+    id: 'esha-3-3',
+    alt: 'Wide detail of a black monogram-embossed leather bag, a hand with deep red nails resting across its strap.',
+    category: 'commercial',
+    order: 5,
+  },
+
+  // ------------------------------------------------------------ lilac floor
+  {
+    id: '0y8a1174',
+    alt: 'Full-length studio portrait of a model walking forward in a lilac and cream paisley-print slip dress with a small white shoulder bag and white trainers.',
+    category: 'fashion',
+    featured: true,
+    order: 6,
   },
   {
     id: '0y8a9708',
     alt: 'Model mid-stride in a cream shearling jacket over a navy sequinned skirt, carrying a pale blue structured tote against a white studio backdrop.',
     category: 'fashion',
-    collection: 'studio-sessions',
     featured: true,
-    order: 2,
+    order: 7,
   },
+
+  // ------------------------------------------------- denim and the red bag
   {
-    id: '0y8a1174',
-    alt: 'Full-length studio portrait of a model walking forward in a lilac and cream paisley-print slip dress with a small white shoulder bag and white trainers.',
+    id: '0y8a0714-2',
+    alt: 'Full-length studio portrait of a model in a sheer black mesh top and wide-leg embellished denim jeans, carrying a deep red patent shoulder bag against a lilac backdrop.',
     category: 'fashion',
-    collection: 'studio-sessions',
-    order: 3,
+    featured: true,
+    order: 8,
   },
   {
     id: '0y8a0676',
     alt: "Studio composition of a deep red patent shoulder bag resting on a model's embellished denim jeans against a lilac backdrop.",
     category: 'commercial',
-    collection: 'studio-sessions',
-    order: 4,
+    order: 9,
+  },
+  {
+    id: 'untitled-6',
+    alt: 'A deep red patent shoulder bag hanging from its strap against wide-leg embellished denim jeans, lit against a lilac backdrop.',
+    category: 'commercial',
+    order: 10,
+  },
+  {
+    id: '0y8a0714-6',
+    alt: 'Wide detail of a deep red patent shoulder bag held close against wide-leg embellished denim jeans.',
+    category: 'commercial',
+    order: 11,
   },
 
-  {
-    id: 'esha',
-    alt: 'Close studio portrait of a model with a blunt fringe and silver spike earrings, framed by black feathered textures against a deep burgundy backdrop.',
-    category: 'portrait',
-    collection: 'editorial-portraits',
-    featured: true,
-    order: 1,
-    caption: 'Burgundy',
-  },
-  {
-    id: 'esha2',
-    alt: 'Studio portrait of a model in a draped white top lifting both hands through dark wavy hair against a pale grey backdrop.',
-    category: 'editorial',
-    collection: 'editorial-portraits',
-    featured: true,
-    order: 2,
-  },
-  {
-    id: 'esha-shoe',
-    alt: 'Detail study of pointed black leather stiletto boots beneath a dark textured skirt against a white backdrop.',
-    category: 'editorial',
-    collection: 'editorial-portraits',
-    order: 3,
-  },
-
-  {
-    id: 'ana-red',
-    alt: 'Studio portrait of a model in a red lace corset and cream shearling coat, long straight hair against a white backdrop.',
-    category: 'fashion',
-    collection: 'evening-luxe',
-    featured: true,
-    order: 1,
-    caption: 'Lace and shearling',
-  },
+  // --------------------------------------------------- navy sequin and blue
   {
     id: 'ana-blue',
     alt: 'Model in a sheer navy top and navy sequinned skirt presenting a pale blue structured handbag against a white studio backdrop.',
     category: 'commercial',
-    collection: 'evening-luxe',
-    order: 2,
+    order: 12,
+  },
+  {
+    id: 'ana-blue-1',
+    alt: 'Model in a sheer navy mesh top and navy sequinned skirt holding a pale blue structured handbag with both hands against a white studio backdrop.',
+    category: 'commercial',
+    featured: true,
+    order: 13,
+  },
+  {
+    id: 'ana-blue-2',
+    alt: 'Wide detail of a pale blue structured handbag with dark leather handles, held against a navy sequinned skirt.',
+    category: 'commercial',
+    order: 14,
   },
 
+  // ------------------------------------------------------ black knit column
+  {
+    id: 'ana-bb',
+    alt: 'Full-length studio portrait of a model in a fitted black long-sleeved maxi dress with a small monogrammed crossbody bag at the hip, against a white backdrop.',
+    category: 'fashion',
+    order: 15,
+  },
+  {
+    id: 'ana-bb-2',
+    alt: 'Wide detail of a small monogrammed brown leather crossbody bag worn at the hip over a black knit dress.',
+    category: 'commercial',
+    order: 16,
+  },
+
+  // ------------------------------------------------------ navy leather bag
   {
     id: 'diya-1',
     alt: 'Studio portrait of a model with deep auburn hair in a white textured top, holding a navy leather top-handle bag.',
     category: 'portrait',
-    collection: 'leather-goods',
     featured: true,
-    order: 1,
+    order: 17,
   },
   {
-    id: 'crop-1',
+    id: 'diya-2',
     alt: 'Cropped detail of a navy leather top-handle bag with a silver clasp and a jewelled elephant charm, held against a white textured top.',
     category: 'commercial',
-    collection: 'leather-goods',
-    order: 2,
+    order: 18,
   },
   {
-    id: 'crop-4',
+    id: 'diya-3',
     alt: "Macro detail of a navy grained leather bag's polished silver turn-lock clasp.",
     category: 'commercial',
-    collection: 'leather-goods',
-    order: 3,
+    order: 19,
   },
+
+  // ----------------------------------------------------- brown grained tote
   {
     id: 'diya',
-    alt: 'Model in a floor-length burgundy dress and black platform heels carrying a dark brown grained leather tote against a pale blue backdrop.',
+    alt: 'Model in a floor-length burgundy dress and black platform heels carrying a dark brown grained leather tote against a pale backdrop.',
     category: 'commercial',
-    collection: 'leather-goods',
-    order: 4,
+    order: 20,
   },
   {
     id: 'brown-bag-1',
     alt: 'Close study of a dark brown grained leather tote with gold hardware and a padlock charm against a burgundy fabric backdrop.',
     category: 'commercial',
-    collection: 'leather-goods',
-    order: 5,
+    order: 21,
   },
   {
     id: 'brown-bag-3',
     alt: 'Detail of the gold nameplate and buckle hardware on a dark brown grained leather handbag.',
     category: 'commercial',
-    collection: 'leather-goods',
-    order: 6,
+    order: 22,
   },
 
+  // ----------------------------------------------------------- menswear set
   {
     id: 'rio',
     alt: 'Studio portrait of a model in a black leather jacket, cream knit top and a patterned retro tie against a pale backdrop.',
     category: 'portrait',
-    collection: 'modern-menswear',
     featured: true,
-    order: 1,
+    order: 23,
+  },
+  {
+    id: 'rio-watch',
+    alt: 'Studio portrait of a model in a tan trench coat over a cream knit, fastening a silver bracelet watch against a warm beige backdrop.',
+    category: 'portrait',
+    featured: true,
+    order: 24,
+  },
+  {
+    id: 'rio-watch-1',
+    alt: 'Close study of a silver bracelet watch on a wrist emerging from the cuff of a tan trench coat.',
+    category: 'commercial',
+    order: 25,
+  },
+  {
+    id: 'rio-watch-2',
+    alt: 'Macro detail of a square-faced silver bracelet watch worn over a cream knit cuff beneath a tan trench coat.',
+    category: 'commercial',
+    order: 26,
   },
 
+  // ------------------------------------------------- not in the public set
   {
     id: 'kc-profile',
-    alt: 'Portrait of Kalyan Chakaravarthi, fashion, editorial and portrait photographer.',
+    alt: 'Portrait of Kalyan Chakaravarthi, fashion and portrait photographer.',
     category: 'portrait',
-    collection: 'about',
     excludeFromGallery: true,
   },
 ];
@@ -180,3 +226,17 @@ export const photographerPortraitId = 'kc-profile';
 
 /** Drives the homepage hero. Must be a featured, gallery-visible photograph. */
 export const heroPhotographId = 'main-landing-image';
+
+/**
+ * The three photographs in the homepage's floating composition, in the order
+ * they are placed: left, centre (the tallest frame), then the small one that
+ * overlaps the centre from the right.
+ *
+ * Chosen by hand rather than derived. Two things make the arrangement work,
+ * and neither can be computed: the centre photograph has to be full-length,
+ * because it is the tallest frame and anything tightly cropped looks enlarged
+ * rather than closer; and all three want the same quality of light, because
+ * they stand side by side on one ground line against ivory, where a single
+ * strongly coloured backdrop pulls the eye straight out of the group.
+ */
+export const compositionIds = ['esha2', '0y8a1174', 'diya-1'] as const;

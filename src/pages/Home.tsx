@@ -6,15 +6,17 @@
  *  1. Cinematic hero. The photograph, whole and uncropped, sitting in a field
  *     built from a blurred copy of itself so there is no pasted-on rectangle,
  *     alongside a short, factual account of the work.
- *  2. A continuously sliding strip of the library. It drifts on its own,
- *     pauses under a pointer, and stops entirely under reduced motion.
- *  3. Two-tone floating composition. Three photographs in an asymmetric,
- *     lightly overlapping arrangement with scroll-linked drift. Overlaps fall
- *     on empty backdrop only, and the frame in front is always the smaller one
- *     so nothing important is covered.
+ *  2. A continuously sliding strip. It drifts on its own, pauses under a
+ *     pointer, and stops entirely under reduced motion. It carries the
+ *     opening run of the portfolio rather than the whole library: every
+ *     photograph that scrolls into the strip is one the browser then has to
+ *     fetch, so a strip of everything turns the landing page into a slow
+ *     download of the entire gallery for a visitor who simply sits still.
+ *  3. A composed triptych: three portraits standing on one ground line,
+ *     the tallest in the middle, with a small scroll-linked float. See the
+ *     note above the section for why it is built this way.
  *  4. Selected work, as a sliding carousel with the neighbouring photographs
  *     peeking in at the edges.
- *  5. Collections — a minimal typographic index.
  *
  * On mobile the composition flattens into a single intentional vertical
  * column rather than a squeezed copy of the desktop arrangement.
@@ -36,24 +38,23 @@ import { useLightbox } from '../features/lightbox/useLightbox';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import {
-  categoryLabel,
-  collections,
+  compositionPhotographs,
   featuredPhotographs,
   heroPhotograph,
   photographs,
 } from '../data/gallery';
-import { routes } from '../constants/navigation';
+import type { Photograph } from '../types/photography';
+import { suppressFocusScroll } from '../utils/focus';
+import { routes, workLabel } from '../constants/navigation';
 import { site } from '../config/site';
-import {
-  revealImage,
-  revealUp,
-  revealViewport,
-  staggerContainer,
-  staggerItem,
-} from '../components/animations/variants';
+import { revealImage, revealUp, revealViewport } from '../components/animations/variants';
 
-/** The three photographs used in the floating composition. */
-const COMPOSITION_COUNT = 3;
+/**
+ * How much of the sequence the sliding strip carries. Enough that it never
+ * looks like a short loop, few enough that sitting on the landing page does
+ * not quietly download the whole gallery.
+ */
+const MARQUEE_COUNT = 14;
 
 export function Home() {
   const theme = useTheme();
@@ -69,12 +70,17 @@ export function Home() {
     offset: ['start end', 'end start'],
   });
 
-  // Scroll-linked drift. Small, opposing, desktop-only — never ambient motion
+  // Scroll-linked float. Small, opposing, desktop-only — never ambient motion
   // that runs on its own.
+  //
+  // Deliberately gentler than it was. The three frames now share a ground
+  // line, and that line is the thing holding the composition together; a
+  // 40px swing broke it on every scroll and made three photographs that are
+  // meant to read as one picture look like three that had come loose.
   const linked = isDesktop && !reduced;
-  const driftA = useTransform(scrollYProgress, [0, 1], linked ? [40, -40] : [0, 0]);
-  const driftB = useTransform(scrollYProgress, [0, 1], linked ? [-28, 28] : [0, 0]);
-  const driftC = useTransform(scrollYProgress, [0, 1], linked ? [22, -22] : [0, 0]);
+  const driftA = useTransform(scrollYProgress, [0, 1], linked ? [16, -16] : [0, 0]);
+  const driftB = useTransform(scrollYProgress, [0, 1], linked ? [-11, 11] : [0, 0]);
+  const driftC = useTransform(scrollYProgress, [0, 1], linked ? [9, -9] : [0, 0]);
 
   // The hero already leads the page, so Selected Work skips it — repeating it
   // immediately below is redundant, and it would also make the browser fetch
@@ -91,13 +97,23 @@ export function Home() {
     [open],
   );
 
-  // One photograph from each of three different collections, so the
-  // composition shows the range of the work rather than three frames from the
-  // same shoot carrying the same label.
-  const composition = collections
-    .filter((c) => c.cover.id !== heroPhotograph.id)
-    .slice(0, COMPOSITION_COUNT)
-    .map((c) => c.cover);
+  // The strip shows the opening run of the sequence; indices therefore line up
+  // with `photographs`, so opening one still lands in the full portfolio and
+  // previous/next walk everything.
+  const marquee = useMemo(() => photographs.slice(0, MARQUEE_COUNT), []);
+
+  // Curated by id in photographs.ts: three visibly different pieces of work,
+  // with a full-length frame in the centre. Opening one shows it in the
+  // context of the whole portfolio, so previous/next walk the real sequence.
+  const composition = compositionPhotographs;
+
+  const openComposition = useCallback(
+    (photo: Photograph, trigger: HTMLElement | null) => {
+      const index = photographs.findIndex((p) => p.id === photo.id);
+      if (index >= 0) open(photographs, index, trigger);
+    },
+    [open],
+  );
 
   return (
     <PageTransition>
@@ -118,7 +134,7 @@ export function Home() {
           borderTop: '1px solid var(--kc-dark-border)',
         }}
       >
-        <AutoMarquee photographs={photographs} onSelect={openAll} speed={72} />
+        <AutoMarquee photographs={marquee} onSelect={openAll} speed={72} />
       </Box>
 
       {/* ---------------------------------------------------------------- */}
@@ -127,7 +143,7 @@ export function Home() {
       <Box
         component="section"
         ref={compositionRef}
-        aria-label="Editorial composition"
+        aria-label="Portrait composition"
         sx={{
           backgroundColor: 'var(--kc-ivory)',
           py: 'var(--kc-section-tight)',
@@ -143,9 +159,26 @@ export function Home() {
             viewport={revealViewport}
             sx={{ mb: { xs: 4, lg: 5 } }}
           >
-            <SectionLabel>Editorial</SectionLabel>
+            <SectionLabel>Portrait</SectionLabel>
           </Box>
 
+          {/*
+            Three portraits standing on one ground line.
+
+            The arrangement before this one staggered all three tops by
+            different amounts and pulled the right-hand frame 16% across its
+            neighbour. Two things went wrong with it. The staggered tops with
+            no shared edge anywhere read as a descending staircase rather than
+            a composition — nothing lined up, so nothing looked placed. And
+            the overlap grazed the centre figure instead of landing on empty
+            backdrop, which made the frame in front look dropped rather than
+            arranged.
+
+            Aligning the bottoms fixes both at once. The three share a ground
+            line, the differing heights do the composing, and because the
+            centre frame is the tallest it rises above its neighbours on its
+            own — no offsets needed, nothing overlapping anything.
+          */}
           <Box
             sx={{
               display: 'grid',
@@ -154,19 +187,21 @@ export function Home() {
               // instead of drifting apart across equal thirds of a wide screen.
               gridTemplateColumns: { xs: '1fr', lg: 'auto auto auto' },
               justifyContent: { lg: 'center' },
-              gap: { xs: 'var(--kc-section-tight)', lg: 'clamp(0.75rem, 1.4vw, 1.75rem)' },
-              alignItems: { lg: 'start' },
+              gap: { xs: 'var(--kc-section-tight)', lg: 'clamp(1rem, 1.6vw, 2rem)' },
+              // The ground line.
+              alignItems: { lg: 'end' },
               justifyItems: 'center',
             }}
           >
             {composition[0] ? (
-              <Box component={motion.div} style={{ y: driftA }} sx={{ pt: { lg: 11 } }}>
+              <Box component={motion.div} style={{ y: driftA }}>
                 <CompositionFrame
-                  photoId={composition[0].id}
+                  photo={composition[0]}
+                  onOpen={openComposition}
                   priority
-                  heightBudget={0.46}
-                  maxPx={330}
-                  sizes="(max-width: 1023px) min(330px, calc(100vw - 2rem)), 330px"
+                  heightBudget={0.54}
+                  maxPx={380}
+                  sizes="(max-width: 1023px) min(380px, calc(100vw - 2rem)), 380px"
                 />
               </Box>
             ) : null}
@@ -174,33 +209,23 @@ export function Home() {
             {composition[1] ? (
               <Box component={motion.div} style={{ y: driftB }} sx={{ position: 'relative' }}>
                 <CompositionFrame
-                  photoId={composition[1].id}
-                  heightBudget={0.58}
-                  maxPx={420}
-                  sizes="(max-width: 1023px) min(420px, calc(100vw - 2rem)), 420px"
+                  photo={composition[1]}
+                  onOpen={openComposition}
+                  heightBudget={0.7}
+                  maxPx={470}
+                  sizes="(max-width: 1023px) min(470px, calc(100vw - 2rem)), 470px"
                 />
               </Box>
             ) : null}
 
             {composition[2] ? (
-              <Box
-                component={motion.div}
-                style={{ y: driftC }}
-                sx={{
-                  pt: { lg: 22 },
-                  // A deliberate, shallow overlap onto the empty backdrop at
-                  // the edge of its neighbour — never across a subject. The
-                  // frame in front is always the smaller one.
-                  ml: { lg: '-16%' },
-                  zIndex: 2,
-                  position: 'relative',
-                }}
-              >
+              <Box component={motion.div} style={{ y: driftC }} sx={{ position: 'relative' }}>
                 <CompositionFrame
-                  photoId={composition[2].id}
-                  heightBudget={0.38}
-                  maxPx={280}
-                  sizes="(max-width: 1023px) min(280px, calc(100vw - 2rem)), 280px"
+                  photo={composition[2]}
+                  onOpen={openComposition}
+                  heightBudget={0.47}
+                  maxPx={330}
+                  sizes="(max-width: 1023px) min(330px, calc(100vw - 2rem)), 330px"
                 />
               </Box>
             ) : null}
@@ -240,109 +265,15 @@ export function Home() {
           }}
         >
           <Box component="h2" id="kc-selected-heading" sx={{ typography: 'h2', m: 0 }}>
-            Selected Work
+            Selected {workLabel}
           </Box>
           <Box component={Link} to={routes.work} sx={inlineLinkSx}>
-            View all work
+            View all
             <ArrowRight size={15} strokeWidth={1.4} aria-hidden="true" />
           </Box>
         </Box>
 
         <PeekCarousel photographs={selected} onSelect={openSelected} label="Selected work" />
-      </Box>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* 5. Collections                                                   */}
-      {/* ---------------------------------------------------------------- */}
-      <Box
-        component="section"
-        aria-labelledby="kc-collections-heading"
-        sx={{ backgroundColor: 'var(--kc-ivory)', py: 'var(--kc-section-tight)' }}
-      >
-        <Box sx={{ maxWidth: 'var(--kc-max-width)', mx: 'auto', px: 'var(--kc-gutter)' }}>
-          <Box
-            component={motion.div}
-            variants={revealUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={revealViewport}
-            sx={{ mb: { xs: 4, lg: 6 } }}
-          >
-            <SectionLabel>Collections</SectionLabel>
-            <Box component="h2" id="kc-collections-heading" sx={{ typography: 'h2', mt: 2 }}>
-              Bodies of work
-            </Box>
-          </Box>
-
-          <Box
-            component={motion.ul}
-            variants={staggerContainer(0.06)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={revealViewport}
-            sx={{ borderTop: '1px solid var(--kc-warm-grey)', m: 0, p: 0 }}
-          >
-            {collections.map((collection) => (
-              <Box component={motion.li} key={collection.slug} variants={staggerItem}>
-                <Box
-                  component={Link}
-                  to={routes.collection(collection.slug)}
-                  sx={{
-                    display: 'grid',
-                    gridTemplateColumns: { xs: '1fr auto', md: '1fr 1fr auto' },
-                    alignItems: 'center',
-                    gap: 2,
-                    py: { xs: 2.5, md: 3.25 },
-                    borderBottom: '1px solid var(--kc-warm-grey)',
-                    transition: 'padding-inline-start var(--kc-duration-nav) var(--kc-ease)',
-                    '& .kc-collection-title': {
-                      transition: 'color var(--kc-duration-hover) var(--kc-ease)',
-                    },
-                    '& svg': { transition: 'transform var(--kc-duration-nav) var(--kc-ease)' },
-                    '@media (hover: hover) and (pointer: fine)': {
-                      '&:hover': { paddingInlineStart: '0.75rem' },
-                      '&:hover .kc-collection-title': { color: 'var(--kc-gold)' },
-                      '&:hover svg': { transform: 'translateX(5px)' },
-                    },
-                    '@media (prefers-reduced-motion: reduce)': {
-                      transition: 'none',
-                      '&:hover': { paddingInlineStart: 0 },
-                      '& svg': { transition: 'none' },
-                    },
-                  }}
-                >
-                  <Box
-                    className="kc-collection-title"
-                    sx={{ typography: 'h3', fontFamily: 'var(--kc-font-heading)' }}
-                  >
-                    {collection.title}
-                  </Box>
-                  <Box
-                    sx={{
-                      display: { xs: 'none', md: 'block' },
-                      typography: 'label',
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {categoryLabel(collection.category)}
-                  </Box>
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 2,
-                      typography: 'label',
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {String(collection.count).padStart(2, '0')}
-                    <ArrowRight size={15} strokeWidth={1.4} aria-hidden="true" />
-                  </Box>
-                </Box>
-              </Box>
-            ))}
-          </Box>
-        </Box>
       </Box>
     </PageTransition>
   );
@@ -365,27 +296,30 @@ const inlineLinkSx = {
   },
 } as const;
 
-/** A photograph in the floating composition, linked into its collection. */
+/**
+ * A photograph in the floating composition.
+ *
+ * A button rather than a link: there is nowhere to navigate to any more, and
+ * the photograph itself is the thing on offer. `suppressFocusScroll` keeps a
+ * mouse press from scrolling the drifting composition under the pointer.
+ */
 function CompositionFrame({
-  photoId,
+  photo,
   sizes,
   heightBudget,
   maxPx,
+  onOpen,
   priority = false,
 }: {
-  photoId: string;
+  photo: Photograph;
   sizes: string;
   /** Share of the viewport height this frame may occupy. */
   heightBudget: number;
   /** Hard pixel ceiling on large screens. */
   maxPx: number;
+  onOpen: (photo: Photograph, trigger: HTMLElement | null) => void;
   priority?: boolean;
 }) {
-  const photo = photographs.find((p) => p.id === photoId);
-  if (!photo) return null;
-
-  const collection = collections.find((c) => c.slug === photo.collection);
-
   return (
     <Box
       component={motion.div}
@@ -404,13 +338,18 @@ function CompositionFrame({
       }}
     >
       <Box
-        component={Link}
-        to={routes.collection(photo.collection)}
-        aria-label={`${photo.alt} — view the ${collection?.title ?? photo.collection} collection`}
+        component="button"
+        type="button"
+        onClick={(event: React.MouseEvent<HTMLElement>) => onOpen(photo, event.currentTarget)}
+        onMouseDown={suppressFocusScroll}
+        aria-label={`Open photograph: ${photo.alt}`}
         sx={{
           display: 'block',
           backgroundColor: 'var(--kc-ivory)',
           width: '100%',
+          p: 0,
+          border: 0,
+          cursor: 'zoom-in',
           '& .kc-frame-img': { transition: 'transform 700ms var(--kc-ease)' },
           '@media (hover: hover) and (pointer: fine)': {
             '&:hover .kc-frame-img': { transform: 'scale(1.03)' },
@@ -429,9 +368,6 @@ function CompositionFrame({
             className="kc-frame-img"
             priority={priority}
           />
-        </Box>
-        <Box sx={{ mt: 1.5, typography: 'label', color: 'text.secondary' }}>
-          {collection?.title ?? categoryLabel(photo.category)}
         </Box>
       </Box>
     </Box>

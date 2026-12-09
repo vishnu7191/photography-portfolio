@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { ROUTES, brokenImages, navigateTo, settlePage, watchForErrors } from './helpers';
+import {
+  RETIRED_COLLECTION_ROUTES,
+  ROUTES,
+  brokenImages,
+  navigateTo,
+  settlePage,
+  watchForErrors,
+} from './helpers';
 
 test.describe('routing and navigation', () => {
   for (const route of ROUTES) {
@@ -29,9 +36,9 @@ test.describe('routing and navigation', () => {
   test('main navigation reaches every destination', async ({ page }) => {
     await page.goto('/');
 
-    await navigateTo(page, 'Work');
+    await navigateTo(page, 'Fashion & Portrait');
     await expect(page).toHaveURL('/work');
-    await expect(page.getByRole('heading', { level: 1, name: 'Work' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Fashion & Portrait' })).toBeVisible();
 
     await navigateTo(page, 'About');
     await expect(page).toHaveURL('/about');
@@ -50,35 +57,31 @@ test.describe('routing and navigation', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 
-  test('an unknown collection redirects to Work rather than erroring', async ({ page }) => {
-    await page.goto('/work/not-a-real-collection');
-    await expect(page).toHaveURL('/work');
+  test('every retired collection URL redirects to the portfolio', async ({ page }) => {
+    for (const route of [...RETIRED_COLLECTION_ROUTES, '/work/not-a-real-collection']) {
+      await page.goto(route);
+      await expect(page, `${route} should redirect`).toHaveURL('/work');
+    }
   });
 
-  test('collection pages are reachable from the homepage index', async ({ page }) => {
+  test('the homepage composition opens the viewer, not another page', async ({ page }) => {
     await page.goto('/');
     await settlePage(page);
 
-    const link = page.getByRole('link', { name: /Studio Sessions/i }).first();
-    await link.scrollIntoViewIfNeeded();
-    await link.click();
+    const section = page.getByRole('region', { name: 'Portrait composition' });
+    const frame = section.getByRole('button', { name: /^Open photograph/ }).first();
+    await frame.scrollIntoViewIfNeeded();
+    await frame.click();
 
-    await expect(page).toHaveURL('/work/studio-sessions');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Studio Sessions');
-  });
-
-  test('previous and next move between collections', async ({ page }) => {
-    await page.goto('/work/editorial-portraits');
-    const nav = page.getByRole('navigation', { name: 'Collection navigation' });
-    await nav.getByRole('link').last().click();
-    await expect(page).toHaveURL('/work/evening-luxe');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page).toHaveURL('/');
   });
 
   test('a direct hit on a deep route works, as does a refresh', async ({ page }) => {
-    await page.goto('/work/leather-goods');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leather Goods');
+    await page.goto('/work');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fashion & Portrait');
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leather Goods');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fashion & Portrait');
   });
 
   test('scroll position resets on navigation', async ({ page }) => {
@@ -133,7 +136,7 @@ test.describe('external links', () => {
       await expect(link).toHaveAttribute('rel', /noreferrer/);
       await expect(link).toHaveAttribute(
         'href',
-        'https://www.instagram.com/kalyan_bfa_photography/',
+        'https://www.instagram.com/vemulakalyanchakravarthi/',
       );
     }
   });

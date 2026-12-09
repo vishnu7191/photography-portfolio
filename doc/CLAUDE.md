@@ -17,15 +17,15 @@ The photographs are the site. Everything else is in service of them.
 
 ## 2. Brand
 
-| Field              | Value                                                                        |
-| ------------------ | ---------------------------------------------------------------------------- |
-| Website brand name | KALYAN CHAKARAVARTHI                                                         |
-| Photographer       | Kalyan Chakaravarthi                                                         |
-| Professional title | Fashion, Editorial & Portrait Photographer                                   |
-| Monogram           | KC                                                                           |
-| Email              | vemulakalyanchakaravarthi@gmail.com                                          |
-| Phone              | +44 7721554623                                                               |
-| Instagram          | [@kalyan_bfa_photography](https://www.instagram.com/kalyan_bfa_photography/) |
+| Field              | Value                                                                            |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Website brand name | KALYAN CHAKARAVARTHI                                                             |
+| Photographer       | Kalyan Chakaravarthi                                                             |
+| Professional title | Fashion, Editorial & Portrait Photographer                                       |
+| Monogram           | KC                                                                               |
+| Email              | vemulakalyanchakaravarthi@gmail.com                                              |
+| Phone              | +44 7721554623                                                                   |
+| Instagram          | [@vemulakalyanchakravarthi](https://www.instagram.com/vemulakalyanchakravarthi/) |
 
 **All of this lives in `src/config/site.ts` and nowhere else.** Never hard-code
 a contact detail, a handle or the brand name in a component. Import it.
@@ -34,8 +34,10 @@ a contact detail, a handle or the brand name in a component. Import it.
 publication credits or dates. If a fact cannot be established from the assets
 in this repository, it does not go on the site.
 
-**Never publish a model's name.** Collections are named for the work —
-"Editorial Portraits", "Leather Goods" — not for the people in the frame.
+**Never publish a model's name**, and do not caption photographs with one
+either. The portfolio carries no section names, no collection names and no
+per-photograph titles: the work is shown as one sequence and identified only
+by its alt text, which describes the garment, the light and the composition.
 
 ---
 
@@ -271,7 +273,8 @@ aspect ratio.
 - Never crop a head, shoes, garment or other important detail
 - `object-fit` is only ever `cover` on a box matching the photograph's own ratio
   (which crops nothing) or `contain`
-- A deliberate crop is allowed in exactly one place: a collection cover
+- Nothing on the site crops a photograph. The collection covers that once
+  did are gone, and no replacement has been introduced
 
 ---
 
@@ -327,13 +330,47 @@ easings come from `tokens.ts`.
 
 ## 12. Smooth scrolling
 
-Lenis is the single scroll engine (`src/hooks/useSmoothScroll.ts`). It is
-disabled under reduced motion and on coarse pointers, where native momentum is
-better.
+Lenis is the single scroll engine (`src/hooks/useSmoothScroll.ts`), mounted
+once in `RootLayout` so every route shares it. It is disabled under reduced
+motion and on coarse pointers, where native momentum is better.
+
+**It runs in lerp mode — `lerp: 0.2`, with no `duration` and no `easing`.**
+This matters, because Lenis picks duration/easing whenever both are given and
+silently ignores `lerp`. The site previously ran `duration: 1.05` with
+`1.001 - 2^(-10t)`, a curve that covers 88% of its distance in the first 30%
+of its time and was restarted by every wheel tick, so continuous scrolling
+lunged and then crept. Lerp is a constant exponential approach instead: the
+page carries the same weight however long you scroll and decelerates
+identically every time.
+
+**The value is a tuning decision with a floor.** The number that matters is
+the time constant, `1 / (lerp × 60)`: it sets how far behind the wheel the
+page runs while scrolling (`velocity × τ`) and how long it crawls afterwards.
+`0.08` was tried and rejected as feeling stuck — τ = 208ms gave a third of a
+screen of lag and three quarters of a second of creep after the wheel stopped.
+Do not lower it below about 0.15 chasing a "richer" feel; past that the lag
+stops reading as smoothness and starts reading as lag.
+
+Scrolling stays 1:1. `wheelMultiplier` is 1 and the engine only interpolates
+the journey — it never changes how far a gesture moves the page. Do not
+"improve" the feel by raising a multiplier; that is a scroll hijack.
 
 Lenis keeps its own interpolated position, so anything that moves the document
 by other means must sync it — `setScrollLocked()` does this on both lock and
 unlock. Never add a second scroll engine.
+
+`scrollToElement()` is the one way to move the page to something. It measures
+the offset from the fixed header's own `bottom` rather than from a token.
+**`getComputedStyle().getPropertyValue()` does not resolve `calc()` in a
+custom property** — `--kc-header-clearance` comes back as the string
+`"calc(0px + 7rem)"` and `parseFloat` gives `NaN` — so code that reads it
+silently falls through to its own fallback, which is the magic number it was
+written to avoid.
+
+The skip link is deliberately _not_ animated. It is a plain `href="#main"`,
+which is a POP navigation that `useScrollRestoration` steps out of, so the
+browser jumps instantly. A keyboard user skipping navigation wants to arrive,
+not to be taken on a journey.
 
 ---
 
@@ -384,19 +421,33 @@ Two layers, deliberately separated:
 
 1. `src/data/generated/image-manifest.ts` — **machine-owned.** Dimensions,
    ratios, orientation, variants, placeholders. Never edit by hand.
-2. `src/data/photographs.ts` — **human-owned.** Alt text, category, collection,
+2. `src/data/photographs.ts` — **human-owned.** Alt text, category,
    featured flag, order, caption, presentation.
 
-`src/data/gallery.ts` merges them and derives collections, category filters and
-featured sets. A photograph with no curated entry still appears, using safe
-fallbacks, so dropping in a file never breaks the site.
+`src/data/gallery.ts` merges them and derives the ordered library, the featured
+set and the homepage composition. A photograph with no curated entry still
+appears, using safe fallbacks, so dropping in a file never breaks the site.
 
 **To add photographs:** drop masters into `assets-source/originals/`, run
 `npm run images:optimize`, then add entries to `photographs.ts`. No gallery
 component should need to change.
 
-Only categories that contain photographs are offered as filters. Collection
-titles live in `collectionTitles`.
+Category is metadata, not navigation. It is carried for the structured data
+and for future sorting; nothing on the site reads it. The portfolio page shows
+the whole library as one sequence, in `order`, with no filter row, no section
+headings and no collection pages. **`order` is the design.** Changing the
+number on an entry is how the sequence is edited — rhythm between portrait and
+full-length, and between pale and dark backdrops, is set there and nowhere
+else.
+
+Three ids are named explicitly rather than derived, because each drives a
+layout that only works with the right photograph in it:
+
+| Export                   | Drives                                    |
+| ------------------------ | ----------------------------------------- |
+| `heroPhotographId`       | the landing plate — see `npm run hero`    |
+| `compositionIds`         | the homepage triptych, in placement order |
+| `photographerPortraitId` | the About portrait (`excludeFromGallery`) |
 
 ---
 

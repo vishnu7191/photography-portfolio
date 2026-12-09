@@ -8,6 +8,14 @@ export interface NavItem {
   readonly external?: boolean;
 }
 
+/**
+ * The portfolio section's display name. The route stays `/work` — renaming it
+ * would break every link already published, including the live sitemap — so
+ * the label and the path are deliberately allowed to differ. Import this
+ * rather than writing the words out again.
+ */
+export const workLabel = 'Fashion & Portrait';
+
 export const routes = {
   home: '/',
   work: '/work',
@@ -19,7 +27,7 @@ export const routes = {
 
 /** Left of the centred monogram on desktop. */
 export const primaryNav: readonly NavItem[] = [
-  { label: 'Work', to: routes.work },
+  { label: workLabel, to: routes.work },
   { label: 'About', to: routes.about },
 ];
 

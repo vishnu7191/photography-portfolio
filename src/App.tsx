@@ -11,8 +11,13 @@ import { BrowserRouter } from 'react-router-dom';
 import theme from './theme/theme';
 import { AppRoutes } from './routes/AppRoutes';
 import { StructuredData } from './components/common/StructuredData';
+import { useInputModality } from './hooks/useInputModality';
 
 export function App() {
+  // Records pointer vs keyboard on <html>, so the gold focus ring is shown to
+  // people navigating by keyboard and not to people clicking photographs.
+  useInputModality();
+
   return (
     <ThemeProvider theme={theme} defaultMode="light">
       <CssBaseline />

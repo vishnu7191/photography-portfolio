@@ -111,7 +111,7 @@
           Luxury fashion photography portfolio. React + Vite + TypeScript + MUI,
           frontend only, static deployment.
         </p>
-        <p class="updated" id="updated">Last updated 5 December 2026, 10:30 UTC</p>
+        <p class="updated" id="updated">Last updated 9 December 2026</p>
       </header>
 
       <section class="bar-wrap">
@@ -140,6 +140,25 @@
             background.
           </p>
           <p class="muted" style="margin: 0.75rem 0 0">
+            <strong>Latest change:</strong> the library was rebuilt and three
+            reported issues fixed. The red-corset portrait was removed
+            everywhere; eleven new photographs were imported, taking the
+            portfolio to <strong>26</strong> in one hand-ordered sequence with
+            no section names. A gold focus ring that appeared around any
+            photograph the moment it was clicked &mdash; and again when the
+            viewer closed &mdash; no longer shows for pointer input, while
+            keyboard focus rings are untouched. Loading states across the whole
+            site now use one <code>GlassSkeleton</code> in the navigation
+            capsule's material. The homepage portrait section was rebuilt as a
+            triptych standing on a shared ground line, with the overlap
+            removed and the frames enlarged. Smooth scrolling was retuned
+            twice: Lenis moved from a duration curve that restarted on every
+            wheel tick to lerp mode, first at <code>0.08</code>, which felt
+            stuck, and then to <code>0.2</code> &mdash; 96% of a 600px flick
+            covered in 400ms instead of 75%, and at rest in 737ms instead of
+            1200ms, with no frame over 20ms.
+          </p>
+          <p class="muted" style="margin: 0.75rem 0 0">
             <strong>Current task:</strong> none outstanding.
           </p>
         </div>
@@ -158,7 +177,7 @@
         <div class="card">
           <h3>Testing</h3>
           <ul>
-            <li><strong>318 passed, 0 failed</strong></li>
+            <li><strong>313 passed, 0 failed</strong></li>
             <li>132 skipped, each with a stated reason</li>
             <li>5 browser projects, 16 viewport widths</li>
             <li>Chromium · Firefox · WebKit · Pixel 7 · iPhone 14</li>
@@ -388,18 +407,19 @@
         ['Logo and branding', 'done', 'Interlocking KCLogo (ivory/black K + gold C); KCMonogram kept for favicon'],
         ['Application architecture', 'done', 'Vite 8 + React 19 + TS 6, ARCHITECTURE.md'],
         ['Navigation and layout', 'done', 'Transparent at top, liquid-glass capsule on scroll; focus-trapped mobile menu'],
-        ['Homepage', 'done', 'Studio-plate hero, marquee, composition, carousel, index'],
-        ['Portfolio gallery', 'done', 'Justified layout, 16 photographs, single-row scrolling filters with fade/chevron/progress'],
-        ['Collection pages', 'done', '5 collections, cover + gallery + prev/next'],
+        ['Homepage', 'done', 'Studio-plate hero, marquee, portrait triptych on a shared ground line, carousel'],
+        ['Portfolio gallery', 'done', 'Fashion &amp; Portrait: justified layout, all 26 photographs in one sequence, no filters'],
+        ['Loading states', 'done', 'One glass skeleton for route chunks and decoding photographs; reduced-motion safe'],
         ['Full-screen viewer', 'done', 'PhotoSwipe, keyboard, swipe, zoom, focus return'],
         ['About page', 'done', 'Minimal, portrait sized to the content'],
         ['Contact and Instagram', 'done', 'mailto / tel / Instagram, copy-email, frontend-only enquiry form'],
         ['Animations and interactions', 'done', 'Centralised variants, ANIMATION_GUIDELINES.md'],
         ['Responsive optimization', 'done', '16 widths, 0px overflow everywhere'],
-        ['Accessibility', 'done', 'Lighthouse 100; focus, contrast, reduced motion verified'],
+        ['Accessibility', 'done', 'Lighthouse 100; focus ring is keyboard-only, contrast and reduced motion verified'],
+        ['Smooth scrolling', 'done', 'Lenis lerp 0.2 site-wide; 1:1 distance, native on touch, off under reduced motion'],
         ['SEO', 'done', 'Lighthouse 100; per-route metadata, JSON-LD, robots.txt'],
         ['Performance optimization', 'done', 'Desktop 100, mobile 96, CLS 0'],
-        ['Functional testing', 'done', '318 Playwright tests across 5 projects'],
+        ['Functional testing', 'done', '313 Playwright tests passing across 5 projects'],
         ['Responsive testing', 'done', 'Every route at every width, screenshots reviewed'],
         ['Production build', 'done', 'tsc + vite build clean, ~206 KB gzipped first load'],
         ['Documentation', 'done', '9 documents in doc/, kept in step with the code'],

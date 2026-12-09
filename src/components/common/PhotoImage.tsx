@@ -5,7 +5,9 @@
  *  - AVIF -> WebP -> JPEG negotiation via <picture>
  *  - srcset/sizes so the browser downloads exactly one appropriately sized file
  *  - explicit width/height so the box is reserved before bytes arrive (no CLS)
- *  - an inline ~20px placeholder behind the photograph while it decodes
+ *  - an inline ~20px placeholder behind the photograph while it decodes,
+ *    under the site's glass loading sheen, so a slow connection shows the
+ *    same material as every other loading state rather than a blurred smear
  *  - natural aspect ratio by default; cropping only when explicitly configured
  *
  * Photographs are never stretched: `object-fit` is `contain` for full-image
@@ -17,6 +19,7 @@ import { useState } from 'react';
 import { Box, type SxProps, type Theme } from '@mui/material';
 import type { Photograph } from '../../types/photography';
 import { durationS } from '../../theme/tokens';
+import { GlassSkeleton } from './GlassSkeleton';
 
 export interface PhotoImageProps {
   photo: Photograph;
@@ -100,6 +103,15 @@ export function PhotoImage({
           }}
         />
       </picture>
+      {/*
+        The loading state. It sits above the blurred placeholder and below
+        nothing else, and it is unmounted the moment the file decodes — a
+        sheen that keeps running over a photograph that has arrived is exactly
+        the "motion without purpose" this design forbids.
+      */}
+      {loaded ? null : (
+        <GlassSkeleton sx={{ position: 'absolute', inset: 0, border: 0, backdropFilter: 'none' }} />
+      )}
       {overlay}
     </Box>
   );

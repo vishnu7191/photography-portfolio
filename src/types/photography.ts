@@ -52,12 +52,16 @@ export interface GeneratedImage {
   };
 }
 
-/** Curated metadata. Edit this layer when adding or re-categorising work. */
+/**
+ * Curated metadata. Edit this layer when adding or re-describing work.
+ *
+ * There is no `collection` field: the portfolio is a single sequence, and
+ * `order` is the only thing that positions a photograph in it.
+ */
 export interface PhotographMeta {
   readonly id: string;
   readonly alt: string;
   readonly category: PhotographyCategory;
-  readonly collection: string;
   readonly featured?: boolean;
   readonly order?: number;
   readonly caption?: string;
@@ -73,21 +77,6 @@ export interface PhotographMeta {
 }
 
 export type Photograph = GeneratedImage & Omit<PhotographMeta, 'id'>;
-
-export interface Collection {
-  readonly slug: string;
-  readonly title: string;
-  readonly category: PhotographyCategory;
-  readonly photographs: readonly Photograph[];
-  readonly cover: Photograph;
-  readonly count: number;
-}
-
-export interface CategoryFilter {
-  readonly id: PhotographyCategory | 'all';
-  readonly label: string;
-  readonly count: number;
-}
 
 /**
  * One generated landing plate: the hero photograph with its own studio

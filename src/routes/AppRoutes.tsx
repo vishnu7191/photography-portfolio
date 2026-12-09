@@ -8,12 +8,11 @@
  */
 
 import { lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { RootLayout } from '../components/layout/RootLayout';
 import Home from '../pages/Home';
 
 const Work = lazy(() => import('../pages/Work'));
-const CollectionDetail = lazy(() => import('../pages/CollectionDetail'));
 const About = lazy(() => import('../pages/About'));
 const Contact = lazy(() => import('../pages/Contact'));
 const Privacy = lazy(() => import('../pages/Privacy'));
@@ -25,7 +24,12 @@ export function AppRoutes() {
       <Route element={<RootLayout />}>
         <Route index element={<Home />} />
         <Route path="work" element={<Work />} />
-        <Route path="work/:slug" element={<CollectionDetail />} />
+        {/*
+          Collections were removed: the portfolio is one sequence now. The old
+          per-collection URLs were published and are in the live sitemap, so
+          they redirect rather than 404. `replace` keeps them out of history.
+        */}
+        <Route path="work/:slug" element={<Navigate to="/work" replace />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />

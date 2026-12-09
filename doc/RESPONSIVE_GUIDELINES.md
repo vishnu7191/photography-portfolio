@@ -58,13 +58,13 @@ Sizing by width alone is the single most common way this layout goes wrong.
 `cappedWidth(aspectRatio, heightBudget, maxPx)` converts a height budget into a
 width cap, since `height = width ÷ ratio`. Current budgets:
 
-| Element             | Height budget | Pixel ceiling |
-| ------------------- | ------------- | ------------- |
-| Hero, mobile        | 46%           | 460px         |
-| Composition frame 1 | 46%           | 330px         |
-| Composition frame 2 | 58%           | 420px         |
-| Composition frame 3 | 38%           | 280px         |
-| Carousel slide      | 52–56%        | 460px         |
+| Element          | Height budget | Pixel ceiling |
+| ---------------- | ------------- | ------------- |
+| Hero, mobile     | 46%           | 460px         |
+| Triptych frame 1 | 54%           | 380px         |
+| Triptych frame 2 | 70%           | 470px         |
+| Triptych frame 3 | 47%           | 330px         |
+| Carousel slide   | 52–56%        | 460px         |
 
 Apply the result as an explicit `width` with `maxWidth: '100%'`. Grid items
 with `justify-self` shrink-wrap, and a percentage width inside a shrink-wrapped
@@ -101,17 +101,15 @@ Where `backdrop-filter` is unsupported the capsule goes fully opaque rather
 than staying translucent, which would leave the type sitting on whatever
 happened to scroll underneath.
 
-### The Work page's category filters
+### The portfolio page
 
-One line at every width. Below about 500px the categories exceed the content
-width and the row scrolls horizontally with native touch scrolling, its
-scrollbar hidden, `overscroll-behavior-x: contain` so a rubber-band at the end
-cannot become a back gesture or bounce the page, and the selected category
-scrolled into view by setting `scrollLeft` on the row — never
-`scrollIntoView`, which walks up the ancestor chain and scrolls the page too.
-
-Edge fades, chevrons and a gold progress bar appear only while the row can
-actually move. Verified: no horizontal page overflow at any tested width.
+`/work` — **Fashion & Portrait** — is a heading and then the whole library,
+with no filter row and no sections. The label is longer than the word it
+replaced, so two places are worth checking when the navigation changes: the
+desktop header, where `FASHION & PORTRAIT` sits beside `ABOUT` in the left
+cell of the capsule, and the hero's `Explore Fashion & Portrait` link, which
+shares a wrapping flex row with the brand name and drops onto its own line on
+a narrow phone rather than overflowing.
 
 ## Typography scaling
 
@@ -130,7 +128,7 @@ Text never relies on a media query to stay readable.
 | Hero                | Photograph above, work content below | Photograph bleeding off the right edge, content left |
 | Hero edges          | All four feathered                   | Inner edge and top feathered                         |
 | Navigation          | Hamburger → full-screen dialog       | Inline in the floating pill                          |
-| Composition         | Vertical stack, centred              | Asymmetric three-column with overlap                 |
+| Portrait triptych   | Vertical stack, centred              | Three columns on a shared ground line, no overlap    |
 | Scroll-linked drift | Off                                  | On                                                   |
 | Smooth scrolling    | Native (better momentum)             | Lenis                                                |
 | Carousel slide      | 72vw                                 | Height-capped, ~460px                                |

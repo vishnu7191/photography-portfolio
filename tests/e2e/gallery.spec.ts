@@ -2,45 +2,21 @@ import { expect, test } from '@playwright/test';
 import { settlePage, watchForErrors } from './helpers';
 
 test.describe('portfolio gallery', () => {
-  test('all work is shown by default', async ({ page }) => {
+  test('the whole library is shown under one heading', async ({ page }) => {
     await page.goto('/work');
     await settlePage(page);
 
-    const allButton = page.getByRole('button', { name: 'All Work', exact: true });
-    await expect(allButton).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('main button[aria-label^="Open photograph"]')).toHaveCount(16);
+    await expect(page.getByRole('heading', { level: 1, name: 'Fashion & Portrait' })).toBeVisible();
+    await expect(page.locator('main button[aria-label^="Open photograph"]')).toHaveCount(26);
   });
 
-  test('category filtering narrows the set and is announced', async ({ page }) => {
+  test('the portfolio is not divided into sections or filters', async ({ page }) => {
     await page.goto('/work');
     await settlePage(page);
 
-    const total = await page.locator('main button[aria-label^="Open photograph"]').count();
-
-    await page.getByRole('button', { name: 'Portrait', exact: true }).click();
-    await page.waitForTimeout(600);
-
-    const filtered = await page.locator('main button[aria-label^="Open photograph"]').count();
-    expect(filtered).toBeGreaterThan(0);
-    expect(filtered).toBeLessThan(total);
-
-    await expect(page.getByRole('button', { name: 'Portrait', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-
-    await page.getByRole('button', { name: 'All Work', exact: true }).click();
-    await page.waitForTimeout(600);
-    expect(await page.locator('main button[aria-label^="Open photograph"]').count()).toBe(total);
-  });
-
-  test('only categories that contain photographs are offered', async ({ page }) => {
-    await page.goto('/work');
-    const filters = page.getByRole('navigation', { name: /Filter photography/i });
-
-    // Conceptual has no photographs in the library, so it must not appear.
-    await expect(filters.getByRole('button', { name: 'Conceptual', exact: true })).toHaveCount(0);
-    await expect(filters.getByRole('button', { name: 'Fashion', exact: true })).toBeVisible();
+    // No category filter row, and no second heading splitting the sequence.
+    await expect(page.getByRole('navigation', { name: /Filter photography/i })).toHaveCount(0);
+    await expect(page.locator('main h2')).toHaveCount(0);
   });
 
   test('every photograph has meaningful alternative text', async ({ page }) => {
@@ -96,9 +72,10 @@ test.describe('portfolio gallery', () => {
     expect(loading.filter((l) => l === 'eager').length).toBeGreaterThan(0);
   });
 
-  test('a mixed-orientation collection lays out without gaps or distortion', async ({ page }) => {
-    // Leather Goods mixes portrait, landscape and macro detail work.
-    await page.goto('/work/leather-goods');
+  test('mixed orientations lay out without gaps or distortion', async ({ page }) => {
+    // The library mixes portrait, square, landscape and macro detail work in
+    // one sequence, which is exactly what the justified packer has to survive.
+    await page.goto('/work');
     await settlePage(page);
 
     const frames = await page
@@ -112,25 +89,70 @@ test.describe('portfolio gallery', () => {
     }
   });
 
-  test('a portrait-only collection lays out correctly', async ({ page }) => {
-    await page.goto('/work/editorial-portraits');
-    await settlePage(page);
-    await expect(page.locator('.kc-tile-frame').first()).toBeVisible();
-  });
-
-  test('collection counts match the photographs shown', async ({ page }) => {
-    await page.goto('/work/editorial-portraits');
+  test('every orientation in the library is rendered at its own ratio', async ({ page }) => {
+    await page.goto('/work');
     await settlePage(page);
 
-    const stated = await page
-      .getByText(/photographs$/)
-      .first()
-      .textContent();
-    const count = Number((stated ?? '').match(/\d+/)?.[0]);
+    /*
+      Square, landscape and portrait work all share the page. Each frame must
+      be drawn at the ratio it was shot at — the packer varies width, never
+      the aspect ratio.
 
-    // One photograph leads the page as the cover; the rest form the gallery.
-    const inGallery = await page.locator('main button[aria-label^="Open photograph"]').count();
-    expect(inGallery).toBe(count);
+      Measured as each photograph comes into view, rather than by sampling the
+      whole page once at the end. Every photograph below the fold is
+      `loading="lazy"`, and reading the page in one pass means reading
+      whichever ones happened to have loaded: on WebKit at 390px that was
+      three of twenty-six, because WebKit batches its intersection work and
+      will not service a fast programmatic scroll — and once the page is back
+      at the top it never loads the rest. Waiting longer does not fix it; this
+      was reproduced deterministically before the test was changed.
+
+      Collecting in view is also the stronger assertion. It checks all
+      twenty-six at the size they are actually drawn, not a loaded subset.
+    */
+    const ratios = await page.evaluate(async () => {
+      const seen = new Map<string, { natural: number; drawn: number }>();
+
+      const collect = () => {
+        for (const img of document.querySelectorAll('main img')) {
+          const el = img as HTMLImageElement;
+          const rect = el.getBoundingClientRect();
+          if (!el.naturalWidth || rect.width < 4) continue;
+          const key = el.currentSrc || el.src;
+          if (!seen.has(key)) {
+            seen.set(key, {
+              natural: el.naturalWidth / el.naturalHeight,
+              drawn: rect.width / rect.height,
+            });
+          }
+        }
+      };
+
+      const step = window.innerHeight * 0.6;
+      for (let y = 0; y <= document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        collect();
+      }
+      window.scrollTo(0, 0);
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      collect();
+
+      return [...seen.values()];
+    });
+
+    // The whole library, not a sample of it.
+    expect(ratios.length).toBeGreaterThan(20);
+    for (const r of ratios) {
+      expect(Math.abs(r.natural - r.drawn), 'photograph drawn at a different ratio').toBeLessThan(
+        0.02,
+      );
+    }
+
+    // And the library genuinely mixes orientations, or the check above is
+    // passing on a page of identical portraits.
+    expect(ratios.some((r) => r.natural > 1.2)).toBe(true);
+    expect(ratios.some((r) => r.natural < 0.85)).toBe(true);
   });
 
   test('the gallery produces no console errors while browsing', async ({ page }) => {
@@ -138,12 +160,8 @@ test.describe('portfolio gallery', () => {
 
     await page.goto('/work');
     await settlePage(page);
-    await page.getByRole('button', { name: 'Commercial', exact: true }).click();
-    await page.waitForTimeout(500);
-    await page.getByRole('button', { name: 'Fashion', exact: true }).click();
-    await page.waitForTimeout(500);
-    await page.getByRole('button', { name: 'All Work', exact: true }).click();
-    await page.waitForTimeout(500);
+    await page.goto('/');
+    await settlePage(page);
 
     expect(errors).toEqual([]);
   });

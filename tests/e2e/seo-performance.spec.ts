@@ -6,11 +6,10 @@ test.describe('SEO metadata', () => {
 
   const expectations: Record<string, RegExp> = {
     '/': /Kalyan Chakaravarthi \| Fashion, Editorial & Portrait Photographer/,
-    '/work': /^Work \| Kalyan Chakaravarthi$/,
+    '/work': /^Fashion & Portrait \| Kalyan Chakaravarthi$/,
     '/about': /^About \| Kalyan Chakaravarthi$/,
     '/contact': /^Contact \| Kalyan Chakaravarthi$/,
     '/privacy': /^Privacy Policy \| Kalyan Chakaravarthi$/,
-    '/work/editorial-portraits': /^Editorial Portraits \| Kalyan Chakaravarthi$/,
   };
 
   for (const [route, title] of Object.entries(expectations)) {
@@ -37,7 +36,7 @@ test.describe('SEO metadata', () => {
 
   test('metadata tags are replaced on navigation, never duplicated', async ({ page }) => {
     await page.goto('/');
-    await navigateTo(page, 'Work');
+    await navigateTo(page, 'Fashion & Portrait');
     await navigateTo(page, 'About');
     await page.waitForTimeout(500);
 

@@ -1,17 +1,18 @@
 import type { Page } from '@playwright/test';
 
-/** Every route the application serves, plus an intentionally invalid one. */
-export const ROUTES = [
-  '/',
-  '/work',
+/** Every route the application serves. */
+export const ROUTES = ['/', '/work', '/about', '/contact', '/privacy'] as const;
+
+/**
+ * Collections were removed and the portfolio is one page, but these URLs were
+ * published and are still in the wild, so they must redirect rather than 404.
+ */
+export const RETIRED_COLLECTION_ROUTES = [
   '/work/studio-sessions',
   '/work/editorial-portraits',
   '/work/evening-luxe',
   '/work/leather-goods',
   '/work/modern-menswear',
-  '/about',
-  '/contact',
-  '/privacy',
 ] as const;
 
 /**
@@ -41,7 +42,10 @@ export const VIEWPORTS = [
  * Navigates using whichever navigation the viewport actually shows: the
  * desktop bar, or the hamburger menu on a phone.
  */
-export async function navigateTo(page: Page, label: 'Work' | 'About' | 'Contact'): Promise<void> {
+export async function navigateTo(
+  page: Page,
+  label: 'Fashion & Portrait' | 'About' | 'Contact',
+): Promise<void> {
   const toggle = page.getByRole('button', { name: /open navigation menu/i });
 
   // The header has to exist before asking which navigation is on screen:

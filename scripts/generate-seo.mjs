@@ -11,7 +11,7 @@
  * See doc/DEPLOYMENT.md.
  */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './image-optimization/config.mjs';
 
@@ -24,17 +24,7 @@ const argUrl = process.argv
   .join('=');
 const SITE_URL = (argUrl ?? process.env.SITE_URL ?? '').replace(/\/+$/, '');
 
-/** Collection slugs, read from the curated data so the two never drift. */
-async function collectionSlugs() {
-  const source = await readFile(path.join(ROOT, 'src', 'data', 'photographs.ts'), 'utf8');
-  const match = source.match(/export const collectionOrder = \[([^\]]+)\]/);
-  if (!match) return [];
-  return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-}
-
 async function main() {
-  const slugs = await collectionSlugs();
-
   const robots = [
     '# https://www.robotstxt.org/robotstxt.html',
     'User-agent: *',
@@ -62,12 +52,9 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const routes = [
     { loc: '/', priority: '1.0', changefreq: 'monthly' },
+    // The portfolio is one page. Collections were removed, and the old
+    // /work/<slug> URLs now redirect to /work, so they are not listed here.
     { loc: '/work', priority: '0.9', changefreq: 'monthly' },
-    ...slugs.map((slug) => ({
-      loc: `/work/${slug}`,
-      priority: '0.8',
-      changefreq: 'monthly',
-    })),
     { loc: '/about', priority: '0.7', changefreq: 'yearly' },
     { loc: '/contact', priority: '0.7', changefreq: 'yearly' },
     { loc: '/privacy', priority: '0.2', changefreq: 'yearly' },

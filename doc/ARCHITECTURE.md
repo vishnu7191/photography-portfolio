@@ -134,15 +134,23 @@ lazily loaded chunk.
 | ------------- | ---------------------------- |
 | `/`           | Home (eager — the LCP route) |
 | `/work`       | Work                         |
-| `/work/:slug` | CollectionDetail             |
+| `/work/:slug` | → redirects to `/work`       |
 | `/about`      | About                        |
 | `/contact`    | Contact                      |
 | `/privacy`    | Privacy                      |
 | `*`           | NotFound (noindex)           |
 
 The homepage is imported eagerly because splitting it would add a round trip
-before the first photograph. An unknown collection slug redirects to `/work`
-rather than 404ing.
+before the first photograph.
+
+`/work/:slug` is kept only as a redirect. Collections were removed — the
+portfolio is one sequence now — but those URLs had been published and were in
+the live sitemap, so they resolve to `/work` with `replace` rather than 404.
+They are no longer in `sitemap.xml`; nothing links to them.
+
+While a lazy chunk is in flight the route renders `PageFallback`, which draws
+the shape every page shares in the navigation capsule's glass and reserves a
+full viewport so the footer cannot render high and then drop.
 
 Static hosting needs an SPA fallback so a direct hit or a refresh on a deep
 route resolves — see `DEPLOYMENT.md`.
@@ -175,34 +183,39 @@ src/data/photographs.ts  ─────────────────┤ 
                                           ▼
                                   src/data/gallery.ts
                                           │
-                        photographs · collections · categoryFilters ·
-                        featuredPhotographs · heroPhotograph
+                  photographs · featuredPhotographs ·
+                  compositionPhotographs · heroPhotograph
 ```
 
 The split matters: regenerating technical metadata can never clobber curated
 alt text, and editing curated metadata can never desynchronise dimensions from
 the files on disk.
 
-`gallery.ts` derives everything else — collections, their covers and counts,
-category filters (only categories that actually contain photographs), and the
-featured set. A photograph with no curated entry still appears with safe
-fallbacks, so dropping in a file cannot break the site.
+`gallery.ts` derives everything else — the ordered library, the featured set
+and the three-photograph homepage composition. A photograph with no curated
+entry still appears with safe fallbacks, so dropping in a file cannot break
+the site.
+
+Category is still carried on every photograph, for the structured data, but
+nothing on the site reads it: the portfolio is one sequence under a single
+heading, ordered by hand in `photographs.ts`.
 
 Types are in `src/types/photography.ts`: `GeneratedImage` (machine),
-`PhotographMeta` (human), `Photograph` (merged), `Collection`.
+`PhotographMeta` (human), `Photograph` (merged). There is no `Collection`
+type and no `CategoryFilter`; both were deleted with the feature.
 
 ---
 
 ## Hooks and utilities
 
-| Hook                      | Responsibility                                        |
-| ------------------------- | ----------------------------------------------------- |
-| `useSmoothScroll`         | Mounts Lenis; exposes `setScrollLocked`               |
-| `useScrollRestoration`    | Top on a new route; browser behaviour on back/forward |
-| `usePrefersReducedMotion` | Live OS preference via `useSyncExternalStore`         |
-| `useIsLowPoweredDevice`   | Core count and pointer heuristic                      |
-| `useDocumentMeta`         | Per-route title, description, canonical, Open Graph   |
-| `useLightbox`             | Lazily loads PhotoSwipe and manages the viewer        |
+| Hook                      | Responsibility                                                 |
+| ------------------------- | -------------------------------------------------------------- |
+| `useSmoothScroll`         | Mounts Lenis (lerp 0.08); `setScrollLocked`, `scrollToElement` |
+| `useScrollRestoration`    | Top on a new route; browser behaviour on back/forward          |
+| `usePrefersReducedMotion` | Live OS preference via `useSyncExternalStore`                  |
+| `useIsLowPoweredDevice`   | Core count and pointer heuristic                               |
+| `useDocumentMeta`         | Per-route title, description, canonical, Open Graph            |
+| `useLightbox`             | Lazily loads PhotoSwipe and manages the viewer                 |
 
 | Utility             | Responsibility                                      |
 | ------------------- | --------------------------------------------------- |

@@ -31,7 +31,7 @@ import { ArrowDown } from 'lucide-react';
 import type { Photograph } from '../../types/photography';
 import { heroPlateTall, heroPlateWide } from '../../data/generated/hero-plate';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { routes } from '../../constants/navigation';
+import { routes, workLabel } from '../../constants/navigation';
 import { site } from '../../config/site';
 
 export interface CinematicHeroProps {
@@ -107,7 +107,7 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
           Not a button. The plate is the page's environment, not a gallery
           thumbnail: a full-viewport click target that opened a lightbox would
           surprise anyone clicking what looks like empty studio floor, and it
-          would put an odd stop in the keyboard order. The Explore Work link is
+          would put an odd stop in the keyboard order. The Explore link is
           the action here.
         */}
         <Box sx={{ width: '100%', height: '100%' }}>
@@ -284,7 +284,7 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
             },
           }}
         >
-          Explore Work
+          Explore {workLabel}
           <ArrowDown size={15} strokeWidth={1.4} aria-hidden="true" />
         </Box>
       </Box>

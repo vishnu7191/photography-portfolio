@@ -172,6 +172,24 @@ ol {
   outline-offset: 3px;
 }
 
+/*
+  ...but not for someone using a mouse or a touchscreen.
+
+  Two places move focus with script: `suppressFocusScroll`, which cancels the
+  default mousedown so a click cannot scroll the gallery under the pointer and
+  then focuses the control itself, and the viewer, which returns focus to the
+  photograph that opened it. Script focus has no pointer to attribute itself
+  to, so :focus-visible matches and a gold outline was being drawn around a
+  photograph the moment it was clicked, and again when the viewer closed.
+
+  `useInputModality` records how the visitor is actually interacting. Any
+  navigation key switches it back, so keyboard focus rings are untouched.
+*/
+html[data-kc-input='pointer'] :focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
 .kc-on-dark :focus-visible {
   outline-color: var(--kc-gold);
 }

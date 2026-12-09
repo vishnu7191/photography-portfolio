@@ -9,7 +9,7 @@
 
 import { useEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
-import { getLenis } from './useSmoothScroll';
+import { getLenis, scrollToElement } from './useSmoothScroll';
 
 export function useScrollRestoration(): void {
   const { pathname, hash } = useLocation();
@@ -21,9 +21,10 @@ export function useScrollRestoration(): void {
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
-        const lenis = getLenis();
-        if (lenis) lenis.scrollTo(target as HTMLElement, { offset: -80 });
-        else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // `scrollToElement` owns the offset and the easing, so an anchor
+        // behaves the same here, from the skip link, and from anywhere else
+        // that ever needs to move the page to something.
+        scrollToElement(target);
         return;
       }
     }

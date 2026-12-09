@@ -269,27 +269,21 @@ page's top edge.
 Pages that do not open on the hero reserve space for it with
 `pt: 'calc(var(--kc-header-clearance) + 1.5rem)'`.
 
-### Category filters
+### The portfolio page has no filters
 
-The Work page's filters are one line at every width
-(`src/components/gallery/CategoryFilterRow.tsx`). On a phone they run past the
-right edge and scroll with the thumb rather than wrapping into stacked rows.
+`/work` is titled **Fashion & Portrait** and runs the whole library as one
+justified sequence under a single `<h1>`. There is no category filter row and
+no division into sections.
 
-A row that scrolls has to say so. Three signals do it, and each is present only
-while it is true:
+A scrolling filter row existed here and was removed deliberately. It put a
+block of navigation above the first photograph, which is the opposite of what
+this site is for: the work is the page, and a visitor arriving at the
+portfolio should meet a photograph, not a set of controls. Categories are
+still carried in the data, for the structured data, but nothing on the site
+reads them.
 
-- the row **fades out** at whichever edge has more beyond it
-- a **chevron** sits in that fade and scrolls on by 72% of a screen
-- the hairline under the row carries a **gold bar**, as wide a share of the
-  track as the row is of its own scroll width, slid along by how far it has
-  been scrolled — held at 58% gold, because the active filter's own underline
-  is directly above it and two rules at the same strength read as one confused
-  pair rather than a state and a position
-
-Nothing animates unprompted. The indicators move when the visitor moves the row
-and are unmounted at the ends, so a chevron is never a control that does
-nothing — which also keeps them out of the accessibility tree rather than
-merely faded out of sight.
+If filtering is ever wanted again, it belongs below the first row of work, not
+above it.
 
 ---
 
@@ -297,14 +291,13 @@ merely faded out of sight.
 
 The page alternates deliberately:
 
-| Section               | Surface                                      |
-| --------------------- | -------------------------------------------- |
-| Hero                  | The studio plate — one continuous photograph |
-| Sliding strip         | Deep black                                   |
-| Editorial composition | Ivory                                        |
-| Selected work         | White                                        |
-| Collections           | Ivory                                        |
-| Footer                | Deep black                                   |
+| Section           | Surface                                      |
+| ----------------- | -------------------------------------------- |
+| Hero              | The studio plate — one continuous photograph |
+| Sliding strip     | Deep black                                   |
+| Portrait triptych | Ivory                                        |
+| Selected work     | White                                        |
+| Footer            | Deep black                                   |
 
 ---
 
@@ -466,8 +459,8 @@ Run `npm run hero` after changing the landing photograph. It always reads
 
 The whole viewport is that one image. Over it sit three things and nothing
 else: a small `Fashion · Editorial · Portrait` label, the brand name as
-secondary branding, and one `Explore Work` link. All three live in the dark
-corners at the foot of the screen.
+secondary branding, and one `Explore Fashion & Portrait` link. All three live
+in the dark corners at the foot of the screen.
 
 - **Nothing is laid over the model.** The scrim is confined to the top and
   bottom bands, where the studio is already near-black, and is fully
@@ -477,18 +470,98 @@ corners at the foot of the screen.
 - As the hero leaves, it drifts gently and dims; the studio recedes rather
   than scrolls.
 
-### The floating composition
+### The portrait triptych
 
-Further down the page, three photographs — one from each of three different
-collections — sit in an asymmetric arrangement with small opposing
-scroll-linked drift.
+Further down the page, three portraits stand side by side on one ground line,
+the tallest in the middle, with a small opposing scroll-linked float.
 
 - Three auto-sized tracks, centred, so the group reads as one composition
-- Each frame is height-capped, so all three stay whole on screen and keep a
-  consistent scale relationship
-- Overlaps are shallow, fall on empty backdrop, and the frame in front is
-  always the smaller one, so nothing important is covered
+- Each frame is height-capped with `cappedWidth()`, so all three stay whole on
+  screen and hold a consistent scale relationship
+- **The bottoms align.** This is the whole arrangement. The differing heights
+  do the composing, and because the centre frame is the tallest it rises above
+  its neighbours without being offset
+- The three carry no caption, no title and no section name. They open the
+  full-screen viewer, so the group reads as photographs rather than as an
+  index of anything
 - On mobile it flattens into a plain vertical stack
+
+An earlier version staggered all three tops by different amounts and pulled
+the right-hand frame 16% across its neighbour. It was replaced because the
+staggered tops shared no edge anywhere, so the group read as a descending
+staircase rather than as a composition — nothing lined up, so nothing looked
+placed — and the overlap landed on the centre figure instead of on empty
+backdrop, which made the frame in front look dropped rather than arranged.
+The scroll float was reduced from 40px to 16px at the same time: a swing that
+large broke the ground line on every scroll, which is the one thing holding
+the group together.
+
+The three ids are chosen by hand in `compositionIds` and neither of the two
+things that make the arrangement work can be computed. The centre photograph
+has to be full-length, because it is the tallest frame and anything tightly
+cropped looks enlarged rather than closer. And all three want the same quality
+of light, because they stand side by side against ivory, where a single
+strongly coloured backdrop pulls the eye straight out of the group.
+
+---
+
+## Loading states
+
+One component, `GlassSkeleton`, is the site's only loading surface, and it
+wears the navigation capsule's material: a translucent panel, `saturate(140%)
+blur(18px)`, a brighter hairline along the upper edge where a pane would catch
+the light, and an `@supports` fallback that goes opaque where
+`backdrop-filter` is unavailable. A loading state that invented its own grey
+would read as a different product.
+
+A single slow, low-contrast band of light travels across each block. That is
+the only thing that moves, it is `transform` only, and it is gone the moment
+the content arrives — a sheen still running over a photograph that has loaded
+is exactly the motion-without-purpose this system forbids. Under
+`prefers-reduced-motion` the band does not run at all; the block holds its
+space and sits still.
+
+It appears in two places:
+
+| Where          | Standing in for                             |
+| -------------- | ------------------------------------------- |
+| `PageFallback` | a lazily loaded route chunk                 |
+| `PhotoImage`   | a photograph that has not finished decoding |
+
+`PageFallback` draws the shape every routed page shares — header clearance,
+eyebrow label, title, then one row of work — rather than a literal preview of
+the page that is coming. Guessing the exact row packing would be wrong more
+often than right, and a skeleton that rearranges itself on arrival is worse
+than one that simply holds the space.
+
+Blocks are `aria-hidden`; the container carries `aria-busy`. A screen reader
+hears "loading" once, not forty times.
+
+---
+
+## Focus
+
+A single treatment: a 2px gold outline at 3px offset, declared once in
+`global.css` and restated on `MuiButtonBase` in the theme, because Emotion
+injects its rules after the global stylesheet and MUI's own `outline: 0` would
+otherwise win on source order.
+
+It is shown to people navigating by keyboard and not to people clicking.
+`:focus-visible` gets this right on its own for focus the browser moves, but
+not for focus moved by script — and this site moves focus by script twice:
+`suppressFocusScroll` cancels the default mousedown so a click cannot scroll
+the gallery under the pointer and then focuses the control itself, and the
+viewer returns focus to the photograph that opened it. Script focus has no
+pointer to attribute itself to, so `:focus-visible` matched and a gold
+rectangle was drawn around a photograph the instant it was clicked, and again
+when the viewer closed.
+
+`useInputModality` records the live modality as `data-kc-input` on `<html>`,
+and the stylesheet suppresses the outline for `pointer` only. Any navigation
+key — Tab, Escape, Enter, Space, the arrows — switches it back, so the ring
+returns the moment anyone touches the keyboard. Touch counts as pointer.
+
+---
 
 ## What this design system does not do
 

@@ -27,8 +27,8 @@ export const site = {
   },
   social: {
     instagram: {
-      handle: '@kalyan_bfa_photography',
-      url: 'https://www.instagram.com/kalyan_bfa_photography/',
+      handle: '@vemulakalyanchakravarthi',
+      url: 'https://www.instagram.com/vemulakalyanchakravarthi/',
     },
   },
   seo: {

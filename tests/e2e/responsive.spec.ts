@@ -41,7 +41,7 @@ test.describe('responsive layout', () => {
     for (const viewport of [VIEWPORTS[0], VIEWPORTS[8], VIEWPORTS[12], VIEWPORTS[15]]) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-      for (const route of ['/', '/work', '/work/leather-goods', '/about']) {
+      for (const route of ['/', '/work', '/about', '/contact']) {
         await page.goto(route, { waitUntil: 'networkidle' });
         await settlePage(page);
         expect(

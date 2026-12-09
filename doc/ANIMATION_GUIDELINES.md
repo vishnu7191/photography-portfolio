@@ -71,13 +71,64 @@ is shared, so every reveal on the site fires at the same point.
 
 ## Scroll effects
 
-**Lenis** (`src/hooks/useSmoothScroll.ts`) is the only scroll engine.
+**Lenis** (`src/hooks/useSmoothScroll.ts`) is the only scroll engine, mounted
+once in `RootLayout` so every route shares one instance.
 
+- `lerp: 0.2`, with **no `duration` and no `easing`**. Lenis picks
+  duration/easing whenever both are given and silently ignores `lerp`, so
+  adding either back would quietly revert the feel.
 - Wheel and touch deltas map 1:1 to distance; Lenis only interpolates between
-  frames. This is not scroll hijacking.
+  frames. This is not scroll hijacking. `wheelMultiplier` stays at 1.
 - `syncTouch: false` — Lenis's touch smoothing fights iOS momentum and makes a
   photography site feel laggy. Native touch scrolling is better.
 - Disabled entirely under reduced motion and on coarse pointers.
+
+### Why lerp and not duration
+
+The site ran `duration: 1.05` with `1.001 - 2^(-10t)` until this was changed.
+That curve covers 88% of its distance in the first 30% of its time, and every
+wheel tick restarted it, so continuous scrolling lunged and then crept to a
+halt — direct at the start, sticky at the end, and never the same twice
+because each new tick interrupted the last.
+
+Lerp is a constant exponential approach to the target. Lenis damps at
+`lerp × 60` per second against real frame time, so a 60Hz panel and a 120Hz
+one behave identically. The page carries the same weight however long you
+scroll and decelerates the same way every time, and that evenness is what
+reads as expensive.
+
+### Choosing the weight
+
+The number to reason about is the time constant, `τ = 1 / (lerp × 60)`,
+because it sets the two things a visitor actually feels: how far behind the
+wheel the page runs while scrolling (`velocity × τ`), and how long it crawls
+after the wheel stops.
+
+| lerp | τ     | behind at 1500px/s | last 20px take |
+| ---- | ----- | ------------------ | -------------- |
+| 0.08 | 208ms | 312px              | 769ms          |
+| 0.12 | 139ms | 208px              | 512ms          |
+| 0.2  | 83ms  | 125px              | 307ms          |
+
+`0.08` was shipped first and rejected on feel: a third of a screen of lag
+while scrolling and three quarters of a second of creep afterwards reads as
+the page being stuck, not as weight. Measured on the production build,
+1440×900, a 600px flick:
+
+| Elapsed | at lerp 0.08 | at lerp 0.2 |
+| ------- | ------------ | ----------- |
+| 100ms   | —            | 23%         |
+| 200ms   | 35%          | 56%         |
+| 400ms   | 75%          | 96%         |
+| at rest | 1200ms       | 737ms       |
+
+Frame times held at a median of 16.7ms with a worst frame of 16.8ms and no
+frame over 20ms, measured during a sustained hard scroll of `/work` with all
+26 photographs on the page — so the glide is interpolation and not dropped
+frames, and the stuck feeling was never jank.
+
+Higher `lerp` is snappier and more ordinary; below about 0.15 it starts to
+feel disconnected from the hand, which is worse than no smoothing at all.
 
 Lenis keeps its own interpolated position. Anything that moves the document by
 other means — a programmatic scroll, an overlay, a browser restore — must sync
@@ -86,12 +137,35 @@ it, or stopping Lenis snaps the page back to a stale value.
 
 ### Scroll-linked drift
 
-The three photographs in the editorial composition drift in opposing
-directions as the section passes through the viewport: ±40px, ∓28px, ±22px,
-driven by `useScroll` + `useTransform`.
+The three photographs in the homepage triptych float in opposing directions
+as the section passes through the viewport: ±16px, ∓11px, ±9px, driven by
+`useScroll` + `useTransform`.
 
 Enabled only on `lg` and above with reduced motion off. It is scroll-linked,
 never ambient — nothing moves while the page is still.
+
+These values were ±40px, ∓28px and ±22px until the triptych was rebuilt to
+stand on a shared ground line. That line is what holds the three together, and
+a 40px swing broke it on every scroll, so the group came loose exactly when it
+was meant to read as one picture. The float is now small enough to be felt
+rather than seen.
+
+### The loading sheen
+
+`GlassSkeleton` is the one place an animation repeats. A low-contrast band of
+light travels across the block over 1.9s and restarts, and blocks in a row
+carry staggered delays so a grid shimmers as a sequence rather than strobing
+in unison.
+
+This does not contradict "no continuous ambient motion". The sheen exists only
+while something is loading, says so, and is unmounted the instant the content
+arrives — a sheen still running over a photograph that has decoded would be
+exactly the motion without purpose this document forbids. Under
+`prefers-reduced-motion` it does not run at all: the block holds its space and
+sits still at a fixed opacity.
+
+Only `transform` is animated, so a screen full of skeletons costs one
+compositor layer each and never triggers layout.
 
 ### The sliding strip
 
@@ -155,18 +229,15 @@ Under reduced motion every variant is dropped and the panel simply appears.
 Focus is trapped while it is open, Escape closes it, body scroll is locked
 through `setScrollLocked()`, and focus returns to the toggle.
 
-## Scroll indicators on the filter row
+## Indicators that move only when the visitor does
 
-The Work page's category row scrolls horizontally on a phone, and its three
-indicators — the edge fades, the chevrons and the gold progress bar — **move
-only when the visitor moves the row.** Nothing pulses, nothing loops, nothing
-invites attention on its own.
-
-- the gold bar transitions its `transform` over `--kc-duration-nav`
-- a chevron is mounted only while the row can move that way, and fades in over
-  `--kc-duration-nav`
-- the chevron's glyph nudges 2px on hover and the control presses to 0.9
-- scrolling uses `behavior: 'smooth'`, or `'auto'` under reduced motion
+The portfolio page's category filter row has been removed, and with it the
+only piece of the site that carried its own scroll indicators. The rule it was
+built around still stands, and applies to anything that replaces it:
+**indicators move when the visitor moves something.** Nothing pulses, nothing
+loops, nothing invites attention on its own, and a control that currently does
+nothing is unmounted rather than faded out — faded out, it stays in the
+accessibility tree.
 
 ## Hover effects
 
@@ -175,7 +246,6 @@ invites attention on its own.
 - Buttons press to `scale(0.985)` over 150ms
 - MUI ripples are disabled globally
 - Photograph tiles show `cursor: zoom-in`
-- Category filters animate only the gold underline
 
 ### Focus without scroll
 
