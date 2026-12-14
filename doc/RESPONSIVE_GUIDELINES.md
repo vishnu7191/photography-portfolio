@@ -58,13 +58,14 @@ Sizing by width alone is the single most common way this layout goes wrong.
 `cappedWidth(aspectRatio, heightBudget, maxPx)` converts a height budget into a
 width cap, since `height = width ÷ ratio`. Current budgets:
 
-| Element          | Height budget | Pixel ceiling |
-| ---------------- | ------------- | ------------- |
-| Hero, mobile     | 46%           | 460px         |
-| Triptych frame 1 | 54%           | 380px         |
-| Triptych frame 2 | 70%           | 470px         |
-| Triptych frame 3 | 47%           | 330px         |
-| Carousel slide   | 52–56%        | 460px         |
+| Element        | Height budget | Pixel ceiling |
+| -------------- | ------------- | ------------- |
+| Hero, mobile   | 46%           | 460px         |
+| Carousel slide | 52–56%        | 460px         |
+
+The triptych frames (54%/380px, 70%/470px, 47%/330px) left this table with
+the homepage section they belonged to. The carousel slide stays because
+`PeekCarousel` is still in the tree, though nothing mounts it now.
 
 Apply the result as an explicit `width` with `maxWidth: '100%'`. Grid items
 with `justify-self` shrink-wrap, and a percentage width inside a shrink-wrapped
@@ -128,10 +129,8 @@ Text never relies on a media query to stay readable.
 | Hero                | Photograph above, work content below | Photograph bleeding off the right edge, content left |
 | Hero edges          | All four feathered                   | Inner edge and top feathered                         |
 | Navigation          | Hamburger → full-screen dialog       | Inline in the floating pill                          |
-| Portrait triptych   | Vertical stack, centred              | Three columns on a shared ground line, no overlap    |
 | Scroll-linked drift | Off                                  | On                                                   |
 | Smooth scrolling    | Native (better momentum)             | Lenis                                                |
-| Carousel slide      | 72vw                                 | Height-capped, ~460px                                |
 | Viewer arrows       | Hidden; swipe instead                | Shown                                                |
 
 ### Render one, not both

@@ -3,10 +3,10 @@
 All results below were produced by running the suite against the **production
 build**, not the dev server. Nothing here is estimated.
 
-- **Date:** 10 December 2026
+- **Date:** 14 December 2026
 - **Command:** `npm run test:e2e`
-- **Result:** **299 passed, 0 failed, 131 skipped**
-- **Duration:** 5.6 minutes
+- **Result:** **297 passed, 0 failed, 128 skipped**
+- **Duration:** 4.9 minutes
 
 Skips are deliberate and each carries a stated reason — touch specs on desktop
 projects, desktop-only specs on mobile projects, layout-maths specs outside
@@ -14,7 +14,32 @@ Chromium, and Tab-order specs on WebKit.
 
 ## This run
 
-Re-run after the library was rebuilt and three reported issues were fixed:
+Re-run after seven requested changes: a new About portrait, the hero slogan
+replaced by the three disciplines at display size, the name signed large at
+the foot of the landing page, the homepage triptych and "Selected work"
+carousel removed, the contact form removed, three photographs withdrawn from
+the portfolio, and the Instagram handle changed to `@k_c.photography._`.
+
+- the portfolio is now **23** photographs in one hand-ordered sequence —
+  `0y8a0676`, `rio` and `rio-watch-2` carry `excludeFromGallery`, and their
+  masters are untouched in `assets-source/originals/`
+- the landing page is the hero and the sliding strip, and nothing else
+- `/contact` is the direct details only; `src/features/contact/` is gone
+- the hero headline holds **one line at all 16 tested widths**, 320 to 2560,
+  and at 200% zoom, with nothing clipped and no page overflow. A break
+  opportunity between the disciplines is there so that anything narrower
+  wraps instead of running under the hero's `overflow: hidden`
+
+The count moved from 299 to 297: the "Landing carousel swipes and updates its
+counter" spec describes a section that no longer exists and was removed, and
+the "homepage triptych opens the viewer" spec was rewritten against the
+sliding strip rather than deleted, so the landing page is still proved to
+open the viewer in place rather than navigate. The library-count assertion
+moved from 26 to 23. Nothing was weakened to make a failing test pass.
+
+### The previous run
+
+That run followed the library rebuild and three reported fixes:
 
 - the red-corset portrait removed, eleven photographs imported, the portfolio
   now **26** in one hand-ordered sequence with no section names
@@ -94,9 +119,12 @@ and 1440px:
 | `FASHION & PORTRAIT` fits the header capsule at 1024px, unwrapped   | Pass            |
 | `Explore Fashion & Portrait` fits on one line at 320px              | Pass            |
 | `/work` opens on a photograph, with no controls above it            | Pass            |
-| Homepage ends on the carousel, straight into the footer             | Pass            |
-| Homepage triptych prints no collection names                        | Pass            |
-| Triptych frames share one ground line, no overlap, at 1440 and 1920 | Pass            |
+| Homepage ends on the sliding strip, straight into the footer        | Pass            |
+| Hero headline holds one line at all 16 widths, and at 200% zoom     | Pass            |
+| Signed name holds one line at all 16 widths, 13.6px to 20px         | Pass            |
+| Gold `Editorial` against the plate                                  | 7.4:1           |
+| Hero headline and the signed name both clear the figure             | Pass            |
+| `/contact` shows the three details and no form                      | Pass            |
 | Clicking a photograph draws no gold outline                         | Pass            |
 | Tab restores the gold outline immediately                           | Pass            |
 | Loading sheen travels and stops when the content arrives            | Pass            |
@@ -132,7 +160,7 @@ and 1440px:
 | Main navigation reaches Work, About and Contact          | Pass   |
 | Unknown route renders the custom 404 and is `noindex`    | Pass   |
 | Every retired collection URL redirects to `/work`        | Pass   |
-| The homepage triptych opens the viewer, not another page | Pass   |
+| A homepage photograph opens the viewer, not another page | Pass   |
 | Direct hit on a deep route works, and survives a refresh | Pass   |
 | Scroll resets to top on navigation                       | Pass   |
 | Every internal link on every route resolves              | Pass   |
@@ -143,7 +171,7 @@ and 1440px:
 
 | Check                                                   | Result |
 | ------------------------------------------------------- | ------ |
-| All 26 photographs shown under one heading              | Pass   |
+| All 23 photographs shown under one heading              | Pass   |
 | No filter row, no second heading, no section names      | Pass   |
 | Every photograph has meaningful alt text (> 24 chars)   | Pass   |
 | Responsive `srcset` / `sizes` / dimensions present      | Pass   |
@@ -190,9 +218,8 @@ and the third proves the ring comes back the instant a navigation key is used.
 | -------------------------------------------------- | ------ |
 | Viewer opens from a tap, swipes, closes from a tap | Pass   |
 | Pinch-to-zoom available                            | Pass   |
-| Landing carousel swipes and updates its counter    | Pass   |
 | Mobile menu opens and closes by tap                | Pass   |
-| No horizontal overflow introduced by the carousel  | Pass   |
+| Landing page introduces no horizontal overflow     | Pass   |
 
 ---
 

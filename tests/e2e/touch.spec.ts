@@ -78,35 +78,9 @@ test.describe('touch interactions', () => {
     await expect(page.locator('.pswp')).toHaveClass(/pswp--zoom-allowed/);
   });
 
-  test('the landing carousel swipes and updates its counter', async ({ page }) => {
-    await page.goto('/');
-    await settlePage(page);
-
-    // The Selected Work carousel, further down the landing page.
-    const carousel = page.getByRole('group', { name: 'Selected work' });
-    await carousel.scrollIntoViewIfNeeded();
-    const track = carousel.locator('> div').first();
-    await expect(track).toBeVisible();
-
-    // Stop autoplay first, exactly as a thumb landing on the track would.
-    // Reading the counter while it is still advancing on its own makes the
-    // assertion a race rather than a test of the swipe.
-    await track.dispatchEvent('pointerdown');
-    await page.waitForTimeout(600);
-
-    const counter = carousel.locator('[aria-live="polite"]').first();
-    const before = await counter.textContent();
-
-    // Native CSS scroll-snapping drives this carousel, so moving the scroll
-    // position is exactly what a swipe does.
-    await track.evaluate((element) => {
-      const slide = element.children[0] as HTMLElement;
-      element.scrollBy({ left: slide.clientWidth * 2, behavior: 'instant' });
-    });
-    await page.waitForTimeout(800);
-
-    expect(await counter.textContent()).not.toBe(before);
-  });
+  // The landing page's "Selected work" carousel was removed, and this is
+  // where its swipe test used to sit. The viewer's own swipe navigation,
+  // which is what a visitor actually swipes on a phone, is covered above.
 
   test('the mobile menu opens and closes by tap', async ({ page }) => {
     await page.goto('/');
@@ -119,7 +93,7 @@ test.describe('touch interactions', () => {
     await expect(dialog).toHaveCount(0);
   });
 
-  test('no horizontal page overflow is introduced by the carousel', async ({ page }) => {
+  test('the landing page introduces no horizontal overflow on a phone', async ({ page }) => {
     await page.goto('/');
     await settlePage(page);
 

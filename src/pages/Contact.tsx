@@ -5,6 +5,10 @@
  * message is worse than no form: direct mailto, tel and Instagram links are
  * honest and work everywhere. A copy-to-clipboard affordance sits beside the
  * email address for desktop visitors with no mail client configured.
+ *
+ * An enquiry form did sit below the details for a while — one that composed a
+ * mailto for the visitor rather than sending anything itself. It was removed
+ * on request, and `src/features/contact/` went with it.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -13,7 +17,6 @@ import { motion } from 'motion/react';
 import { Check, Copy, Mail, Phone } from 'lucide-react';
 import { InstagramIcon } from '../assets/icons/InstagramIcon';
 import { SectionLabel } from '../components/common/SectionLabel';
-import { EnquiryForm } from '../features/contact/EnquiryForm';
 import { PageTransition } from '../components/common/PageTransition';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { instagramHref, mailtoHref, site, telHref } from '../config/site';
@@ -163,15 +166,6 @@ export function Contact() {
                 </Box>
               </Box>
             </Box>
-          </Box>
-
-          {/*
-            The direct details above are the primary route. The form is a
-            convenience for anyone who would rather type than compose a mail
-            themselves — it has no backend behind it and says so.
-          */}
-          <Box component={motion.div} variants={staggerItem} sx={{ mt: { xs: 7, md: 9 } }}>
-            <EnquiryForm />
           </Box>
         </Box>
       </Box>

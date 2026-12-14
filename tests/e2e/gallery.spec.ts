@@ -7,7 +7,7 @@ test.describe('portfolio gallery', () => {
     await settlePage(page);
 
     await expect(page.getByRole('heading', { level: 1, name: 'Fashion & Portrait' })).toBeVisible();
-    await expect(page.locator('main button[aria-label^="Open photograph"]')).toHaveCount(26);
+    await expect(page.locator('main button[aria-label^="Open photograph"]')).toHaveCount(23);
   });
 
   test('the portfolio is not divided into sections or filters', async ({ page }) => {

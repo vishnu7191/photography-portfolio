@@ -1,18 +1,18 @@
 # Image Optimization Report
 
-Generated 2026-12-09T17:30:31.883Z by `scripts/image-optimization/optimize-images.mjs`.
+Generated 2026-12-14T05:43:13.347Z by `scripts/image-optimization/optimize-images.mjs`.
 
 ## Summary
 
 | Metric                                           | Value         |
 | ------------------------------------------------ | ------------- |
-| Photographs processed                            | 27            |
-| Responsive variants generated                    | 639           |
-| Total original (master) size                     | **353.72 MB** |
-| Total optimized size, every variant and format   | **81.49 MB**  |
-| Largest-variant AVIF payload, one per photograph | **5.77 MB**   |
+| Photographs processed                            | 28            |
+| Responsive variants generated                    | 648           |
+| Total original (master) size                     | **353.79 MB** |
+| Total optimized size, every variant and format   | **81.67 MB**  |
+| Largest-variant AVIF payload, one per photograph | **5.79 MB**   |
 | Reduction, master to largest AVIF                | **98.4%**     |
-| Reduction, master to all generated variants      | **77.0%**     |
+| Reduction, master to all generated variants      | **76.9%**     |
 
 A browser never downloads every variant: `srcset` and `sizes` select exactly one
 file per photograph per viewport, so the realistic page payload is far below the
@@ -33,6 +33,7 @@ from the production build.
 | `DIYA.jpeg`              | 5464x8427           | 19.26 MB      | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2961         | 206.4 KB          | 99.0%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
 | `ESHA.jpg`               | 5464x8192           | 24.29 MB      | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2879         | 412.1 KB          | 98.3%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
 | `KC_profile.JPG.jpeg`    | 4800x7200           | 13.98 MB      | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2880         | 214.0 KB          | 98.5%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
+| `KC_profile_studio.jpg`  | 576x1024            | 66.5 KB       | portrait (2:3)   | AVIF / WebP / JPEG | 576x1024          | 17.5 KB           | 73.6%       | 9        | Master resolution is only 576x1024px; largest variant is 576px. Never upscaled. Portrait master: 2560px tier intentionally skipped (height-constrained on screen).   |
 | `Main landing image.jpg` | 5464x8192           | 19.65 MB      | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2879         | 123.1 KB          | 99.4%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
 | `RIO.jpg`                | 5464x8192           | 21.93 MB      | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2879         | 312.3 KB          | 98.6%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
 | `Untitled-6.jpg`         | 3600x5400           | 8.70 MB       | portrait (2:3)   | AVIF / WebP / JPEG | 1920x2880         | 387.1 KB          | 95.7%       | 24       | Portrait master: 2560px tier intentionally skipped (height-constrained on screen).                                                                                   |
@@ -176,6 +177,16 @@ Master 4800x7200 (2:3, portrait), 13.98 MB.
 | 1280px | 77.8 KB  | 97.4 KB  | 199.6 KB |
 | 1600px | 133.0 KB | 176.0 KB | 314.2 KB |
 | 1920px | 214.0 KB | 308.1 KB | 477.4 KB |
+
+### `KC_profile_studio.jpg` → `kc-profile-studio`
+
+Master 576x1024 (2:3, portrait), 66.5 KB.
+
+| Width | AVIF    | WebP    | JPEG    |
+| ----- | ------- | ------- | ------- |
+| 320px | 8.4 KB  | 9.6 KB  | 20.1 KB |
+| 480px | 13.9 KB | 15.3 KB | 35.1 KB |
+| 576px | 17.5 KB | 19.4 KB | 44.3 KB |
 
 ### `Main landing image.jpg` → `main-landing-image`
 

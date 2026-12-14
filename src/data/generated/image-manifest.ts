@@ -428,6 +428,53 @@ export const generatedImages: readonly GeneratedImage[] = [
     }
   },
   {
+    "id": "kc-profile-studio",
+    "originalFile": "KC_profile_studio.jpg",
+    "width": 576,
+    "height": 1024,
+    "aspectRatio": 0.5625,
+    "aspectRatioLabel": "2:3",
+    "orientation": "portrait",
+    "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBgCdASoUACQAPt1qqVCopiOiqrgIARAbiWkA0MwDtwCr/mijhrxcAjsCtR6QtSF5ggqKUMHBR4AA/jE6OGOJ2U4hS0QRlG+TpnZgllSHwBcyF5Fpwgng9EGgwOikzgzs2YKQvULGl/RjDUUvY3n9/OdS4iabUOHwUjTXI2K4XZqidzwWFmprgouvnYshm9YPjASLTduEG4e6g8KdADw5NLjxj8UNmlAqbtAA",
+    "widths": [
+      320,
+      480,
+      576
+    ],
+    "srcSet": {
+      "avif": "/images/optimized/kc-profile-studio/kc-profile-studio-320.avif 320w, /images/optimized/kc-profile-studio/kc-profile-studio-480.avif 480w, /images/optimized/kc-profile-studio/kc-profile-studio-576.avif 576w",
+      "webp": "/images/optimized/kc-profile-studio/kc-profile-studio-320.webp 320w, /images/optimized/kc-profile-studio/kc-profile-studio-480.webp 480w, /images/optimized/kc-profile-studio/kc-profile-studio-576.webp 576w",
+      "jpeg": "/images/optimized/kc-profile-studio/kc-profile-studio-320.jpg 320w, /images/optimized/kc-profile-studio/kc-profile-studio-480.jpg 480w, /images/optimized/kc-profile-studio/kc-profile-studio-576.jpg 576w"
+    },
+    "fallbackSrc": "/images/optimized/kc-profile-studio/kc-profile-studio-576.jpg",
+    "thumbnailSrc": "/images/optimized/kc-profile-studio/kc-profile-studio-320.jpg",
+    "lightbox": {
+      "avif": {
+        "src": "/images/optimized/kc-profile-studio/kc-profile-studio-576.avif",
+        "width": 576,
+        "height": 1024,
+        "bytes": 17938
+      },
+      "webp": {
+        "src": "/images/optimized/kc-profile-studio/kc-profile-studio-576.webp",
+        "width": 576,
+        "height": 1024,
+        "bytes": 19916
+      },
+      "jpeg": {
+        "src": "/images/optimized/kc-profile-studio/kc-profile-studio-576.jpg",
+        "width": 576,
+        "height": 1024,
+        "bytes": 45352
+      }
+    },
+    "bytes": {
+      "original": 68075,
+      "optimizedTotal": 188088,
+      "largestAvif": 17938
+    }
+  },
+  {
     "id": "main-landing-image",
     "originalFile": "Main landing image.jpg",
     "width": 5464,

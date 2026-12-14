@@ -27,7 +27,9 @@
         --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
       }
 
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
 
       body {
         margin: 0;
@@ -39,66 +41,261 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2.5rem) 5rem; }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2.5rem) 5rem;
+      }
 
-      header.masthead { border-bottom: 1px solid var(--warm-grey); padding-bottom: 2rem; margin-bottom: 2.5rem; }
-      .eyebrow { display: flex; align-items: center; gap: 0.9rem; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); }
-      .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
-      h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 5vw, 3.25rem); margin: 0.75rem 0 0.35rem; letter-spacing: 0.01em; }
-      .sub { color: var(--grey); font-size: 0.95rem; }
-      .updated { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); }
+      header.masthead {
+        border-bottom: 1px solid var(--warm-grey);
+        padding-bottom: 2rem;
+        margin-bottom: 2.5rem;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--grey);
+      }
+      .eyebrow::before {
+        content: '';
+        width: 34px;
+        height: 1px;
+        background: var(--gold);
+      }
+      h1 {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        margin: 0.75rem 0 0.35rem;
+        letter-spacing: 0.01em;
+      }
+      .sub {
+        color: var(--grey);
+        font-size: 0.95rem;
+      }
+      .updated {
+        margin-top: 0.6rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grey);
+      }
 
-      h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(1.4rem, 3vw, 2rem); margin: 3rem 0 1.25rem; }
-      h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; margin: 0 0 0.75rem; }
+      h2 {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        margin: 3rem 0 1.25rem;
+      }
+      h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 1.1rem;
+        margin: 0 0 0.75rem;
+      }
 
-      .bar-wrap { margin: 2rem 0 2.5rem; }
-      .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
-      .bar-head .label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); }
-      .bar-head .pct { font-family: var(--serif); font-size: 2rem; }
-      .bar { height: 3px; background: var(--warm-grey); overflow: hidden; }
-      .bar > span { display: block; height: 100%; background: var(--black); }
+      .bar-wrap {
+        margin: 2rem 0 2.5rem;
+      }
+      .bar-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.6rem;
+      }
+      .bar-head .label {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--grey);
+      }
+      .bar-head .pct {
+        font-family: var(--serif);
+        font-size: 2rem;
+      }
+      .bar {
+        height: 3px;
+        background: var(--warm-grey);
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        background: var(--black);
+      }
 
-      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 1px; background: var(--warm-grey); border: 1px solid var(--warm-grey); }
-      .stat { background: var(--ivory); padding: 1.1rem 1.25rem; }
-      .stat .k { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); }
-      .stat .v { font-family: var(--serif); font-size: 1.9rem; line-height: 1.2; margin-top: 0.2rem; }
-      .stat .v small { font-size: 0.95rem; color: var(--grey); }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 1px;
+        background: var(--warm-grey);
+        border: 1px solid var(--warm-grey);
+      }
+      .stat {
+        background: var(--ivory);
+        padding: 1.1rem 1.25rem;
+      }
+      .stat .k {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--grey);
+      }
+      .stat .v {
+        font-family: var(--serif);
+        font-size: 1.9rem;
+        line-height: 1.2;
+        margin-top: 0.2rem;
+      }
+      .stat .v small {
+        font-size: 0.95rem;
+        color: var(--grey);
+      }
 
-      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.25rem; }
-      .card { border: 1px solid var(--warm-grey); padding: 1.35rem 1.5rem; background: var(--white); }
-      .card ul { margin: 0; padding-left: 1.1rem; }
-      .card li { margin-bottom: 0.35rem; }
-      .card.dark { background: var(--deep-black); color: var(--ivory); border-color: rgba(248, 246, 241, 0.14); }
-      .card.dark h3 { color: var(--ivory); }
-      .card.dark .muted { color: rgba(248, 246, 241, 0.62); }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+        gap: 1.25rem;
+      }
+      .card {
+        border: 1px solid var(--warm-grey);
+        padding: 1.35rem 1.5rem;
+        background: var(--white);
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+      .card li {
+        margin-bottom: 0.35rem;
+      }
+      .card.dark {
+        background: var(--deep-black);
+        color: var(--ivory);
+        border-color: rgba(248, 246, 241, 0.14);
+      }
+      .card.dark h3 {
+        color: var(--ivory);
+      }
+      .card.dark .muted {
+        color: rgba(248, 246, 241, 0.62);
+      }
 
-      table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-      th, td { text-align: left; padding: 0.85rem 0.6rem; border-bottom: 1px solid var(--warm-grey); vertical-align: top; }
-      th { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); font-weight: 500; }
-      td.num { font-family: var(--serif); font-size: 1.05rem; color: var(--grey); width: 3rem; }
-      td.phase { font-family: var(--serif); font-size: 1.1rem; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.5rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.85rem 0.6rem;
+        border-bottom: 1px solid var(--warm-grey);
+        vertical-align: top;
+      }
+      th {
+        font-size: 0.66rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--grey);
+        font-weight: 500;
+      }
+      td.num {
+        font-family: var(--serif);
+        font-size: 1.05rem;
+        color: var(--grey);
+        width: 3rem;
+      }
+      td.phase {
+        font-family: var(--serif);
+        font-size: 1.1rem;
+      }
 
-      .status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
-      .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none; }
-      .status.done::before { background: var(--done); }
-      .status.progress::before { background: var(--progress); }
-      .status.pending::before { background: var(--pending); }
-      .status.blocked::before { background: var(--blocked); }
-      .status.done { color: var(--done); }
-      .status.progress { color: #8a7355; }
-      .status.pending { color: var(--pending); }
-      .status.blocked { color: var(--blocked); }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .status::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .status.done::before {
+        background: var(--done);
+      }
+      .status.progress::before {
+        background: var(--progress);
+      }
+      .status.pending::before {
+        background: var(--pending);
+      }
+      .status.blocked::before {
+        background: var(--blocked);
+      }
+      .status.done {
+        color: var(--done);
+      }
+      .status.progress {
+        color: #8a7355;
+      }
+      .status.pending {
+        color: var(--pending);
+      }
+      .status.blocked {
+        color: var(--blocked);
+      }
 
-      .note { color: var(--grey); font-size: 0.88rem; }
-      .muted { color: var(--grey); }
-      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: rgba(17, 17, 17, 0.05); padding: 0.1em 0.35em; }
-      .card.dark code { background: rgba(248, 246, 241, 0.1); }
+      .note {
+        color: var(--grey);
+        font-size: 0.88rem;
+      }
+      .muted {
+        color: var(--grey);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.85em;
+        background: rgba(17, 17, 17, 0.05);
+        padding: 0.1em 0.35em;
+      }
+      .card.dark code {
+        background: rgba(248, 246, 241, 0.1);
+      }
 
-      footer.foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--warm-grey); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+      footer.foot {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--warm-grey);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grey);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+      }
 
       @media (max-width: 640px) {
-        th.hide-sm, td.hide-sm { display: none; }
-        .wrap { padding-bottom: 3rem; }
+        th.hide-sm,
+        td.hide-sm {
+          display: none;
+        }
+        .wrap {
+          padding-bottom: 3rem;
+        }
       }
     </style>
   </head>
@@ -108,10 +305,10 @@
         <p class="eyebrow">Project status</p>
         <h1>Kalyan Chakaravarthi — Photography Portfolio</h1>
         <p class="sub">
-          Luxury fashion photography portfolio. React + Vite + TypeScript + MUI,
-          frontend only, static deployment.
+          Luxury fashion photography portfolio. React + Vite + TypeScript + MUI, frontend only,
+          static deployment.
         </p>
-        <p class="updated" id="updated">Last updated 9 December 2026</p>
+        <p class="updated" id="updated">Last updated 14 December 2026</p>
       </header>
 
       <section class="bar-wrap">
@@ -123,11 +320,26 @@
       </section>
 
       <section class="stats" aria-label="Task counts">
-        <div class="stat"><div class="k">Total phases</div><div class="v" id="sTotal">23</div></div>
-        <div class="stat"><div class="k">Completed</div><div class="v" id="sDone">23</div></div>
-        <div class="stat"><div class="k">In progress</div><div class="v" id="sProg">0</div></div>
-        <div class="stat"><div class="k">Pending</div><div class="v" id="sPend">0</div></div>
-        <div class="stat"><div class="k">Blocked</div><div class="v" id="sBlock">0</div></div>
+        <div class="stat">
+          <div class="k">Total phases</div>
+          <div class="v" id="sTotal">23</div>
+        </div>
+        <div class="stat">
+          <div class="k">Completed</div>
+          <div class="v" id="sDone">23</div>
+        </div>
+        <div class="stat">
+          <div class="k">In progress</div>
+          <div class="v" id="sProg">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Pending</div>
+          <div class="v" id="sPend">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Blocked</div>
+          <div class="v" id="sBlock">0</div>
+        </div>
       </section>
 
       <h2>Where things stand</h2>
@@ -135,28 +347,39 @@
         <div class="card dark">
           <h3>Current phase</h3>
           <p class="muted" style="margin: 0">
-            All 23 phases complete, plus a landing-page redesign: the hero is
-            now a single continuous studio plate rather than a photograph on a
-            background.
+            All 23 phases complete, plus a landing-page redesign: the hero is now a single
+            continuous studio plate rather than a photograph on a background.
           </p>
           <p class="muted" style="margin: 0.75rem 0 0">
-            <strong>Latest change:</strong> the library was rebuilt and three
-            reported issues fixed. The red-corset portrait was removed
-            everywhere; eleven new photographs were imported, taking the
-            portfolio to <strong>26</strong> in one hand-ordered sequence with
-            no section names. A gold focus ring that appeared around any
-            photograph the moment it was clicked &mdash; and again when the
-            viewer closed &mdash; no longer shows for pointer input, while
-            keyboard focus rings are untouched. Loading states across the whole
-            site now use one <code>GlassSkeleton</code> in the navigation
-            capsule's material. The homepage portrait section was rebuilt as a
-            triptych standing on a shared ground line, with the overlap
-            removed and the frames enlarged. Smooth scrolling was retuned
-            twice: Lenis moved from a duration curve that restarted on every
-            wheel tick to lerp mode, first at <code>0.08</code>, which felt
-            stuck, and then to <code>0.2</code> &mdash; 96% of a 600px flick
-            covered in 400ms instead of 75%, and at rest in 737ms instead of
-            1200ms, with no frame over 20ms.
+            <strong>Latest change:</strong> seven requested edits. The About portrait was replaced
+            with a new studio frame of the photographer at work. The hero slogan
+            <em>Beyond the Frame.</em> was removed and
+            <strong>Fashion &middot; Editorial &middot; Portrait</strong> made the headline at
+            display size, two-tone with <em>Editorial</em> in gold between two ivory words.
+            <strong>KALYAN CHAKARAVARTHI</strong> signs the foot of the plate as a wide-tracked
+            Manrope lockup, 20px at 1920 &mdash; display size was tried first and competed with the
+            headline. Both lines hold one line at all sixteen tested widths and at 200% zoom. The
+            homepage portrait triptych and the <em>Selected Fashion &amp; Portrait</em> carousel
+            were both removed, leaving the landing page as the hero and the sliding strip. The
+            contact page lost its enquiry form, and <code>src/features/contact/</code> with it.
+            Three photographs were withdrawn from the portfolio &mdash; it now shows
+            <strong>23</strong> &mdash; by <code>excludeFromGallery</code>, their masters untouched.
+            The Instagram handle is now <code>@k_c.photography._</code>.
+          </p>
+          <p class="muted" style="margin: 0.75rem 0 0">
+            <strong>Before that:</strong> the library was rebuilt and three reported issues fixed.
+            The red-corset portrait was removed everywhere; eleven new photographs were imported,
+            taking the portfolio to <strong>26</strong> at the time, in one hand-ordered sequence
+            with no section names. A gold focus ring that appeared around any photograph the moment
+            it was clicked &mdash; and again when the viewer closed &mdash; no longer shows for
+            pointer input, while keyboard focus rings are untouched. Loading states across the whole
+            site now use one <code>GlassSkeleton</code> in the navigation capsule's material. The
+            homepage portrait section was rebuilt as a triptych standing on a shared ground line,
+            with the overlap removed and the frames enlarged. Smooth scrolling was retuned twice:
+            Lenis moved from a duration curve that restarted on every wheel tick to lerp mode, first
+            at <code>0.08</code>, which felt stuck, and then to <code>0.2</code> &mdash; 96% of a
+            600px flick covered in 400ms instead of 75%, and at rest in 737ms instead of 1200ms,
+            with no frame over 20ms.
           </p>
           <p class="muted" style="margin: 0.75rem 0 0">
             <strong>Current task:</strong> none outstanding.
@@ -209,121 +432,120 @@
         <div class="card dark">
           <h3>Hero background — root cause and fix</h3>
           <p class="muted" style="margin: 0 0 0.6rem">
-            Reported twice as visible patchwork, banding and a rectangle behind
-            the figure. Investigated against the master, the generated plate and
-            the CSS; all three generations of the generator are recorded.
+            Reported twice as visible patchwork, banding and a rectangle behind the figure.
+            Investigated against the master, the generated plate and the CSS; all three generations
+            of the generator are recorded.
           </p>
           <ul>
             <li>
-              <strong>Cause 1 — banding.</strong> The backdrop was synthesised
-              from a 2&nbsp;&times;&nbsp;20 pixel sample scaled to the full
-              canvas: a 54px step per sample, interpolated into wide ramps
-              across a dark near-flat field.
+              <strong>Cause 1 — banding.</strong> The backdrop was synthesised from a
+              2&nbsp;&times;&nbsp;20 pixel sample scaled to the full canvas: a 54px step per sample,
+              interpolated into wide ramps across a dark near-flat field.
             </li>
             <li>
-              <strong>Cause 2 — the rectangle.</strong> Two sample columns can
-              only make a left-to-right ramp, so the field had no vignette while
-              the photograph on it did.
+              <strong>Cause 2 — the rectangle.</strong> Two sample columns can only make a
+              left-to-right ramp, so the field had no vignette while the photograph on it did.
             </li>
             <li>
-              <strong>Cause 3 — texture.</strong> The surround had no grain and
-              the photograph has some. A later attempt added grain by
-              mirror-tiling a real strip of backdrop, which replaced the missing
-              texture with a second, differing one.
+              <strong>Cause 3 — texture.</strong> The surround had no grain and the photograph has
+              some. A later attempt added grain by mirror-tiling a real strip of backdrop, which
+              replaced the missing texture with a second, differing one.
             </li>
             <li>
-              <strong>Cause 4 — compression.</strong> The hero was encoded at
-              the gallery's AVIF q58: 20&nbsp;KB for 1920&nbsp;&times;&nbsp;1080,
-              with blocking in the shadows.
+              <strong>Cause 4 — compression.</strong> The hero was encoded at the gallery's AVIF
+              q58: 20&nbsp;KB for 1920&nbsp;&times;&nbsp;1080, with blocking in the shadows.
             </li>
             <li>
-              <strong>Fix.</strong> Light is measured from the master's own
-              margins at 512 rows (left and right kept separate), extended with
-              a raised cosine, and crossfaded towards a flatter profile further
-              out so the wall-to-floor curve does not become a straight horizon.
-              Texture is neutral seeded grain at an amplitude measured from the
-              photograph's own backdrop — no tiling, no mirroring, no lifted
-              strips. Encoded at AVIF q72 / WebP q92 / JPEG q92.
+              <strong>Fix.</strong> Light is measured from the master's own margins at 512 rows
+              (left and right kept separate), extended with a raised cosine, and crossfaded towards
+              a flatter profile further out so the wall-to-floor curve does not become a straight
+              horizon. Texture is neutral seeded grain at an amplitude measured from the
+              photograph's own backdrop — no tiling, no mirroring, no lifted strips. Encoded at AVIF
+              q72 / WebP q92 / JPEG q92.
             </li>
             <li>
-              <strong>Mobile.</strong> The tall plate is now the whole master at
-              the plate's full width: nothing cropped, nothing invented at the
-              sides. Ladder extended to 1440w (was 960w, which the browser was
-              upscaling on DPR-3 phones).
+              <strong>Mobile.</strong> The tall plate is now the whole master at the plate's full
+              width: nothing cropped, nothing invented at the sides. Ladder extended to 1440w (was
+              960w, which the browser was upscaling on DPR-3 phones).
             </li>
           </ul>
           <p class="muted" style="margin: 0.75rem 0 0">
-            Source 5464&nbsp;&times;&nbsp;8192 master, never a previous plate.
-            Delivered AVIF 19.3&ndash;94.2&nbsp;KB (wide, 1280&ndash;3200w) and
-            17.4&ndash;119.7&nbsp;KB (tall, 480&ndash;1440w). Verified in the
-            browser at 375, 390, 744, 768, 1024, 1280, 1440, 1920 and 2560px,
-            and at 100% magnification on the centre-left and bottom-left areas
-            that were marked. Matched against the supplied hero reference at
-            its own 1736&nbsp;&times;&nbsp;904 viewport.
+            Source 5464&nbsp;&times;&nbsp;8192 master, never a previous plate. Delivered AVIF
+            19.3&ndash;94.2&nbsp;KB (wide, 1280&ndash;3200w) and 17.4&ndash;119.7&nbsp;KB (tall,
+            480&ndash;1440w). Verified in the browser at 375, 390, 744, 768, 1024, 1280, 1440, 1920
+            and 2560px, and at 100% magnification on the centre-left and bottom-left areas that were
+            marked. Matched against the supplied hero reference at its own
+            1736&nbsp;&times;&nbsp;904 viewport.
           </p>
         </div>
 
         <div class="card">
           <h3>Rolled back: CSS studio hero</h3>
           <p class="muted" style="margin: 0 0 0.6rem">
-            A fourth hero approach &mdash; cutting the figure out and drawing the
-            studio as CSS gradients &mdash; was built, reviewed and
-            <strong>reverted at the client&rsquo;s request</strong>. The hero is
-            back on the generated studio plates, byte-for-byte.
+            A fourth hero approach &mdash; cutting the figure out and drawing the studio as CSS
+            gradients &mdash; was built, reviewed and
+            <strong>reverted at the client&rsquo;s request</strong>. The hero is back on the
+            generated studio plates, byte-for-byte.
           </p>
           <ul>
             <li>
-              Restored: <code>generate-hero-plate.mjs</code>,
-              <code>hero-plate.ts</code>, the 33 <code>landing-*</code> assets,
-              <code>CinematicHero</code>, the <code>HeroPlate</code> type, the
-              two media-split preloads and the <code>hero</code> npm script.
+              Restored: <code>generate-hero-plate.mjs</code>, <code>hero-plate.ts</code>, the 33
+              <code>landing-*</code> assets, <code>CinematicHero</code>, the
+              <code>HeroPlate</code> type, the two media-split preloads and the
+              <code>hero</code> npm script.
             </li>
             <li>
-              Removed: <code>generate-hero-figure.mjs</code>,
-              <code>hero-figure.ts</code>, the <code>figure-*</code> assets and
-              the CSS gradient field. No dependency was ever added, and no
-              transparent or matte asset ever entered the repository.
+              Removed: <code>generate-hero-figure.mjs</code>, <code>hero-figure.ts</code>, the
+              <code>figure-*</code> assets and the CSS gradient field. No dependency was ever added,
+              and no transparent or matte asset ever entered the repository.
             </li>
             <li>
-              Not a <code>git reset</code>: the tree is untracked apart from the
-              initial commit, so there was nothing to reset to. Reconstructed
-              file by file and verified against the previous build &mdash; the
-              regenerated plates match the earlier byte sizes exactly.
+              Not a <code>git reset</code>: the tree is untracked apart from the initial commit, so
+              there was nothing to reset to. Reconstructed file by file and verified against the
+              previous build &mdash; the regenerated plates match the earlier byte sizes exactly.
             </li>
             <li>
-              Preserved: interlocking KC logo, liquid-glass navigation, mobile
-              category scrolling, animations and responsive behaviour.
+              Preserved: interlocking KC logo, liquid-glass navigation, mobile category scrolling,
+              animations and responsive behaviour.
             </li>
           </ul>
           <p class="muted" style="margin: 0.75rem 0 0">
-            Worth keeping from the attempt: the backdrop is a two-dimensional
-            pool of light (#38353b brightest, #0f0f12 on the right), which is
-            why models assuming tone varies with height alone left artefacts;
-            and a cutout is not achievable here, because black hair, leather and
-            a black stool sit at the same luminance as the backdrop.
+            Worth keeping from the attempt: the backdrop is a two-dimensional pool of light (#38353b
+            brightest, #0f0f12 on the right), which is why models assuming tone varies with height
+            alone left artefacts; and a cutout is not achievable here, because black hair, leather
+            and a black stool sit at the same luminance as the backdrop.
           </p>
         </div>
 
         <div class="card dark">
           <h3>Live</h3>
           <p class="muted" style="margin: 0 0 0.6rem">
-            <a href="https://kalyanchakaravarthi.vercel.app" style="color: #b69b78">https://kalyanchakaravarthi.vercel.app</a>
+            <a href="https://kalyanchakaravarthi.vercel.app" style="color: #b69b78"
+              >https://kalyanchakaravarthi.vercel.app</a
+            >
           </p>
           <ul>
             <li><strong>Host:</strong> Vercel, scope <code>vishnus-projects-6ab371dc</code></li>
             <li><strong>Project:</strong> <code>kalyanchakaravarthi</code></li>
             <li><strong>Repository:</strong> <code>vishnu7191/photography-portfolio</code></li>
-            <li><strong>Production branch:</strong> <code>main</code> &mdash; a push is the deploy</li>
-            <li><strong>Build:</strong> Vite preset, <code>npm run build</code>, output <code>dist</code>, repo root</li>
+            <li>
+              <strong>Production branch:</strong> <code>main</code> &mdash; a push is the deploy
+            </li>
+            <li>
+              <strong>Build:</strong> Vite preset, <code>npm run build</code>, output
+              <code>dist</code>, repo root
+            </li>
             <li><strong>Backend:</strong> none. No env vars, no secrets.</li>
-            <li>Routing, SPA rewrite and cache headers come from <code>vercel.json</code>, not the dashboard</li>
+            <li>
+              Routing, SPA rewrite and cache headers come from <code>vercel.json</code>, not the
+              dashboard
+            </li>
             <li>HTTPS provisioned and renewed by Vercel</li>
           </ul>
           <p class="muted" style="margin: 0.75rem 0 0">
-            <code>siteUrl</code> in <code>src/config/site.ts</code> is set to the
-            production origin, which feeds the canonical tags, absolute OG URLs
-            and <code>sitemap.xml</code> (10 URLs). Change the domain and that
-            one value plus <code>npm run seo</code> is the whole update.
+            <code>siteUrl</code> in <code>src/config/site.ts</code> is set to the production origin,
+            which feeds the canonical tags, absolute OG URLs and <code>sitemap.xml</code> (10 URLs).
+            Change the domain and that one value plus <code>npm run seo</code> is the whole update.
           </p>
         </div>
 
@@ -354,17 +576,14 @@
           <h3>Open</h3>
           <ul>
             <li>
-              <strong>Mobile LCP 2.7s vs 2.5s target.</strong> Gated by JavaScript
-              execution under Lighthouse's 4× CPU slowdown, not image delivery.
-              Unthrottled LCP is 244ms.
+              <strong>Mobile LCP 2.7s vs 2.5s target.</strong> Gated by JavaScript execution under
+              Lighthouse's 4× CPU slowdown, not image delivery. Unthrottled LCP is 244ms.
             </li>
+            <li><strong>No sitemap.</strong> Needs an absolute production domain.</li>
             <li>
-              <strong>No sitemap.</strong> Needs an absolute production domain.
-            </li>
-            <li>
-              <strong>Two low-resolution masters.</strong> <code>crop-4</code>
-              (540×756) and <code>crop-1</code> (1186×1660) are slightly soft on
-              high-density displays. Needs better source files, not a code change.
+              <strong>Two low-resolution masters.</strong> <code>crop-4</code> (540×756) and
+              <code>crop-1</code> (1186×1660) are slightly soft on high-density displays. Needs
+              better source files, not a code change.
             </li>
           </ul>
         </div>
@@ -372,17 +591,14 @@
           <h3>Accepted</h3>
           <ul>
             <li>
-              <code>KC_profile</code> has a grey border baked into the master; it
-              is shown uncropped so the border reads as a mount.
+              <code>KC_profile</code> has a grey border baked into the master; it is shown uncropped
+              so the border reads as a mount.
             </li>
             <li>
-              Motion ships ~35 KB gzipped unused. <code>LazyMotion</code> would
-              recover most of it but risks a feature silently not loading;
-              performance targets are already met.
+              Motion ships ~35 KB gzipped unused. <code>LazyMotion</code> would recover most of it
+              but risks a feature silently not loading; performance targets are already met.
             </li>
-            <li>
-              No real-device testing — mobile coverage is Playwright emulation.
-            </li>
+            <li>No real-device testing — mobile coverage is Playwright emulation.</li>
           </ul>
         </div>
       </div>
@@ -401,22 +617,62 @@
       */
       const PHASES = [
         ['Repository analysis', 'done', '17 masters found, probed and catalogued'],
-        ['Asset extraction and organization', 'done', 'Moved to assets-source/originals, never deployed'],
-        ['Image optimization', 'done', '393 variants + 2 studio plates rebuilt at AVIF q72 from the 5464x8192 master'],
+        [
+          'Asset extraction and organization',
+          'done',
+          'Moved to assets-source/originals, never deployed',
+        ],
+        [
+          'Image optimization',
+          'done',
+          '393 variants + 2 studio plates rebuilt at AVIF q72 from the 5464x8192 master',
+        ],
         ['Design system', 'done', 'tokens.ts + theme.ts + global.css, DESIGN_SYSTEM.md'],
-        ['Logo and branding', 'done', 'Interlocking KCLogo (ivory/black K + gold C); KCMonogram kept for favicon'],
+        [
+          'Logo and branding',
+          'done',
+          'Interlocking KCLogo (ivory/black K + gold C); KCMonogram kept for favicon',
+        ],
         ['Application architecture', 'done', 'Vite 8 + React 19 + TS 6, ARCHITECTURE.md'],
-        ['Navigation and layout', 'done', 'Transparent at top, liquid-glass capsule on scroll; focus-trapped mobile menu'],
-        ['Homepage', 'done', 'Studio-plate hero, marquee, portrait triptych on a shared ground line, carousel'],
-        ['Portfolio gallery', 'done', 'Fashion &amp; Portrait: justified layout, all 26 photographs in one sequence, no filters'],
-        ['Loading states', 'done', 'One glass skeleton for route chunks and decoding photographs; reduced-motion safe'],
+        [
+          'Navigation and layout',
+          'done',
+          'Transparent at top, liquid-glass capsule on scroll; focus-trapped mobile menu',
+        ],
+        [
+          'Homepage',
+          'done',
+          'Studio-plate hero, marquee, portrait triptych on a shared ground line, carousel',
+        ],
+        [
+          'Portfolio gallery',
+          'done',
+          'Fashion &amp; Portrait: justified layout, all 23 photographs in one sequence, no filters',
+        ],
+        [
+          'Loading states',
+          'done',
+          'One glass skeleton for route chunks and decoding photographs; reduced-motion safe',
+        ],
         ['Full-screen viewer', 'done', 'PhotoSwipe, keyboard, swipe, zoom, focus return'],
         ['About page', 'done', 'Minimal, portrait sized to the content'],
-        ['Contact and Instagram', 'done', 'mailto / tel / Instagram, copy-email, frontend-only enquiry form'],
+        [
+          'Contact and Instagram',
+          'done',
+          'mailto / tel / Instagram, copy-email, frontend-only enquiry form',
+        ],
         ['Animations and interactions', 'done', 'Centralised variants, ANIMATION_GUIDELINES.md'],
         ['Responsive optimization', 'done', '16 widths, 0px overflow everywhere'],
-        ['Accessibility', 'done', 'Lighthouse 100; focus ring is keyboard-only, contrast and reduced motion verified'],
-        ['Smooth scrolling', 'done', 'Lenis lerp 0.2 site-wide; 1:1 distance, native on touch, off under reduced motion'],
+        [
+          'Accessibility',
+          'done',
+          'Lighthouse 100; focus ring is keyboard-only, contrast and reduced motion verified',
+        ],
+        [
+          'Smooth scrolling',
+          'done',
+          'Lenis lerp 0.2 site-wide; 1:1 distance, native on touch, off under reduced motion',
+        ],
         ['SEO', 'done', 'Lighthouse 100; per-route metadata, JSON-LD, robots.txt'],
         ['Performance optimization', 'done', 'Desktop 100, mobile 96, CLS 0'],
         ['Functional testing', 'done', '313 Playwright tests passing across 5 projects'],
@@ -427,7 +683,12 @@
         ['Production deployment', 'done', 'Live on Vercel from main; auto-deploys on push'],
       ];
 
-      const LABEL = { done: 'Completed', progress: 'In Progress', pending: 'Pending', blocked: 'Blocked' };
+      const LABEL = {
+        done: 'Completed',
+        progress: 'In Progress',
+        pending: 'Pending',
+        blocked: 'Blocked',
+      };
 
       const tbody = document.getElementById('phases');
       const counts = { done: 0, progress: 0, pending: 0, blocked: 0 };

@@ -27,8 +27,8 @@ export const site = {
   },
   social: {
     instagram: {
-      handle: '@vemulakalyanchakravarthi',
-      url: 'https://www.instagram.com/vemulakalyanchakravarthi/',
+      handle: '@k_c.photography._',
+      url: 'https://www.instagram.com/k_c.photography._/',
     },
   },
   seo: {

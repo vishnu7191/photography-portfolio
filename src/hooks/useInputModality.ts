@@ -61,7 +61,7 @@ export function useInputModality(): void {
     const onPointerDown = () => set('pointer');
     const onKeyDown = (event: KeyboardEvent) => {
       // A modifier on its own (Alt-Tab away and back, for instance) is not
-      // navigation, and neither is typing into the enquiry form.
+      // navigation.
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (NAVIGATION_KEYS.has(event.key)) set('keyboard');
     };

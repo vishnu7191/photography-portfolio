@@ -28,8 +28,8 @@ const SECTIONS: readonly Section[] = [
   {
     heading: 'Information collected',
     body: [
-      'No personal information is collected, stored or processed by this website. There are no newsletter sign-ups, comment fields or logins.',
-      'The enquiry form on the contact page has no backend behind it. What you type stays in your browser: submitting it opens your own mail application with the message ready to send, so the message travels from your mail provider to the photographer and never passes through this website. Nothing is stored, logged or transmitted from the page.',
+      'No personal information is collected, stored or processed by this website. There are no forms, newsletter sign-ups, comment fields or logins.',
+      'The contact page carries no form. It lists an email address, a telephone number and an Instagram profile, and each one opens your own mail, telephone or browser application. Nothing you do on that page is stored, logged or transmitted by this website.',
       'A small amount of technical information — such as your IP address, browser type and the pages you request — is handled by the static hosting provider that serves these files, as it is for any website. That information is used only to deliver the site and to keep it secure, and it is governed by the hosting provider’s own policy.',
     ],
   },

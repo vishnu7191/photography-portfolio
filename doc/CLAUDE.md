@@ -17,15 +17,15 @@ The photographs are the site. Everything else is in service of them.
 
 ## 2. Brand
 
-| Field              | Value                                                                            |
-| ------------------ | -------------------------------------------------------------------------------- |
-| Website brand name | KALYAN CHAKARAVARTHI                                                             |
-| Photographer       | Kalyan Chakaravarthi                                                             |
-| Professional title | Fashion, Editorial & Portrait Photographer                                       |
-| Monogram           | KC                                                                               |
-| Email              | vemulakalyanchakaravarthi@gmail.com                                              |
-| Phone              | +44 7721554623                                                                   |
-| Instagram          | [@vemulakalyanchakravarthi](https://www.instagram.com/vemulakalyanchakravarthi/) |
+| Field              | Value                                                              |
+| ------------------ | ------------------------------------------------------------------ |
+| Website brand name | KALYAN CHAKARAVARTHI                                               |
+| Photographer       | Kalyan Chakaravarthi                                               |
+| Professional title | Fashion, Editorial & Portrait Photographer                         |
+| Monogram           | KC                                                                 |
+| Email              | vemulakalyanchakaravarthi@gmail.com                                |
+| Phone              | +44 7721554623                                                     |
+| Instagram          | [@k_c.photography._](https://www.instagram.com/k_c.photography._/) |
 
 **All of this lives in `src/config/site.ts` and nowhere else.** Never hard-code
 a contact detail, a handle or the brand name in a component. Import it.
@@ -323,7 +323,9 @@ easings come from `tokens.ts`.
 - Scroll-linked movement is small, opposing and desktop-only
 - The auto-sliding strip pauses on hover and on focus, and does not run at all
   under reduced motion
-- The carousel stops autoplaying permanently at the first interaction
+- `PeekCarousel` stops autoplaying permanently at the first interaction. It is
+  no longer mounted anywhere — the homepage section that used it was removed —
+  but the component is kept intact
 - **No animation may delay the first photograph from becoming visible**
 
 ---
@@ -424,9 +426,9 @@ Two layers, deliberately separated:
 2. `src/data/photographs.ts` — **human-owned.** Alt text, category,
    featured flag, order, caption, presentation.
 
-`src/data/gallery.ts` merges them and derives the ordered library, the featured
-set and the homepage composition. A photograph with no curated entry still
-appears, using safe fallbacks, so dropping in a file never breaks the site.
+`src/data/gallery.ts` merges them and derives the ordered library and the
+featured set. A photograph with no curated entry still appears, using safe
+fallbacks, so dropping in a file never breaks the site.
 
 **To add photographs:** drop masters into `assets-source/originals/`, run
 `npm run images:optimize`, then add entries to `photographs.ts`. No gallery
@@ -440,14 +442,23 @@ number on an entry is how the sequence is edited — rhythm between portrait and
 full-length, and between pale and dark backdrops, is set there and nowhere
 else.
 
-Three ids are named explicitly rather than derived, because each drives a
+Two ids are named explicitly rather than derived, because each drives a
 layout that only works with the right photograph in it:
 
 | Export                   | Drives                                    |
 | ------------------------ | ----------------------------------------- |
 | `heroPhotographId`       | the landing plate — see `npm run hero`    |
-| `compositionIds`         | the homepage triptych, in placement order |
 | `photographerPortraitId` | the About portrait (`excludeFromGallery`) |
+
+There was a third, `compositionIds`, naming the three photographs in the
+homepage triptych. That section was removed on request and the export went
+with it.
+
+**Withdrawing a photograph is `excludeFromGallery: true`, not a deleted
+master.** A master left in `assets-source/originals/` with no entry in
+`photographs.ts` falls back into the public sequence rather than disappearing
+from it, so an entry carrying the exclusion is what actually takes a
+photograph off the site — and it puts it back in one line.
 
 ---
 

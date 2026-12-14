@@ -68,7 +68,7 @@ src/
   components/
     animations/variants.ts      every Motion variant
     common/                     PhotoImage, SectionLabel, PageTransition, …
-    gallery/                    layout engine, grid, hero, marquee, carousel
+    gallery/                    layout engine, grid, hero, marquee, carousel*
     layout/                     RootLayout, Header, Footer
     navigation/                 NavLink, MobileMenu
   config/site.ts                single source of brand truth
@@ -88,6 +88,12 @@ src/
   utils/                        small shared helpers
 tests/e2e/                      the Playwright suite
 ```
+
+\* `PeekCarousel` is no longer mounted. The homepage's "Selected work" section
+was removed on request and took its only consumer with it; the component is
+kept intact rather than deleted. `src/features/contact/` is gone for the same
+reason — the contact page's enquiry form was removed, and nothing else used
+it.
 
 ---
 
@@ -191,10 +197,10 @@ The split matters: regenerating technical metadata can never clobber curated
 alt text, and editing curated metadata can never desynchronise dimensions from
 the files on disk.
 
-`gallery.ts` derives everything else — the ordered library, the featured set
-and the three-photograph homepage composition. A photograph with no curated
-entry still appears with safe fallbacks, so dropping in a file cannot break
-the site.
+`gallery.ts` derives everything else — the ordered library and the featured
+set. A photograph with no curated entry still appears with safe fallbacks, so
+dropping in a file cannot break the site; the corollary is that taking one off
+the site means `excludeFromGallery: true`, not a deleted master.
 
 Category is still carried on every photograph, for the structured data, but
 nothing on the site reads it: the portfolio is one sequence under a single

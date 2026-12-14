@@ -291,13 +291,19 @@ above it.
 
 The page alternates deliberately:
 
-| Section           | Surface                                      |
-| ----------------- | -------------------------------------------- |
-| Hero              | The studio plate — one continuous photograph |
-| Sliding strip     | Deep black                                   |
-| Portrait triptych | Ivory                                        |
-| Selected work     | White                                        |
-| Footer            | Deep black                                   |
+| Section       | Surface                                      |
+| ------------- | -------------------------------------------- |
+| Hero          | The studio plate — one continuous photograph |
+| Sliding strip | Deep black                                   |
+| Footer        | Deep black                                   |
+
+The landing page is three surfaces now, and two of them are the same black.
+An ivory portrait triptych and a white "Selected work" carousel used to sit
+between the strip and the footer; both were removed on request. What is left
+is an invitation rather than a second gallery — one photograph at full height,
+a moving glimpse of the sequence, and the hero's own link into the portfolio.
+Anything that wants to show more work belongs on the portfolio page, where the
+whole library is laid out in order.
 
 ---
 
@@ -465,14 +471,52 @@ in the dark corners at the foot of the screen.
 - **Nothing is laid over the model.** The scrim is confined to the top and
   bottom bands, where the studio is already near-black, and is fully
   transparent across the middle two thirds.
+- **The type is the three disciplines and the name, and nothing else.** A
+  slogan — "Beyond the Frame." — led the hero until it was removed on
+  request. `Fashion · Editorial · Portrait` is the `h1` now, set at display
+  size in Cormorant, and `KALYAN CHAKARAVARTHI` signs the foot of the plate.
+  - The headline is **two-tone**: `Editorial` in gold between two ivory
+    words, separators stepped down to the secondary tone. One accent, in the
+    middle, so the lockup has a centre instead of reading as a flat list —
+    and so the gold stays punctuation rather than a colour scheme. The tones
+    live in the `HEADLINE` array in `CinematicHero.tsx`, one per discipline.
+    Gold on the plate measures 7.4:1, well clear of AA at any size.
+  - **The name is a lockup, not a second headline.** Manrope 500 at
+    `clamp(0.85rem, 0.72rem + 0.42vw, 1.25rem)` with `0.3em` tracking —
+    13.6px on a phone, 20px at 1920. Display size was tried first and was
+    too much: 46px of Cormorant competed with the headline above it for the
+    same eye, and two display lines on one photograph is one too many. The
+    body face is also the correct one by the type rules, since this is not a
+    heading, and it is simply clearer at 20px than a widely tracked serif.
+  - **Both lines hold one line at every width**, 320 to 2560 and at 200%
+    zoom. The headline measures about 11.3em, so
+    `clamp(1.5rem, 1.05rem + 2.1vw, 3.4rem)` keeps roughly 615px of type
+    against the ~700px of dark backdrop to the model's left on a 1920 screen,
+    and still fits the 288px a 320px phone has between its gutters.
+  - Each discipline holds its separator in a `nowrap` span with an ordinary
+    space between the groups. Without that space there is no break
+    opportunity at all, and the line runs straight under the hero's
+    `overflow: hidden` — which is exactly how it clipped on a phone the first
+    time it was built. With it, zoom and narrow screens wrap instead of
+    clipping, and a middot can never open a line.
+  - Neither is a heading beyond the `h1`. The disciplines are the page's one
+    `h1`; the name is a `div`, because the brand is already announced by the
+    header and the document title.
 - The photograph is sized by the plate, not by CSS, so the complete figure —
   head, outfit and shoes — is in frame at every width.
 - As the hero leaves, it drifts gently and dims; the studio recedes rather
   than scrolls.
 
-### The portrait triptych
+### The portrait triptych — removed
 
-Further down the page, three portraits stand side by side on one ground line,
+**This section is no longer on the site.** It was removed on request, along
+with the `compositionIds` export that fed it. The account below is kept
+because the reasoning cost something to arrive at, and because anything that
+arranges several photographs side by side on this site will meet the same
+problems. `CompositionFrame`, the component it used, went with the section;
+`cappedWidth()` in `layout.ts`, which did the sizing, is still the rule.
+
+Three portraits stood side by side on one ground line,
 the tallest in the middle, with a small opposing scroll-linked float.
 
 - Three auto-sized tracks, centred, so the group reads as one composition
@@ -496,8 +540,8 @@ The scroll float was reduced from 40px to 16px at the same time: a swing that
 large broke the ground line on every scroll, which is the one thing holding
 the group together.
 
-The three ids are chosen by hand in `compositionIds` and neither of the two
-things that make the arrangement work can be computed. The centre photograph
+The three ids were chosen by hand in `compositionIds` and neither of the two
+things that made the arrangement work can be computed. The centre photograph
 has to be full-length, because it is the tallest frame and anything tightly
 cropped looks enlarged rather than closer. And all three want the same quality
 of light, because they stand side by side against ivory, where a single

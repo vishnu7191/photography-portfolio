@@ -64,13 +64,24 @@ test.describe('routing and navigation', () => {
     }
   });
 
-  test('the homepage composition opens the viewer, not another page', async ({ page }) => {
+  test('a homepage photograph opens the viewer, not another page', async ({ page }) => {
     await page.goto('/');
     await settlePage(page);
 
-    const section = page.getByRole('region', { name: 'Portrait composition' });
+    // The sliding strip is the only set of photographs on the landing page.
+    // Its second run is aria-hidden, so the accessible-name query only ever
+    // matches the real one.
+    const section = page.getByRole('region', { name: 'A moving selection from the portfolio' });
+    await section.scrollIntoViewIfNeeded();
+
+    // The strip slides continuously, and Playwright will not click a target
+    // whose box is still moving. Hovering pauses it — which is exactly what a
+    // visitor's pointer does before they click — so hover the strip and let
+    // the animation come to rest before going for a photograph.
+    await section.hover();
+    await page.waitForTimeout(400);
+
     const frame = section.getByRole('button', { name: /^Open photograph/ }).first();
-    await frame.scrollIntoViewIfNeeded();
     await frame.click();
 
     await expect(page.getByRole('dialog')).toBeVisible();
@@ -134,10 +145,7 @@ test.describe('external links', () => {
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', /noopener/);
       await expect(link).toHaveAttribute('rel', /noreferrer/);
-      await expect(link).toHaveAttribute(
-        'href',
-        'https://www.instagram.com/vemulakalyanchakravarthi/',
-      );
+      await expect(link).toHaveAttribute('href', 'https://www.instagram.com/k_c.photography._/');
     }
   });
 

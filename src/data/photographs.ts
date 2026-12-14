@@ -94,6 +94,9 @@ export const photographMeta: readonly PhotographMeta[] = [
     alt: "Studio composition of a deep red patent shoulder bag resting on a model's embellished denim jeans against a lilac backdrop.",
     category: 'commercial',
     order: 9,
+    // Withdrawn from the public sequence. The master stays in
+    // assets-source/originals/, so putting it back is a one-line change.
+    excludeFromGallery: true,
   },
   {
     id: 'untitled-6',
@@ -189,8 +192,9 @@ export const photographMeta: readonly PhotographMeta[] = [
     id: 'rio',
     alt: 'Studio portrait of a model in a black leather jacket, cream knit top and a patterned retro tie against a pale backdrop.',
     category: 'portrait',
-    featured: true,
     order: 23,
+    // Withdrawn from the public sequence; the master is kept.
+    excludeFromGallery: true,
   },
   {
     id: 'rio-watch',
@@ -210,9 +214,19 @@ export const photographMeta: readonly PhotographMeta[] = [
     alt: 'Macro detail of a square-faced silver bracelet watch worn over a cream knit cuff beneath a tan trench coat.',
     category: 'commercial',
     order: 26,
+    // Withdrawn from the public sequence; the master is kept.
+    excludeFromGallery: true,
   },
 
   // ------------------------------------------------- not in the public set
+  {
+    id: 'kc-profile-studio',
+    alt: 'The photographer at work in the studio, raising a long telephoto lens to his eye beside a lighting stand and a tethered monitor.',
+    category: 'portrait',
+    excludeFromGallery: true,
+  },
+  // The previous About portrait. It keeps an entry, and keeps the exclusion,
+  // because a master with no entry here falls back into the public sequence.
   {
     id: 'kc-profile',
     alt: 'Portrait of Kalyan Chakaravarthi, fashion and portrait photographer.',
@@ -222,21 +236,7 @@ export const photographMeta: readonly PhotographMeta[] = [
 ];
 
 /** The photographer's own portrait, used only on the About page. */
-export const photographerPortraitId = 'kc-profile';
+export const photographerPortraitId = 'kc-profile-studio';
 
 /** Drives the homepage hero. Must be a featured, gallery-visible photograph. */
 export const heroPhotographId = 'main-landing-image';
-
-/**
- * The three photographs in the homepage's floating composition, in the order
- * they are placed: left, centre (the tallest frame), then the small one that
- * overlaps the centre from the right.
- *
- * Chosen by hand rather than derived. Two things make the arrangement work,
- * and neither can be computed: the centre photograph has to be full-length,
- * because it is the tallest frame and anything tightly cropped looks enlarged
- * rather than closer; and all three want the same quality of light, because
- * they stand side by side on one ground line against ivory, where a single
- * strongly coloured backdrop pulls the eye straight out of the group.
- */
-export const compositionIds = ['esha2', '0y8a1174', 'diya-1'] as const;

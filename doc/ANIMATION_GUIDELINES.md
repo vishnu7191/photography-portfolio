@@ -124,7 +124,7 @@ the page being stuck, not as weight. Measured on the production build,
 
 Frame times held at a median of 16.7ms with a worst frame of 16.8ms and no
 frame over 20ms, measured during a sustained hard scroll of `/work` with all
-26 photographs on the page — so the glide is interpolation and not dropped
+26 photographs then on the page — so the glide is interpolation and not dropped
 frames, and the stuck feeling was never jank.
 
 Higher `lerp` is snappier and more ordinary; below about 0.15 it starts to
@@ -137,12 +137,15 @@ it, or stopping Lenis snaps the page back to a stale value.
 
 ### Scroll-linked drift
 
-The three photographs in the homepage triptych float in opposing directions
-as the section passes through the viewport: ±16px, ∓11px, ±9px, driven by
-`useScroll` + `useTransform`.
+**Nothing on the site is scroll-linked any more.** The one place that was —
+the homepage triptych, whose three photographs floated ±16px, ∓11px and ±9px
+as the section passed through the viewport — went when that section was
+removed on request. The rule it followed still stands for anything that
+brings it back: enabled only on `lg` and above with reduced motion off, and
+scroll-linked rather than ambient, so nothing moves while the page is still.
 
-Enabled only on `lg` and above with reduced motion off. It is scroll-linked,
-never ambient — nothing moves while the page is still.
+The hero keeps a scroll-linked drift of its own as it leaves, which is
+described with the hero above.
 
 These values were ±40px, ∓28px and ±22px until the triptych was rebuilt to
 stand on a shared ground line. That line is what holds the three together, and
@@ -180,6 +183,10 @@ seamless and there is no per-frame JavaScript.
   is reachable exactly once
 
 ### The peek carousel
+
+No longer mounted: the homepage section that used it was removed on request,
+and `PeekCarousel` is kept in the tree unused. What follows describes it as
+built, for whenever something mounts it again.
 
 Native CSS scroll-snapping, not a transform loop — touch momentum stays the
 platform's own.
@@ -298,8 +305,7 @@ carry their own `@media (prefers-reduced-motion: reduce)` block, and
 `global.css` clamps all animation and transition durations to 0.01ms.
 
 Under reduced motion: Lenis does not initialise, the marquee does not slide,
-the carousel does not autoplay, scroll-linked drift is zero, hover transforms
-are removed, and the scroll cue holds still.
+hover transforms are removed, and the scroll cue holds still.
 
 Verified by `tests/e2e/accessibility.spec.ts` — including that every photograph
 is fully opaque, never stuck mid-reveal.

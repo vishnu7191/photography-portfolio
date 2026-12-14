@@ -12,12 +12,7 @@
  */
 
 import { generatedImages } from './generated/image-manifest';
-import {
-  compositionIds,
-  heroPhotographId,
-  photographMeta,
-  photographerPortraitId,
-} from './photographs';
+import { heroPhotographId, photographMeta, photographerPortraitId } from './photographs';
 import type { GeneratedImage, Photograph, PhotographMeta } from '../types/photography';
 
 const metaById = new Map<string, PhotographMeta>(photographMeta.map((m) => [m.id, m]));
@@ -65,15 +60,6 @@ export const heroPhotograph: Photograph =
 
 /** Featured work drives the homepage carousel. */
 export const featuredPhotographs: readonly Photograph[] = photographs.filter((p) => p.featured);
-
-/**
- * The homepage's floating composition, in placement order. Curated by id, so
- * a missing or renamed photograph drops out of the arrangement rather than
- * silently substituting a different one.
- */
-export const compositionPhotographs: readonly Photograph[] = compositionIds
-  .map((id) => photographById.get(id))
-  .filter((p): p is Photograph => p !== undefined && !p.excludeFromGallery);
 
 /** Aggregate optimization figures, surfaced in the docs and test report. */
 export const libraryStats = {

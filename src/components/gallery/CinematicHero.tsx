@@ -23,7 +23,7 @@
  * screen, so she is never darkened.
  */
 
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, type Variants } from 'motion/react';
@@ -59,6 +59,25 @@ const heroTextItem: Variants = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
 };
+
+/**
+ * The headline, one discipline per entry. Split rather than written as a
+ * single string so each can be held together across a line break and the
+ * separators can be hidden from assistive technology.
+ */
+const HEADLINE = [
+  { word: 'Fashion', tone: 'var(--kc-dark-text)' },
+  // The centre word carries the accent. One gold word, not three: gold is the
+  // brand's accent, and an accent that is everywhere stops being one.
+  { word: 'Editorial', tone: 'var(--kc-gold)' },
+  { word: 'Portrait', tone: 'var(--kc-dark-text)' },
+] as const;
+
+/**
+ * The separators. Stepped down to the secondary tone so they punctuate the
+ * line rather than compete with the gold word between them.
+ */
+const SEPARATOR_TONE = 'var(--kc-dark-text-secondary)';
 
 /** Where the model stands in each plate, so a crop only ever takes backdrop. */
 const FOCUS = { wide: '62% 48%', tall: '50% 45%' } as const;
@@ -182,7 +201,13 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
           color: 'var(--kc-dark-text)',
         }}
       >
-        <Box sx={{ maxWidth: { xs: '20rem', md: '26rem' } }}>
+        {/*
+          No narrow column here any more. The headline is one line of three
+          words, and a 26rem box clipped it against the hero's `overflow:
+          hidden` rather than wrapping it. The width that matters is the dark
+          left half of the studio, which the type size is tuned against below.
+        */}
+        <Box sx={{ maxWidth: { xs: 'none', md: '46rem' } }}>
           <Box component={motion.p} variants={heroTextItem} sx={labelSx}>
             <Box
               aria-hidden="true"
@@ -191,6 +216,31 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
             The Art of Fashion
           </Box>
 
+          {/*
+            The three disciplines are the headline now. No slogan above them:
+            what the work is said plainly, at display size, is the cleaner
+            statement — and it is the only claim on this page that the
+            photographs themselves back up.
+
+            The line is two-tone: `Editorial` in gold between two ivory words,
+            with the separators stepped down to the secondary tone. One accent,
+            in the middle, so the lockup has a centre instead of reading as a
+            flat list — and so the gold is punctuation rather than a colour
+            scheme. The tones live in `HEADLINE` above, one per discipline, so
+            retuning them is a one-line edit and never a hunt through `sx`.
+
+            Each discipline keeps its own separator attached and unbreakable,
+            with an ordinary space between the groups. The space is the only
+            place the line may break, so a middot can never be stranded at the
+            start of a line — and because a break is possible at all, browser
+            zoom and a 320px screen wrap the line instead of running it under
+            the hero's `overflow: hidden`.
+
+            The size is tuned so the one line clears the figure at every
+            width: the string measures about 11.3em, so 3.4rem is roughly
+            615px of type against the ~700px of dark backdrop to the model's
+            left on a 1920 screen.
+          */}
           <Box
             component={motion.h1}
             variants={heroTextItem}
@@ -198,26 +248,30 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
               my: { xs: 2, md: 2.5 },
               fontFamily: 'var(--kc-font-heading)',
               fontWeight: 300,
-              fontSize: 'clamp(2.05rem, 1.25rem + 3.3vw, 4.75rem)',
-              lineHeight: 1.02,
-              letterSpacing: '0.005em',
+              fontSize: 'clamp(1.5rem, 1.05rem + 2.1vw, 3.4rem)',
+              lineHeight: 1.12,
+              letterSpacing: '0.01em',
+              textWrap: 'balance',
               color: 'var(--kc-dark-text)',
             }}
           >
-            <Box component="span" sx={{ display: 'block' }}>
-              Beyond
-            </Box>
-            {/* The turn into italic is the one flourish on this page. */}
-            <Box
-              component="span"
-              sx={{ display: 'block', fontStyle: 'italic', color: 'var(--kc-gold)' }}
-            >
-              the Frame.
-            </Box>
-          </Box>
-
-          <Box component={motion.p} variants={heroTextItem} sx={labelSx}>
-            Fashion · Editorial · Portrait
+            {HEADLINE.map(({ word, tone }, i) => (
+              <Fragment key={word}>
+                <Box component="span" sx={{ color: tone, whiteSpace: 'nowrap' }}>
+                  {word}
+                  {i < HEADLINE.length - 1 ? (
+                    <Box
+                      component="span"
+                      aria-hidden="true"
+                      sx={{ color: SEPARATOR_TONE, pl: '0.28em' }}
+                    >
+                      ·
+                    </Box>
+                  ) : null}
+                </Box>
+                {i < HEADLINE.length - 1 ? ' ' : null}
+              </Fragment>
+            ))}
           </Box>
         </Box>
       </Box>
@@ -240,19 +294,38 @@ export function CinematicHero({ photo }: CinematicHeroProps) {
           flexWrap: 'wrap',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
-          gap: 2.5,
+          gap: { xs: 2.5, md: 4 },
           color: 'var(--kc-dark-text)',
         }}
       >
-        {/* The monogram in the navigation leads; this is the full name. */}
+        {/*
+          The monogram in the navigation leads; this is the full name, signing
+          the foot of the plate.
+
+          It is set as a wide-tracked lockup in the body face, not at display
+          size in the heading face. Display size was tried and was too much —
+          46px of Cormorant competed with the headline above it for the same
+          eye, and two display lines on one photograph is one too many. Set
+          this way it stays legible and unmistakably the name, and it reads as
+          a signature rather than a second headline.
+
+          Manrope rather than Cormorant because this is not a heading: the
+          disciplines above are the page's one `h1`, and the type rules put
+          everything that is not a heading in the body face. At this size the
+          sans is also simply clearer — wide tracking on a serif at 20px
+          starts to look thin against a photograph.
+
+          It fits one line at every width down to 320px, so there is no
+          `maxWidth` forcing a break any more.
+        */}
         <Box
           sx={{
             fontFamily: 'var(--kc-font-body)',
             fontWeight: 500,
-            fontSize: 'clamp(0.7rem, 0.66rem + 0.2vw, 0.8rem)',
-            letterSpacing: '0.34em',
-            lineHeight: 1.4,
-            color: 'var(--kc-dark-text-secondary)',
+            fontSize: 'clamp(0.85rem, 0.72rem + 0.42vw, 1.25rem)',
+            letterSpacing: '0.3em',
+            lineHeight: 1.3,
+            color: 'var(--kc-dark-text)',
           }}
         >
           {site.brandName}
